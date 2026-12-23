@@ -1,0 +1,1456 @@
+{
+ "generations": {
+  "0": {
+   "pt": "-",
+   "en": "-",
+   "ja": "-"
+  },
+  "1": {
+   "pt": "Em Treinamento I",
+   "en": "In-Training I",
+   "ja": "幼年期Ⅰ"
+  },
+  "2": {
+   "pt": "Em Treinamento II",
+   "en": "In-Training II",
+   "ja": "幼年期Ⅱ"
+  },
+  "3": {
+   "pt": "Criança",
+   "en": "Rookie",
+   "ja": "成長期"
+  },
+  "4": {
+   "pt": "Campeão",
+   "en": "Champion",
+   "ja": "成熟期"
+  },
+  "5": {
+   "pt": "Supremo",
+   "en": "Ultimate",
+   "ja": "完全体"
+  },
+  "6": {
+   "pt": "Extremo",
+   "en": "Mega",
+   "ja": "究極体"
+  },
+  "7": {
+   "pt": "Extremo +",
+   "en": "Mega +",
+   "ja": "超究極体"
+  },
+  "8": {
+   "pt": "Armadura",
+   "en": "Armor",
+   "ja": "アーマー体"
+  },
+  "9": {
+   "pt": "Armadura",
+   "en": "Armor",
+   "ja": "アーマー体"
+  },
+  "10": {
+   "pt": "Híbrido",
+   "en": "Hybrid",
+   "ja": "ハイブリッド体"
+  },
+  "11": {
+   "pt": "Híbrido",
+   "en": "Hybrid",
+   "ja": "ハイブリッド体"
+  },
+  "12": {
+   "pt": "Híbrido",
+   "en": "Hybrid",
+   "ja": "ハイブリッド体"
+  },
+  "13": {
+   "pt": "Híbrido",
+   "en": "Hybrid",
+   "ja": "ハイブリッド体"
+  },
+  "14": {
+   "pt": "Não pode treinar",
+   "en": "Cannot Train",
+   "ja": "育成不可"
+  }
+ },
+ "attributes": {
+  "0": {
+   "pt": "Vacina",
+   "en": "Vaccine",
+   "ja": "ワクチン"
+  },
+  "1": {
+   "pt": "Dados",
+   "en": "Data",
+   "ja": "データ"
+  },
+  "2": {
+   "pt": "Vírus",
+   "en": "Virus",
+   "ja": "ウィルス"
+  },
+  "3": {
+   "pt": "Livre",
+   "en": "Free",
+   "ja": "フリー"
+  },
+  "4": {
+   "pt": "Variável",
+   "en": "Variable",
+   "ja": "ヴァリアブル"
+  },
+  "5": {
+   "pt": "Desconhecida",
+   "en": "Unknown",
+   "ja": "アンノウン"
+  },
+  "6": {
+   "pt": "Sem Dados",
+   "en": "No Data",
+   "ja": "NO DATA"
+  }
+ },
+ "elements": {
+  "null": {
+   "pt": "Nulo",
+   "en": "Null",
+   "ja": "無"
+  },
+  "fire": {
+   "pt": "Fogo",
+   "en": "Fire",
+   "ja": "火"
+  },
+  "ice": {
+   "pt": "Gelo",
+   "en": "Ice",
+   "ja": "氷"
+  },
+  "plant": {
+   "pt": "Planta",
+   "en": "Plant",
+   "ja": "草木"
+  },
+  "water": {
+   "pt": "Água",
+   "en": "Water",
+   "ja": "水"
+  },
+  "electric": {
+   "pt": "Eletricidade",
+   "en": "Electricity",
+   "ja": "電気"
+  },
+  "steel": {
+   "pt": "Aço",
+   "en": "Steel",
+   "ja": "鋼"
+  },
+  "wind": {
+   "pt": "Vento",
+   "en": "Wind",
+   "ja": "風"
+  },
+  "earth": {
+   "pt": "Terra",
+   "en": "Earth",
+   "ja": "地面"
+  },
+  "light": {
+   "pt": "Luz",
+   "en": "Light",
+   "ja": "光"
+  },
+  "dark": {
+   "pt": "Trevas",
+   "en": "Dark",
+   "ja": "闇"
+  }
+ },
+ "traits": {
+  "0": {
+   "pt": "Cavaleiro Real",
+   "en": "Royal Knight",
+   "ja": "ロイヤルナイツ"
+  },
+  "1": {
+   "pt": "XII Olímpicos",
+   "en": "Olympos XII",
+   "ja": "オリンポス十二神"
+  },
+  "2": {
+   "pt": "Sete Lordes Demônios",
+   "en": "Seven Great Demon Lords",
+   "ja": "七大魔王"
+  },
+  "3": {
+   "pt": "Titã",
+   "en": "Titan",
+   "ja": "タイタン族"
+  },
+  "4": {
+   "pt": "Pequeno",
+   "en": "Small",
+   "ja": "小"
+  },
+  "5": {
+   "pt": "Médio",
+   "en": "Medium",
+   "ja": "中"
+  },
+  "6": {
+   "pt": "Grande",
+   "en": "Large",
+   "ja": "大"
+  },
+  "7": {
+   "pt": "Digimon Humanoide",
+   "en": "Humanoid",
+   "ja": "人"
+  },
+  "8": {
+   "pt": "Digimon Fera",
+   "en": "Beast",
+   "ja": "獣"
+  },
+  "9": {
+   "pt": "Digimon Peixe",
+   "en": "Fish",
+   "ja": "魚"
+  },
+  "10": {
+   "pt": "Digimon Espírito",
+   "en": "Spirit",
+   "ja": "霊"
+  },
+  "11": {
+   "pt": "Digimon Aquático",
+   "en": "Aquatic",
+   "ja": "水"
+  },
+  "12": {
+   "pt": "Digimon Gélido",
+   "en": "Ice",
+   "ja": "氷"
+  },
+  "13": {
+   "pt": "Digimon Chama",
+   "en": "Fire",
+   "ja": "火"
+  },
+  "14": {
+   "pt": "Digimon Aço",
+   "en": "Steel",
+   "ja": "鋼"
+  },
+  "15": {
+   "pt": "Digimon Mineral",
+   "en": "Mineral",
+   "ja": "鉱"
+  },
+  "16": {
+   "pt": "Digimon Insetoide",
+   "en": "Insectoid",
+   "ja": "虫"
+  },
+  "17": {
+   "pt": "Digimon Planta",
+   "en": "Vegetation",
+   "ja": "草"
+  },
+  "18": {
+   "pt": "Digimon Sagrado",
+   "en": "Holy",
+   "ja": "聖"
+  },
+  "19": {
+   "pt": "Digimon Maligno",
+   "en": "Evil",
+   "ja": "魔"
+  },
+  "20": {
+   "pt": "Digimon Divino",
+   "en": "Deity",
+   "ja": "神"
+  },
+  "21": {
+   "pt": "Digimon Máquina",
+   "en": "Machine",
+   "ja": "機械"
+  },
+  "22": {
+   "pt": "Digimon Anjo",
+   "en": "Angel",
+   "ja": "天使"
+  },
+  "23": {
+   "pt": "Digimon Dinossauro",
+   "en": "Dinosaur",
+   "ja": "恐竜"
+  },
+  "24": {
+   "pt": "Digimon Dragão",
+   "en": "Dragon",
+   "ja": "竜"
+  },
+  "25": {
+   "pt": "Digimon Demônio",
+   "en": "Demon",
+   "ja": "鬼"
+  },
+  "26": {
+   "pt": "Ave",
+   "en": "Bird",
+   "ja": "鳥"
+  },
+  "27": {
+   "pt": "Digimon Anfíbio",
+   "en": "Amphibian",
+   "ja": "両生類"
+  },
+  "28": {
+   "pt": "Digimon Réptil",
+   "en": "Reptile",
+   "ja": "爬虫類"
+  },
+  "29": {
+   "pt": "Digimon Mágico",
+   "en": "Magic",
+   "ja": "魔法"
+  },
+  "30": {
+   "pt": "Digimon Ancestral",
+   "en": "Ancient",
+   "ja": "古代"
+  },
+  "31": {
+   "pt": "Digimon Alienígena",
+   "en": "Alien",
+   "ja": "宇宙"
+  },
+  "32": {
+   "pt": "Digimon Fada",
+   "en": "Pixie",
+   "ja": "妖精"
+  },
+  "33": {
+   "pt": "Digimon Mítico",
+   "en": "Mythical",
+   "ja": "幻"
+  },
+  "34": {
+   "pt": "Digimon Cavaleiro",
+   "en": "Knight",
+   "ja": "騎士"
+  },
+  "35": {
+   "pt": "Digimon Guerreiro",
+   "en": "Warrior",
+   "ja": "戦士"
+  },
+  "36": {
+   "pt": "Digimon Molusco",
+   "en": "Mollusk",
+   "ja": "軟体"
+  },
+  "37": {
+   "pt": "Digimon Anticorpo",
+   "en": "Antibody",
+   "ja": "硬体"
+  },
+  "38": {
+   "pt": "Digimon Imortal",
+   "en": "Immortal",
+   "ja": "不死"
+  },
+  "39": {
+   "pt": "Digimon Arma",
+   "en": "Weapon",
+   "ja": "武装"
+  },
+  "40": {
+   "pt": "Digimon Marionete",
+   "en": "Puppet",
+   "ja": "人形"
+  },
+  "41": {
+   "pt": "Digimon Desconhecido",
+   "en": "Unknown",
+   "ja": "不明"
+  }
+ },
+ "personalities": {
+  "0": {
+   "en": "–",
+   "ja": "－"
+  },
+  "1": {
+   "pt": "Corajoso",
+   "en": "Brave",
+   "ja": "勇敢"
+  },
+  "2": {
+   "pt": "Cuidadoso",
+   "en": "Zealous",
+   "ja": "熱血"
+  },
+  "3": {
+   "pt": "Destemido",
+   "en": "Daring",
+   "ja": "豪胆"
+  },
+  "4": {
+   "pt": "Implacável",
+   "en": "Reckless",
+   "ja": "蛮勇"
+  },
+  "5": {
+   "pt": "Amoroso",
+   "en": "Adoring",
+   "ja": "慈愛"
+  },
+  "6": {
+   "pt": "Dedicado",
+   "en": "Devoted",
+   "ja": "献身的"
+  },
+  "7": {
+   "pt": "Tolerante",
+   "en": "Tolerant",
+   "ja": "包容力"
+  },
+  "8": {
+   "pt": "Superprotetor",
+   "en": "Overprotective",
+   "ja": "過保護"
+  },
+  "9": {
+   "pt": "Solidário",
+   "en": "Compassionate",
+   "ja": "人情家"
+  },
+  "10": {
+   "pt": "Sociável",
+   "en": "Sociable",
+   "ja": "社交的"
+  },
+  "11": {
+   "pt": "Amigável",
+   "en": "Friendly",
+   "ja": "気さく"
+  },
+  "12": {
+   "pt": "Oportunista",
+   "en": "Opportunistic",
+   "ja": "日和見"
+  },
+  "13": {
+   "pt": "Astuto",
+   "en": "Astute",
+   "ja": "聡慧"
+  },
+  "14": {
+   "pt": "Tático",
+   "en": "Strategic",
+   "ja": "戦略家"
+  },
+  "15": {
+   "pt": "Perspicaz",
+   "en": "Enlightened",
+   "ja": "天啓"
+  },
+  "16": {
+   "pt": "Malicioso",
+   "en": "Sly",
+   "ja": "悪知恵"
+  }
+ },
+ "stats": {
+  "hp": {
+   "pt": "PV máximos",
+   "en": "Max HP",
+   "ja": "最大HP"
+  },
+  "sp": {
+   "pt": "PE máximos",
+   "en": "Max SP",
+   "ja": "最大SP"
+  },
+  "atk": {
+   "pt": "ATQ",
+   "en": "ATK",
+   "ja": "攻撃力"
+  },
+  "def": {
+   "pt": "DEF",
+   "en": "DEF",
+   "ja": "防御力"
+  },
+  "int": {
+   "pt": "INT",
+   "en": "INT",
+   "ja": "知力"
+  },
+  "spi": {
+   "pt": "ESP",
+   "en": "SPI",
+   "ja": "精神"
+  },
+  "spd": {
+   "pt": "VEL",
+   "en": "SPD",
+   "ja": "素早さ"
+  }
+ },
+ "resistanceMultipliers": {
+  "0": 1,
+  "1": 1.5,
+  "2": 2,
+  "3": 0.5,
+  "4": 0
+ },
+ "targets": {
+  "1": {
+   "pt": "[Alvo: 1 inimigo]",
+   "en": "[Target: 1 enemy]",
+   "ja": "敵1体に"
+  },
+  "2": {
+   "pt": "[Alvo: 1 aliado]",
+   "en": "[Target: 1 ally]",
+   "ja": "味方1体に"
+  },
+  "3": {
+   "pt": "[Alvo: 1 aliado exceto o usuário]",
+   "en": "[Target: 1 ally excluding user]",
+   "ja": "自身以外の味方1体に"
+  },
+  "4": {
+   "pt": "[Alvo: 1 inimigo ou aliado]",
+   "en": "[Target: 1 enemy or ally]",
+   "ja": "敵または味方1体に"
+  },
+  "5": {
+   "pt": "[Alvo: todos os inimigos]",
+   "en": "[Target: All enemies]",
+   "ja": "敵全体に"
+  },
+  "6": {
+   "pt": "[Alvo: todos os aliados]",
+   "en": "[Target: All allies]",
+   "ja": "味方全体に"
+  },
+  "7": {
+   "pt": "[Alvo: todos os aliados exceto o usuário]",
+   "en": "[Target: All allies excluding user]",
+   "ja": "自身以外の味方全体に"
+  },
+  "8": {
+   "pt": "[Alvo: todos os inimigos ou aliados]",
+   "en": "[Target: All enemies or allies]",
+   "ja": "敵または味方全体に"
+  },
+  "9": {
+   "pt": "[Alvo: todos]",
+   "en": "[Target: All]",
+   "ja": "全体に"
+  },
+  "10": {
+   "pt": "[Alvo: usuário]",
+   "en": "[Target: User]",
+   "ja": "自身に"
+  },
+  "11": {
+   "pt": "[Alvo: inimigo aleatório]",
+   "en": "[Target: Random enemy]",
+   "ja": "ランダムな敵に"
+  },
+  "12": {
+   "pt": "[Alvo: aliado aleatório]",
+   "en": "[Target: Random ally]",
+   "ja": "ランダムな味方に"
+  },
+  "13": {
+   "pt": "[Alvo: aleatório]",
+   "en": "[Target: Random]",
+   "ja": "ランダムな対象に"
+  }
+ },
+ "buffs": {
+  "2": {
+   "pt": "Morte Imediata",
+   "en": "Instant Death",
+   "ja": "即死"
+  },
+  "3": {
+   "pt": "Veneno",
+   "en": "Poison",
+   "ja": "毒"
+  },
+  "5": {
+   "pt": "Confusão",
+   "en": "Confusion",
+   "ja": "混乱"
+  },
+  "6": {
+   "pt": "Paralisia",
+   "en": "Paralysis",
+   "ja": "麻痺"
+  },
+  "7": {
+   "pt": "Sono",
+   "en": "Sleep",
+   "ja": "眠り"
+  },
+  "8": {
+   "pt": "Veneno Mortal",
+   "en": "Deadly Poison",
+   "ja": "猛毒"
+  },
+  "10": {
+   "pt": "Caótico",
+   "en": "Chaos",
+   "ja": "錯乱"
+  },
+  "11": {
+   "pt": "Imobilização",
+   "en": "Immobilization",
+   "ja": "行動不能"
+  },
+  "12": {
+   "pt": "Sono Profundo",
+   "en": "Deep Slumber",
+   "ja": "昏睡"
+  },
+  "13": {
+   "pt": "Cristalização",
+   "en": "Crystallization",
+   "ja": "液晶化"
+  },
+  "14": {
+   "pt": "Reversão",
+   "en": "Reverse",
+   "ja": "リバース"
+  },
+  "20": {
+   "pt": "Redução de Máx. de PV",
+   "en": "Max HP Down",
+   "ja": "最大HPダウン"
+  },
+  "25": {
+   "pt": "Aumento de ATQ",
+   "en": "ATK Up",
+   "ja": "攻撃アップ"
+  },
+  "26": {
+   "pt": "Aumento de DEF",
+   "en": "DEF Up",
+   "ja": "防御アップ"
+  },
+  "27": {
+   "pt": "Aumento de INT",
+   "en": "INT Up",
+   "ja": "知力アップ"
+  },
+  "28": {
+   "pt": "Aumento de ESP",
+   "en": "SPI Up",
+   "ja": "精神アップ"
+  },
+  "29": {
+   "pt": "Aumento de VEL",
+   "en": "SPD Up",
+   "ja": "素早さアップ"
+  },
+  "30": {
+   "pt": "Aumento de PREC",
+   "en": "ACU Up",
+   "ja": "命中率アップ"
+  },
+  "31": {
+   "pt": "Aumento de EVAS",
+   "en": "EVA Up",
+   "ja": "回避率アップ"
+  },
+  "32": {
+   "pt": "Aumento da Taxa de CRÍT",
+   "en": "CRT Rate Up",
+   "ja": "CRT率アップ"
+  },
+  "33": {
+   "pt": "Redução de ATQ",
+   "en": "ATK Down",
+   "ja": "攻撃ダウン"
+  },
+  "34": {
+   "pt": "Redução de DEF",
+   "en": "DEF Down",
+   "ja": "防御ダウン"
+  },
+  "35": {
+   "pt": "Redução de INT",
+   "en": "INT Down",
+   "ja": "知力ダウン"
+  },
+  "36": {
+   "pt": "Redução de ESP",
+   "en": "SPI Down",
+   "ja": "精神ダウン"
+  },
+  "37": {
+   "pt": "Redução de VEL",
+   "en": "SPD Down",
+   "ja": "素早さダウン"
+  },
+  "38": {
+   "pt": "Redução de PREC",
+   "en": "ACU Down",
+   "ja": "命中率ダウン"
+  },
+  "39": {
+   "pt": "Redução de EVAS",
+   "en": "EVA Down",
+   "ja": "回避率ダウン"
+  },
+  "40": {
+   "pt": "Redução da Taxa de CRÍT",
+   "en": "CRT Rate Down",
+   "ja": "CRT率ダウン"
+  },
+  "41": {
+   "pt": "Aumento de Resistência a Nulo",
+   "en": "Null Resistance Up",
+   "ja": "無耐性アップ"
+  },
+  "42": {
+   "pt": "Aumento de Resistência a Fogo",
+   "en": "Fire Resistance Up",
+   "ja": "火耐性アップ"
+  },
+  "43": {
+   "pt": "Aumento de Resistência a Gelo",
+   "en": "Ice Resistance Up",
+   "ja": "氷耐性アップ"
+  },
+  "44": {
+   "pt": "Aumento de Resistência a Planta",
+   "en": "Plant Resistance Up",
+   "ja": "草木耐性アップ"
+  },
+  "45": {
+   "pt": "Aumento de Resistência a Água",
+   "en": "Water Resistance Up",
+   "ja": "水耐性アップ"
+  },
+  "46": {
+   "pt": "Aumento de Resistência a Eletricidade",
+   "en": "Electricity Resistance Up",
+   "ja": "電気耐性アップ"
+  },
+  "47": {
+   "pt": "Aumento de Resistência a Aço",
+   "en": "Steel Resistance Up",
+   "ja": "鋼耐性アップ"
+  },
+  "48": {
+   "pt": "Aumento de Resistência a Vento",
+   "en": "Wind Resistance Up",
+   "ja": "風耐性アップ"
+  },
+  "49": {
+   "pt": "Aumento de Resistência a Terra",
+   "en": "Earth Resistance Up",
+   "ja": "地面耐性アップ"
+  },
+  "50": {
+   "pt": "Aumento de Resistência a Luz",
+   "en": "Light Resistance Up",
+   "ja": "光耐性アップ"
+  },
+  "51": {
+   "pt": "Aumento de Resistência a Trevas",
+   "en": "Dark Resistance Up",
+   "ja": "闇耐性アップ"
+  },
+  "63": {
+   "pt": "Aumento de Resistência a Nulo",
+   "en": "Null Resistance Down",
+   "ja": "無耐性ダウン"
+  },
+  "64": {
+   "pt": "Redução de Resistência a Fogo",
+   "en": "Fire Resistance Down",
+   "ja": "火耐性ダウン"
+  },
+  "65": {
+   "pt": "Redução de Resistência a Gelo",
+   "en": "Ice Resistance Down",
+   "ja": "氷耐性ダウン"
+  },
+  "66": {
+   "pt": "Redução de Resistência a Planta",
+   "en": "Plant Resistance Down",
+   "ja": "草木耐性ダウン"
+  },
+  "67": {
+   "pt": "Redução de Resistência a Água",
+   "en": "Water Resistance Down",
+   "ja": "水耐性ダウン"
+  },
+  "68": {
+   "pt": "Redução de Resistência a Eletricidade",
+   "en": "Electricity Resistance Down",
+   "ja": "電気耐性ダウン"
+  },
+  "69": {
+   "pt": "Redução de Resistência a Aço",
+   "en": "Steel Resistance Down",
+   "ja": "鋼耐性ダウン"
+  },
+  "70": {
+   "pt": "Redução de Resistência a Vento",
+   "en": "Wind Resistance Down",
+   "ja": "風耐性ダウン"
+  },
+  "71": {
+   "pt": "Redução de Resistência a Terra",
+   "en": "Earth Resistance Down",
+   "ja": "地面耐性ダウン"
+  },
+  "72": {
+   "pt": "Redução de Resistência a Luz",
+   "en": "Light Resistance Down",
+   "ja": "光耐性ダウン"
+  },
+  "73": {
+   "pt": "Redução de Resistência a Trevas",
+   "en": "Dark Resistance Down",
+   "ja": "闇耐性ダウン"
+  },
+  "85": {
+   "pt": "Contra-ataque Físico",
+   "en": "Counter Physical",
+   "ja": "物理攻撃カウンター"
+  },
+  "87": {
+   "pt": "Reflete Físico",
+   "en": "Reflect Physical",
+   "ja": "物理ダメージ反射"
+  },
+  "88": {
+   "pt": "Reflete Mágico",
+   "en": "Reflect Magic",
+   "ja": "魔法ダメージ反射"
+  },
+  "89": {
+   "pt": "Imunidade a Efeito de Estado",
+   "en": "Status Abnormality Immunity",
+   "ja": "状態異常無効"
+  },
+  "90": {
+   "pt": "Imunidade a penalidade de atributos",
+   "en": "Stat Debuff Immunity",
+   "ja": "ステータスダウン無効"
+  },
+  "91": {
+   "pt": "Determinação",
+   "en": "Guts",
+   "ja": "ガッツ"
+  },
+  "92": {
+   "pt": "Proteção",
+   "en": "Guard",
+   "ja": "ガード"
+  },
+  "94": {
+   "pt": "Redução de Dano Físico recebido",
+   "en": "Physical Damage Taken Down",
+   "ja": "物理ダメージ軽減"
+  },
+  "96": {
+   "pt": "Redução de Dano Mágico recebido",
+   "en": "Magic Damage Taken Down",
+   "ja": "魔法ダメージ軽減"
+  },
+  "101": {
+   "pt": "Carga física",
+   "en": "Charge Physical",
+   "ja": "物理チャージ"
+  },
+  "102": {
+   "pt": "Carga mágica",
+   "en": "Charge Magic",
+   "ja": "魔法チャージ"
+  },
+  "103": {
+   "pt": "Provocação",
+   "en": "Taunting",
+   "ja": "挑発"
+  },
+  "105": {
+   "pt": "Imobilizado na próxima rodada",
+   "en": "Immobilized next turn.",
+   "ja": "次回行動不能"
+  },
+  "106": {
+   "pt": "Age Primeiro",
+   "en": "Acts First",
+   "ja": "先頭行動"
+  },
+  "108": {
+   "ja": "n回行動"
+  },
+  "112": {
+   "pt": "Reforço de Atributos",
+   "en": "stat buffs",
+   "ja": "ステータスアップ"
+  },
+  "113": {
+   "pt": "Penalidade de Atributos",
+   "en": "stat debuffs",
+   "ja": "ステータスダウン"
+  },
+  "114": {
+   "pt": "anormalidades de estado",
+   "en": "status abnormalities",
+   "ja": "状態異常"
+  },
+  "115": {
+   "pt": "Ferimento/Doença",
+   "en": "Injury/Disease",
+   "ja": "ケガ/ビョウキ"
+  },
+  "118": {
+   "pt": "Ferimento",
+   "en": "Injury",
+   "ja": "ケガ"
+  },
+  "119": {
+   "pt": "Doença",
+   "en": "Disease",
+   "ja": "ビョウキ"
+  },
+  "122": null,
+  "126": null,
+  "127": null,
+  "128": null,
+  "129": null,
+  "133": null,
+  "325": null,
+  "326": null,
+  "327": null,
+  "328": null,
+  "329": null,
+  "330": null,
+  "332": null,
+  "333": null,
+  "335": null,
+  "339": null,
+  "340": null,
+  "341": null,
+  "342": null,
+  "343": null,
+  "344": null,
+  "345": null,
+  "346": null,
+  "347": null,
+  "348": null,
+  "349": null,
+  "350": null,
+  "351": null,
+  "394": null,
+  "396": null,
+  "422": null
+ },
+ "skillTemplates": {
+  "1": {
+   "pt": "[Alvo: 1 inimigo]",
+   "en": "[Target: 1 enemy]",
+   "ja": "敵1体に"
+  },
+  "2": {
+   "pt": "[Alvo: 1 aliado]",
+   "en": "[Target: 1 ally]",
+   "ja": "味方1体に"
+  },
+  "3": {
+   "pt": "[Alvo: 1 aliado exceto o usuário]",
+   "en": "[Target: 1 ally excluding user]",
+   "ja": "自身以外の味方1体に"
+  },
+  "4": {
+   "pt": "[Alvo: 1 inimigo ou aliado]",
+   "en": "[Target: 1 enemy or ally]",
+   "ja": "敵または味方1体に"
+  },
+  "5": {
+   "pt": "[Alvo: todos os inimigos]",
+   "en": "[Target: All enemies]",
+   "ja": "敵全体に"
+  },
+  "6": {
+   "pt": "[Alvo: todos os aliados]",
+   "en": "[Target: All allies]",
+   "ja": "味方全体に"
+  },
+  "7": {
+   "pt": "[Alvo: todos os aliados exceto o usuário]",
+   "en": "[Target: All allies excluding user]",
+   "ja": "自身以外の味方全体に"
+  },
+  "8": {
+   "pt": "[Alvo: todos os inimigos ou aliados]",
+   "en": "[Target: All enemies or allies]",
+   "ja": "敵または味方全体に"
+  },
+  "9": {
+   "pt": "[Alvo: todos]",
+   "en": "[Target: All]",
+   "ja": "全体に"
+  },
+  "10": {
+   "pt": "[Alvo: usuário]",
+   "en": "[Target: User]",
+   "ja": "自身に"
+  },
+  "11": {
+   "pt": "[Alvo: inimigo aleatório]",
+   "en": "[Target: Random enemy]",
+   "ja": "ランダムな敵に"
+  },
+  "12": {
+   "pt": "[Alvo: aliado aleatório]",
+   "en": "[Target: Random ally]",
+   "ja": "ランダムな味方に"
+  },
+  "13": {
+   "pt": "[Alvo: aleatório]",
+   "en": "[Target: Random]",
+   "ja": "ランダムな対象に"
+  },
+  "14": {
+   "ja": "※未使用テキスト"
+  },
+  "15": {
+   "ja": "※未使用テキスト"
+  },
+  "16": {
+   "ja": "※未使用テキスト"
+  },
+  "17": {
+   "ja": "{d1}に{d0}のダメージ ※使用不可テキスト"
+  },
+  "18": {
+   "pt": "Reduz {d0} em {d1}%.",
+   "en": "{d1}% reduction to {d0}.",
+   "ja": "{d1}を{d0}％減少"
+  },
+  "19": {
+   "ja": "最大{d1}{d0}％の固定ダメージ ※使用不可テキスト"
+  },
+  "20": {
+   "ja": "強制指定値ダメージ ※使用不可テキスト"
+  },
+  "21": {
+   "pt": "Recupera PV baseado na ESP do usuário.",
+   "en": "Recovers HP based on user's SPI.",
+   "ja": "精神値に応じてHP回復"
+  },
+  "22": {
+   "pt": "Recupera {d0} de {d1}.",
+   "en": "Recovers {d1} by {d0}.",
+   "ja": "{d1}{d0}回復"
+  },
+  "23": {
+   "pt": "Recupera {d0}% de {d1}.",
+   "en": "Recovers {d1} by {d0}%.",
+   "ja": "{d1}{d0}％回復"
+  },
+  "24": {
+   "ja": "※未使用テキスト"
+  },
+  "25": {
+   "pt": "x {d0} acertos",
+   "en": "x {d0} hits",
+   "ja": "×{d0}"
+  },
+  "26": {
+   "pt": "x{d0} ~ {d1} acertos",
+   "en": "x {d0}～{d1} hits",
+   "ja": "×{d0}～{d1}"
+  },
+  "27": {
+   "pt": "Sempre acerta.",
+   "en": "Always hits.",
+   "ja": "必中攻撃"
+  },
+  "28": {
+   "pt": "{d0}% de PREC.",
+   "en": "{d0}% ACU.",
+   "ja": "命中率{d0}％"
+  },
+  "29": {
+   "pt": "Taxa de CRÍT. {d0}%.",
+   "en": "{d0}% CRT Rate.",
+   "ja": "CRT率{d0}％"
+  },
+  "30": {
+   "pt": "Recupera PV igual a {d0}% do dano causado.",
+   "en": "Recovers HP equal to {d0}% of damage dealt.",
+   "ja": "ダメージの{d0}％分HP回復"
+  },
+  "31": {
+   "pt": "Recupera PH igual a {d0}% do dano causado.",
+   "en": "Recovers SP equal to {d0}% of damage dealt.",
+   "ja": "ダメージの{d0}％分SP回復"
+  },
+  "32": {
+   "pt": "Recupera PV/PH igual a {d0}% do dano causado.",
+   "en": "Recovers HP/SP equal to {d0}% of damage dealt.",
+   "ja": "ダメージの{d0}％分HP/SP回復"
+  },
+  "33": {
+   "pt": "Recebe dano igual a {d0}% do PV pela reação do ataque.",
+   "en": "Receives {d0}% HP damage from attack recoil.",
+   "ja": "HP{d0}％分自身に反動ダメージ"
+  },
+  "34": {
+   "pt": "Nocauteia pela reação do ataque.",
+   "en": "Causes KO from attack recoil.",
+   "ja": "攻撃の反動で戦闘不能"
+  },
+  "35": {
+   "pt": "Quanto menos {d0} o usuário tiver, maior será o dano.",
+   "en": "The lower the user's {d0}, the greater the damage.",
+   "ja": "自身の{d0}が低いほどダメージ増加"
+  },
+  "36": {
+   "pt": "Quanto menos {d0} todos os aliados tiverem, maior será o dano.",
+   "en": "The lower all allies' {d0}, the greater the damage.",
+   "ja": "味方全体の{d0}が低いほどダメージ増加"
+  },
+  "37": {
+   "pt": "Quanto menos {d0} o usuário tiver, menor será o dano.",
+   "en": "The lower the user's {d0}, the lower the damage.",
+   "ja": "自身の{d0}が低いほどダメージ減少"
+  },
+  "38": {
+   "pt": "Quanto menos {d0} todos os aliados tiverem, menor será o dano.",
+   "en": "The lower all allies' {d0}, the lower the damage.",
+   "ja": "味方全体の{d0}が低いほどダメージ減少"
+  },
+  "39": {
+   "pt": "Quanto mais membros em combate forem nocauteados, maior será o dano.",
+   "en": "The more battle members are KO'd, the greater the damage.",
+   "ja": "戦闘不能のバトルメンバーが多いほどダメージ増加"
+  },
+  "40": {
+   "pt": "Quanto mais aliados forem nocauteados, maior será o dano.",
+   "en": "The more allies are KO'd, the greater the damage.",
+   "ja": "戦闘不能の味方が多いほどダメージ増加"
+  },
+  "41": {
+   "pt": "Quanto mais usado, mais dano será causado.",
+   "en": "The more it's used, the greater the damage.",
+   "ja": "使用回数が多いほどダメージ増加"
+  },
+  "42": {
+   "pt": "Quanto mais rodadas se passam, mais dano é causado.",
+   "en": "The more rounds have passed, the greater the damage.",
+   "ja": "ラウンド数が多いほどダメージ増加"
+  },
+  "43": {
+   "pt": "Quanto maior a taxa de bônus de atributo do usuário, maior dano será causado.",
+   "en": "The greater the user's stat buffs, the greater the damage.",
+   "ja": "自身のステータスアップ率が高いほどダメージ増加"
+  },
+  "44": {
+   "pt": "Revive após um Nocaute e recupera {d0}% de PV.",
+   "en": "Revives from KO and recovers HP by {d0}%.",
+   "ja": "戦闘不能から復活しHP{d0}％回復"
+  },
+  "45": {
+   "pt": "Anula compatibilidade não favorável.",
+   "en": "Nullifies unfavorable compatibility.",
+   "ja": "相性不利無効"
+  },
+  "46": {
+   "pt": "Reverte todas as mudanças de atributos do alvo.",
+   "en": "Inverts all stat changes of the target.",
+   "ja": "対象のステータス変化をすべて反転"
+  },
+  "47": {
+   "pt": "Rouba todas as mudanças de atributos do alvo.",
+   "en": "Steals all stat changes from the target.",
+   "ja": "対象のステータス変化を解除し自身にコピー"
+  },
+  "48": {
+   "pt": "Recupera além do máximo de PV do alvo.",
+   "en": "Recovers beyond the target's Max HP.",
+   "ja": "対象のHP上限を超えて回復"
+  },
+  "49": {
+   "pt": "Consome todos os PH.",
+   "en": "Consumes all SP.",
+   "ja": "SP全消費"
+  },
+  "50": {
+   "pt": "Anula compatibilidade não favorável de atributo.",
+   "en": "Nullifies unfavorable attribute compatibility.",
+   "ja": "種族相性不利無効"
+  },
+  "51": {
+   "pt": "O ataque é tratado como {d0}.",
+   "en": "Attack treated as {d0}.",
+   "ja": "{d0}扱いの攻撃"
+  },
+  "52": {
+   "pt": "Quando o usuário está {d0}:",
+   "en": "If user is {d0}:",
+   "ja": "自身が{d0}の場合"
+  },
+  "53": {
+   "pt": "Quando o alvo está {d0}:",
+   "en": "If target is affected by {d0}:",
+   "ja": "対象が{d0}の場合"
+  },
+  "54": {
+   "pt": "Estado {d0}.",
+   "en": "{d0} state",
+   "ja": "{d0}状態"
+  },
+  "55": {
+   "pt": "Quando o alvo está {d0}:",
+   "en": "If target is {d0}:",
+   "ja": "対象が{d0}の場合"
+  },
+  "56": {
+   "pt": "Quando o alvo é do elemento {d0}:",
+   "en": "If target is {d0} element:",
+   "ja": "対象が{d0}属性の場合"
+  },
+  "57": {
+   "pt": "Quando a geração do alvo é maior que a geração do usuário:",
+   "en": "If target's Generation is greater than user's:",
+   "ja": "対象の世代が自身より上の場合"
+  },
+  "58": {
+   "pt": "Quando a geração do alvo é menor que a geração do usuário:",
+   "en": "If target's Generation is lesser than user's:",
+   "ja": "対象の世代が自身より下の場合"
+  },
+  "59": {
+   "pt": "Quando o alvo já agiu:",
+   "en": "If target has already acted:",
+   "ja": "対象が行動済みの場合"
+  },
+  "60": {
+   "pt": "Se o alvo ainda não agiu:",
+   "en": "If target has yet to act:",
+   "ja": "対象がまだ行動していない場合"
+  },
+  "61": {
+   "pt": "Quando o alvo tem {d0}% de PV ou mais:",
+   "en": "If target's HP is {d0}% or higher:",
+   "ja": "対象のHPが{d0}％以上の場合"
+  },
+  "62": {
+   "pt": "Quando o alvo tem {d0}% de PV ou menos:",
+   "en": "If target's HP is {d0}% or less:",
+   "ja": "対象のHPが{d0}％以下の場合"
+  },
+  "63": {
+   "pt": "Quando o alvo tem {d0}% de PH ou mais:",
+   "en": "If target's SP is {d0}% or higher:",
+   "ja": "対象のSPが{d0}％以上の場合"
+  },
+  "64": {
+   "pt": "Quando o alvo tem {d0}% de PH ou menos:",
+   "en": "If target's SP is {d0}% or less:",
+   "ja": "対象のSPが{d0}％以下の場合"
+  },
+  "65": {
+   "pt": "Se o alvo está nocauteado:",
+   "en": "If target is KO'd:",
+   "ja": "対象を撃破した場合"
+  },
+  "66": {
+   "pt": "+{d0}% de dano.",
+   "en": "+{d0}% damage.",
+   "ja": "ダメージ＋{d0}％"
+  },
+  "67": {
+   "pt": "Reforça o dano causado.",
+   "en": "Increased damage.",
+   "ja": "ダメージ増加"
+  },
+  "68": {
+   "pt": "{d0}% de taxa de CRÍT.",
+   "en": "{d0}% CRT Rate.",
+   "ja": "CRT率{d0}％"
+  },
+  "69": {
+   "pt": "Recupera {d0}% de PV do usuário.",
+   "en": "Recovers user's HP by {d0}%.",
+   "ja": "自身のHP{d0}％回復"
+  },
+  "70": {
+   "pt": "Recupera {d0}% de PH do usuário.",
+   "en": "Recovers user's SP by {d0}%.",
+   "ja": "自身のSP{d0}％回復"
+  },
+  "71": {
+   "pt": "Recupera {d0}% de PV/PH do usuário.",
+   "en": "Recovers user's HP/SP by {d0}%.",
+   "ja": "自身のHP/SP{d0}％回復"
+  },
+  "72": {
+   "pt": "Reduz {d0}% do PH do alvo.",
+   "en": "Reduces target's SP by {d0}%.",
+   "ja": "対象のSP{d0}％減少"
+  },
+  "73": {
+   "pt": "{d2} chance(s) de aplicar {d1}.",
+   "en": "{d2} chance to apply {d1}.",
+   "ja": "{d2}の確率で{d1}"
+  },
+  "74": {
+   "pt": "{d2} chance(s) de {d1}.",
+   "en": "{d2} chance of {d1}.",
+   "ja": "{d2}の確率で{d1}"
+  },
+  "75": {
+   "pt": "{d1}",
+   "en": "{d1}",
+   "ja": "{d1}"
+  },
+  "76": {
+   "pt": "Remove {d1}.",
+   "en": "Removes {d1}.",
+   "ja": "{d1}解除"
+  },
+  "77": {
+   "pt": "Alvo",
+   "en": "Target",
+   "ja": "対象"
+  },
+  "78": {
+   "pt": "Usuário",
+   "en": "User",
+   "ja": "自身"
+  },
+  "79": {
+   "pt": "resistência a {d0}.",
+   "en": "{d0} resistance",
+   "ja": "{d0}耐性"
+  },
+  "80": {
+   "pt": "{d0} de poder",
+   "en": "{d0} power",
+   "ja": "{d0}威力"
+  },
+  "81": {
+   "pt": "Dano Físico",
+   "en": "physical damage",
+   "ja": "物理ダメージ"
+  },
+  "82": {
+   "pt": "Dano Mágico",
+   "en": "magic damage",
+   "ja": "魔法ダメージ"
+  },
+  "83": {
+   "pt": "Dano Físico causado",
+   "en": "physical damage dealt",
+   "ja": "物理与ダメージ"
+  },
+  "84": {
+   "pt": "Dano Mágico causado",
+   "en": "magic damage dealt",
+   "ja": "魔法与ダメージ"
+  },
+  "85": {
+   "pt": "Reforça {d0} em {n0}% por {n1} turno(s)",
+   "en": "{n0}% boost to {d0} for {n1} turn(s)",
+   "ja": "{n1}ターンの間 {d0}{n0}％アップ"
+  },
+  "86": {
+   "pt": "Reduz {d0} em {n0}% durante {n1} turno(s)",
+   "en": "{n0}% reduction to {d0} for {n1} turn(s)",
+   "ja": "{n1}ターンの間 {d0}{n0}％ダウン"
+  },
+  "87": {
+   "pt": "Reduz {d0} em {n0}%",
+   "en": "{n0}% reduction to {d0}",
+   "ja": "{d0}{n0}％軽減"
+  },
+  "88": {
+   "pt": "Aumenta {d0}",
+   "en": "boost to {d0}",
+   "ja": "{d0}アップ"
+  },
+  "89": {
+   "pt": "Reduz {d0}",
+   "en": "reduction to {d0}",
+   "ja": "{d0}ダウン"
+  },
+  "90": {
+   "pt": "Reduz {d0}",
+   "en": "reduction to {d0}",
+   "ja": "{d0}軽減"
+  },
+  "91": {
+   "pt": "Mudança de Atributo",
+   "en": "stat changes",
+   "ja": "ステータス変化"
+  },
+  "92": {
+   "pt": "{n0}%",
+   "en": "{n0}%",
+   "ja": "{n0}％"
+  },
+  "94": {
+   "pt": "{d0} {d1}",
+   "en": "{d0} {d1}",
+   "ja": "{d0}{d1}"
+  },
+  "95": {
+   "pt": "Causa Mudança de Modo.",
+   "en": "Causes Mode Change.",
+   "ja": "モードチェンジ"
+  },
+  "96": {
+   "pt": "PV",
+   "en": "HP",
+   "ja": "HP"
+  },
+  "97": {
+   "pt": "PH",
+   "en": "SP",
+   "ja": "SP"
+  },
+  "98": {
+   "pt": "PV/PH",
+   "en": "HP/SP",
+   "ja": "HP/SP"
+  },
+  "99": {
+   "pt": "",
+   "en": "",
+   "ja": ""
+  },
+  "100": {
+   "pt": "/",
+   "en": "/",
+   "ja": "/"
+  },
+  "102": {
+   "pt": "Reforça o dano causado ao tipo \"{d0}\".",
+   "en": "Increased damage to targets with {d0} Trait.",
+   "ja": "因子「{d0}」へダメージ増加"
+  }
+ }
+}

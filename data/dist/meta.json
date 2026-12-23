@@ -1,0 +1,20 @@
+{
+ "builtAt": "2026-12-23T03:38:07.315Z",
+ "steamBuildId": "23514637",
+ "layers": [
+  "base",
+  "patch",
+  "addcont_01",
+  "addcont_10",
+  "addcont_17"
+ ],
+ "languages": [
+  "pt",
+  "en",
+  "ja"
+ ],
+ "counts": {
+  "digimon": 466,
+  "skills": 763
+ }
+}

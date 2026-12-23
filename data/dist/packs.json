@@ -1,0 +1,63 @@
+{
+ "base": {
+  "kind": "base",
+  "name": {
+   "pt": "Jogo base",
+   "en": "Base game"
+  },
+  "source": "extracted",
+  "digimonCount": 453
+ },
+ "addcont_01": {
+  "kind": "dlc",
+  "storeId": "DSTS0MISEPISODE1",
+  "name": {
+   "pt": "Pacote de Digimon e Episódio 1",
+   "en": "Additional Digimon & Episode Pack 1"
+  },
+  "released": "2025-12-08",
+  "source": "extracted",
+  "digimonCount": 5
+ },
+ "addcont_02": {
+  "kind": "dlc",
+  "storeId": "DSTS0MISEPISODE2",
+  "name": {
+   "pt": "Pacote de Digimon e Episódio 2: GAKU-RAN",
+   "en": "Additional Digimon & Episode Pack 2: GAKU-RAN"
+  },
+  "released": "2026-01-21",
+  "source": "pending",
+  "digimonCount": 0
+ },
+ "addcont_03": {
+  "kind": "dlc",
+  "storeId": "DSTS0MISEPISODE3",
+  "name": {
+   "pt": "Pacote de Digimon e Episódio 3: Anti-ParadoX",
+   "en": "Additional Digimon & Episode Pack 3: Anti-ParadoX"
+  },
+  "source": "pending",
+  "digimonCount": 0
+ },
+ "addcont_10": {
+  "kind": "extra",
+  "storeId": "DSTS0MAPDUNGEONS",
+  "name": {
+   "pt": "Masmorras extras",
+   "en": "Extra dungeons"
+  },
+  "source": "extracted",
+  "digimonCount": 0
+ },
+ "addcont_17": {
+  "kind": "bonus",
+  "storeId": "DSTS0ITMPOBONUS0",
+  "name": {
+   "pt": "Bônus de pré-venda",
+   "en": "Pre-order bonus"
+  },
+  "source": "extracted",
+  "digimonCount": 8
+ }
+}

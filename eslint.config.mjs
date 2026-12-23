@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Game data pipeline and throwaway prototypes are plain Node/browser scripts
+    "pipeline/**",
+    "prototypes/**",
+    "tools/**",
+    "data/raw/**",
   ]),
 ]);
 

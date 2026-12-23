@@ -1,0 +1,40 @@
+{
+  "$comment": "Content packs. The key is the game's layer (addcont_NN, where NN = id in the game's dlc_info table). source: extracted = comes from data/raw; manual = data/manual/<key>/; pending = announced, no data yet. For a new DLC: install it, run npm run extract, and add it here (or let build mark it as unknown).",
+  "base": {
+    "kind": "base",
+    "name": { "pt": "Jogo base", "en": "Base game" },
+    "source": "extracted"
+  },
+  "addcont_01": {
+    "kind": "dlc",
+    "storeId": "DSTS0MISEPISODE1",
+    "name": { "pt": "Pacote de Digimon e Episódio 1", "en": "Additional Digimon & Episode Pack 1" },
+    "released": "2025-12-08",
+    "source": "extracted"
+  },
+  "addcont_02": {
+    "kind": "dlc",
+    "storeId": "DSTS0MISEPISODE2",
+    "name": { "pt": "Pacote de Digimon e Episódio 2: GAKU-RAN", "en": "Additional Digimon & Episode Pack 2: GAKU-RAN" },
+    "released": "2026-01-21",
+    "source": "pending"
+  },
+  "addcont_03": {
+    "kind": "dlc",
+    "storeId": "DSTS0MISEPISODE3",
+    "name": { "pt": "Pacote de Digimon e Episódio 3: Anti-ParadoX", "en": "Additional Digimon & Episode Pack 3: Anti-ParadoX" },
+    "source": "pending"
+  },
+  "addcont_10": {
+    "kind": "extra",
+    "storeId": "DSTS0MAPDUNGEONS",
+    "name": { "pt": "Masmorras extras", "en": "Extra dungeons" },
+    "source": "extracted"
+  },
+  "addcont_17": {
+    "kind": "bonus",
+    "storeId": "DSTS0ITMPOBONUS0",
+    "name": { "pt": "Bônus de pré-venda", "en": "Pre-order bonus" },
+    "source": "extracted"
+  }
+}

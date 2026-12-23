@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamer Codex protótipo</title>
+<meta name="claude:search" content="Protótipo navegável do Tamer Codex, um banco de dados e conjunto de ferramentas para Digimon Story: Time Stranger. Tem lista de Digimon com filtros, página de cada Digimon com stats, resistências, skills e evolução, montador de times com análise de cobertura, lista de skills e ranking. Visual escuro no estilo shadcn/ui, parecido com uma Pokédex ou wiki de jogo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<style type="text/tailwindcss">
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn/ui tokens (dark). Palette under test, 60-30-10 rule:
+   60% #111318 (background) · 30% #262A33 (cards and surfaces) · 10% #22D3EE (highlight) */
+:root {
+  color-scheme: dark;
+  --radius: 0.625rem;
+  --background: #111318;
+  --foreground: #f4f6f8;
+  --card: #262A33;
+  --card-foreground: #f4f6f8;
+  --popover: #262A33;
+  --popover-foreground: #f4f6f8;
+  --primary: #22D3EE;
+  --primary-foreground: #06252b;
+  --secondary: #323743;
+  --secondary-foreground: #f4f6f8;
+  --muted: #323743;
+  --muted-foreground: #a3aab8;
+  --accent: #363c49;
+  --accent-foreground: #f4f6f8;
+  --destructive: oklch(0.70 0.19 22);
+  --border: rgb(255 255 255 / 9%);
+  --input: rgb(255 255 255 / 14%);
+  --ring: rgb(34 211 238 / 60%);
+}
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+@layer base {
+  * { @apply border-border outline-ring/50; min-width: 0; }
+  html, body { background: var(--background); color: var(--foreground); }
+  body { @apply font-sans antialiased; overflow-x: clip; }
+}
+</style>
+<style>
+/* Applied before Tailwind kicks in, so the first screen doesn't flash */
+html,body{margin:0;background:#111318;color:#f5f5f5;font-family:Geist,system-ui,sans-serif}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div style="padding:48px 20px;max-width:640px;margin:auto">
+    <p style="font-size:28px;font-weight:600;margin:0 0 8px">Tamer Codex</p>
+    <p id="loading" style="color:#a1a1aa;margin:0">Carregando dados do jogo…</p>
+  </div>
+</div>
+<div id="dialog-root"></div>
+<div id="theme-root"></div>
+<script src="app.js"></script>
+</body>
+</html>

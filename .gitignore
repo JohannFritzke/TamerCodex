@@ -37,3 +37,8 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# game data pipeline (extracted from the user's own game install, never committed)
+/tools/
+/data/raw/
+/pipeline/config.local.json

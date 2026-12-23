@@ -9,7 +9,12 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "data:setup": "node pipeline/setup-tools.mjs",
+    "data:extract": "node pipeline/extract.mjs",
+    "data:build": "node pipeline/build.mjs && node pipeline/validate.mjs",
+    "data:validate": "node pipeline/validate.mjs",
+    "proto:data": "node prototypes/build-data.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -34,5 +39,9 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "description": "Banco de dados e ferramentas de Digimon Story: Time Stranger (fan site)",
+  "engines": {
+    "node": ">=20"
   }
 }
