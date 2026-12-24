@@ -6,12 +6,13 @@ import type { EvoGraphNode } from "@/lib/view-types"
 export const dynamic = "force-static"
 
 export function GET() {
-  const { digimon } = getGame()
+  const { digimon, images } = getGame()
   const nodes: EvoGraphNode[] = digimon.map((d) => ({
     id: d.id,
     slug: slugOf(d.key),
     n: { pt: d.name.pt ?? d.name.en ?? "", en: d.name.en ?? d.name.pt ?? "" },
     c: d.color ?? "#555555",
+    art: images.art.has(d.id),
     g: d.generation,
     to: d.evolvesTo,
     fr: d.evolvesFrom,

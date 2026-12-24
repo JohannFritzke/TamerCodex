@@ -40,6 +40,13 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemTitle,
+} from "@/components/ui/item"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -318,164 +325,174 @@ export function TeamBuilder({
         <div className="grid gap-3 md:grid-cols-3">{[3, 4, 5].map(slot)}</div>
       </section>
 
-      <div role="tablist" className="grid gap-3 sm:grid-cols-3">
-        <SummaryTab
-          active={panel === "coverage"}
-          onClick={() => setPanel("coverage")}
-          label={t.team.coverage}
-          value={`${analysis.pct}%`}
-          note={t.team.coverageShort}
-        />
-        <SummaryTab
-          active={panel === "weak"}
-          onClick={() => setPanel("weak")}
-          label={t.team.sharedWeak}
-          value={String(sharedWeak.length)}
-          note={
-            sharedWeak.length
-              ? sharedWeak.map((e) => names.elements[e]).join(", ")
-              : t.team.noShared
-          }
-          warn={sharedWeak.length > 0}
-        />
-        <SummaryTab
-          active={panel === "roles"}
-          onClick={() => setPanel("roles")}
-          label={t.team.roles}
-          value={
-            missing.length
-              ? `${ROLE_KEYS.length - missing.length}/${ROLE_KEYS.length}`
-              : "✓"
-          }
-          note={
-            missing.length
-              ? `${t.team.missing}: ${roleNames(missing)}`
-              : t.team.allRoles
-          }
-        />
-      </div>
+      <Tabs
+        value={panel}
+        onValueChange={(v) => setPanel(v as Panel)}
+        className="gap-6"
+      >
+        <TabsList className="grid w-full gap-3 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:grid-cols-3">
+          <SummaryTab
+            value="coverage"
+            label={t.team.coverage}
+            stat={`${analysis.pct}%`}
+            note={t.team.coverageShort}
+          />
+          <SummaryTab
+            value="weak"
+            label={t.team.sharedWeak}
+            stat={String(sharedWeak.length)}
+            note={
+              sharedWeak.length
+                ? sharedWeak.map((e) => names.elements[e]).join(", ")
+                : t.team.noShared
+            }
+            warn={sharedWeak.length > 0}
+          />
+          <SummaryTab
+            value="roles"
+            label={t.team.roles}
+            stat={
+              missing.length
+                ? `${ROLE_KEYS.length - missing.length}/${ROLE_KEYS.length}`
+                : "✓"
+            }
+            note={
+              missing.length
+                ? `${t.team.missing}: ${roleNames(missing)}`
+                : t.team.allRoles
+            }
+          />
+        </TabsList>
 
-      {panel === "coverage" && (
-        <Card>
-          <CardHeader>
-            <CardTitle>{t.team.coverage}</CardTitle>
-            <CardDescription>{t.team.coverageDescription}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <div>
-              <p className="font-heading text-4xl font-semibold tabular-nums">
-                {analysis.pct}%
-              </p>
-              <p className="text-sm text-muted-foreground">
-                {fmt(t.team.coverageLong, { p: analysis.pct })}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {ELEMENTS.map((e) => (
-                <Badge
-                  key={e}
-                  variant="outline"
-                  className={cn(!analysis.elements.has(e) && "opacity-35")}
-                >
-                  <ElementDot element={e} />
-                  {names.elements[e]}
-                </Badge>
-              ))}
-            </div>
-            {analysis.walls.length > 0 && (
-              <div className="grid gap-2">
-                <p className="text-sm text-muted-foreground">
-                  {t.team.walls} ({analysis.walls.length})
-                </p>
-                <div className="flex flex-wrap gap-1">
-                  {analysis.walls.slice(0, 12).map((x) => (
-                    <DigimonLink
-                      key={x.id}
-                      digimon={x}
-                      locale={locale}
-                      size={22}
-                    />
-                  ))}
-                  {analysis.walls.length > 12 && (
-                    <span className="self-center text-sm text-muted-foreground">
-                      +{analysis.walls.length - 12}
-                    </span>
-                  )}
-                </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      )}
-
-      {panel === "weak" && (
-        <Card>
-          <CardHeader>
-            <CardTitle>{t.team.weaknesses}</CardTitle>
-            <CardDescription>{t.team.weaknessesDescription}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {active.length ? (
-              <WeakMatrix active={active} locale={locale} t={t} names={names} />
-            ) : (
-              <p className="text-sm text-muted-foreground">{t.common.none}</p>
-            )}
-          </CardContent>
-        </Card>
-      )}
-
-      {panel === "roles" && (
-        <div className="grid gap-6 md:grid-cols-2">
+        <TabsContent value="coverage">
           <Card>
             <CardHeader>
-              <CardTitle>{t.team.roles}</CardTitle>
+              <CardTitle>{t.team.coverage}</CardTitle>
+              <CardDescription>{t.team.coverageDescription}</CardDescription>
             </CardHeader>
-            <CardContent className="flex flex-col gap-3">
-              <div className="flex flex-wrap gap-2">
-                {ROLE_KEYS.map((k) => {
-                  const has = !missing.includes(k)
-                  return (
-                    <Badge
-                      key={k}
-                      variant={has ? "secondary" : "outline"}
-                      className={cn(
-                        !has && "border-dashed text-muted-foreground"
-                      )}
-                    >
-                      {has ? <CheckIcon data-icon="inline-start" /> : null}
-                      {t.team.roleNames[k]}
-                    </Badge>
-                  )
-                })}
-              </div>
-              {missing.length > 0 && (
-                <p className="text-sm text-muted-foreground">
-                  {t.team.missing}: {roleNames(missing)}
+            <CardContent className="flex flex-col gap-4">
+              <div>
+                <p className="font-heading text-4xl font-semibold tabular-nums">
+                  {analysis.pct}%
                 </p>
+                <p className="text-sm text-muted-foreground">
+                  {fmt(t.team.coverageLong, { p: analysis.pct })}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {ELEMENTS.map((e) => (
+                  <Badge
+                    key={e}
+                    variant="outline"
+                    className={cn(!analysis.elements.has(e) && "opacity-35")}
+                  >
+                    <ElementDot element={e} />
+                    {names.elements[e]}
+                  </Badge>
+                ))}
+              </div>
+              {analysis.walls.length > 0 && (
+                <div className="grid gap-2">
+                  <p className="text-sm text-muted-foreground">
+                    {t.team.walls} ({analysis.walls.length})
+                  </p>
+                  <div className="flex flex-wrap gap-1">
+                    {analysis.walls.slice(0, 12).map((x) => (
+                      <DigimonLink
+                        key={x.id}
+                        digimon={x}
+                        locale={locale}
+                        size={22}
+                      />
+                    ))}
+                    {analysis.walls.length > 12 && (
+                      <span className="self-center text-sm text-muted-foreground">
+                        +{analysis.walls.length - 12}
+                      </span>
+                    )}
+                  </div>
+                </div>
               )}
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="weak">
           <Card>
             <CardHeader>
-              <CardTitle>{t.team.attributes}</CardTitle>
-              <CardDescription>{t.team.attributeTriangle}</CardDescription>
+              <CardTitle>{t.team.weaknesses}</CardTitle>
+              <CardDescription>{t.team.weaknessesDescription}</CardDescription>
             </CardHeader>
-            <CardContent className="grid grid-cols-3 gap-3">
-              {[0, 1, 2].map((a) => (
-                <div key={a} className="rounded-lg border p-3">
-                  <span className="inline-flex items-center gap-1.5 text-sm">
-                    <Dot color={ATTRIBUTE_COLOR[a]} />
-                    {names.attributes[a]}
-                  </span>
-                  <p className="font-heading text-2xl font-semibold tabular-nums">
-                    {active.filter((d) => d.attr === a).length}
-                  </p>
-                </div>
-              ))}
+            <CardContent>
+              {active.length ? (
+                <WeakMatrix
+                  active={active}
+                  locale={locale}
+                  t={t}
+                  names={names}
+                />
+              ) : (
+                <p className="text-sm text-muted-foreground">{t.common.none}</p>
+              )}
             </CardContent>
           </Card>
-        </div>
-      )}
+        </TabsContent>
+
+        <TabsContent value="roles">
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card>
+              <CardHeader>
+                <CardTitle>{t.team.roles}</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-3">
+                <div className="flex flex-wrap gap-2">
+                  {ROLE_KEYS.map((k) => {
+                    const has = !missing.includes(k)
+                    return (
+                      <Badge
+                        key={k}
+                        variant={has ? "secondary" : "outline"}
+                        className={cn(
+                          !has && "border-dashed text-muted-foreground"
+                        )}
+                      >
+                        {has ? <CheckIcon data-icon="inline-start" /> : null}
+                        {t.team.roleNames[k]}
+                      </Badge>
+                    )
+                  })}
+                </div>
+                {missing.length > 0 && (
+                  <p className="text-sm text-muted-foreground">
+                    {t.team.missing}: {roleNames(missing)}
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>{t.team.attributes}</CardTitle>
+                <CardDescription>{t.team.attributeTriangle}</CardDescription>
+              </CardHeader>
+              <CardContent className="grid grid-cols-3 gap-3">
+                {[0, 1, 2].map((a) => (
+                  <Item key={a} variant="outline">
+                    <ItemContent>
+                      <ItemDescription className="inline-flex items-center gap-1.5">
+                        <Dot color={ATTRIBUTE_COLOR[a]} />
+                        {names.attributes[a]}
+                      </ItemDescription>
+                      <ItemTitle className="font-heading text-2xl font-semibold tabular-nums">
+                        {active.filter((d) => d.attr === a).length}
+                      </ItemTitle>
+                    </ItemContent>
+                  </Item>
+                ))}
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+      </Tabs>
 
       <CommandDialog
         open={picking != null}
@@ -592,31 +609,24 @@ function WeakMatrix({
   )
 }
 
+/** Summary number that also works as the tab of its panel */
 function SummaryTab({
-  active,
-  onClick,
-  label,
   value,
+  label,
+  stat,
   note,
   warn,
 }: {
-  active: boolean
-  onClick: () => void
+  value: Panel
   label: string
-  value: string
+  stat: string
   note: string
   warn?: boolean
 }) {
   return (
-    <button
-      type="button"
-      role="tab"
-      aria-selected={active}
-      onClick={onClick}
-      className={cn(
-        "grid gap-0.5 rounded-lg bg-card px-4 py-3 text-left ring-1 ring-foreground/10 transition-shadow hover:ring-ring/60",
-        active && "ring-2 ring-ring"
-      )}
+    <TabsTrigger
+      value={value}
+      className="h-auto flex-col items-start gap-0.5 rounded-lg px-4 py-3 text-left whitespace-normal ring-1 ring-foreground/10"
     >
       <span className="text-sm text-muted-foreground">{label}</span>
       <span
@@ -625,10 +635,12 @@ function SummaryTab({
           warn && "text-destructive"
         )}
       >
-        {value}
+        {stat}
       </span>
-      <span className="truncate text-xs text-muted-foreground">{note}</span>
-    </button>
+      <span className="w-full truncate text-xs font-normal text-muted-foreground">
+        {note}
+      </span>
+    </TabsTrigger>
   )
 }
 

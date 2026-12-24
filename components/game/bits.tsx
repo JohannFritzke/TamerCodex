@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { ATTRIBUTE_COLOR, ELEMENT_COLOR, contrastText, type ElementKey } from "@/lib/constants"
 import type { DigimonMini } from "@/lib/view-types"
@@ -10,18 +10,30 @@ import type { DigimonMini } from "@/lib/view-types"
 
 const initials = (name: string) => name.replace(/[^A-Za-z0-9 ]/g, "").slice(0, 2).toUpperCase()
 
-/** Digimon avatar: initials on the Digimon's own color, until we have images */
+/** Paths of the images extracted by `npm run data:images` */
+export const artUrl = (slug: string, size: 160 | 512 = 160) => `/digimon/art/${size}/${slug}.webp`
+export const dotUrl = (slug: string) => `/digimon/dot/${slug}.png`
+
+/** Digimon avatar: the official art on a tint of its color; initials while it loads or when there is none */
 export function DigimonAvatar({
   digimon,
   size = 32,
   className,
 }: {
-  digimon: Pick<DigimonMini, "name" | "color">
+  digimon: Pick<DigimonMini, "name" | "color"> & Partial<Pick<DigimonMini, "slug" | "art">>
   size?: number
   className?: string
 }) {
+  const hasArt = Boolean(digimon.art && digimon.slug)
   return (
-    <Avatar className={cn("shrink-0", className)} style={{ width: size, height: size }} aria-hidden>
+    <Avatar
+      className={cn("shrink-0", className)}
+      style={{ width: size, height: size, background: hasArt ? `${digimon.color}33` : undefined }}
+      aria-hidden
+    >
+      {hasArt && (
+        <AvatarImage src={artUrl(digimon.slug!)} alt="" loading="lazy" className="scale-110 object-contain p-[6%]" />
+      )}
       <AvatarFallback
         className="font-semibold"
         style={{
@@ -33,6 +45,26 @@ export function DigimonAvatar({
         {initials(digimon.name)}
       </AvatarFallback>
     </Avatar>
+  )
+}
+
+/**
+ * The game's pixel sprite (2x2 frames of 16px), alternating the two idle frames
+ * like a virtual pet. Scaled with pixelated rendering; still when the user prefers less motion.
+ */
+export function DotSprite({ slug, size = 64, className }: { slug: string; size?: number; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn("inline-block animate-[dot-idle_1s_steps(1)_infinite] motion-reduce:animate-none", className)}
+      style={{
+        width: size,
+        height: size,
+        backgroundImage: `url(${dotUrl(slug)})`,
+        backgroundSize: "200% 200%",
+        imageRendering: "pixelated",
+      }}
+    />
   )
 }
 
@@ -69,28 +101,25 @@ export function ElementBadge({ element, name }: { element: string; name: string 
 }
 
 /** Damage multiplier symbol: ◎ 2x · ○ 1.5x · – 1x · △ 0.5x · × immune */
-const MULT: Record<string, { sym: string; className: string }> = {
-  "2": { sym: "◎", className: "bg-destructive/20 text-destructive" },
-  "1.5": { sym: "○", className: "bg-destructive/10 text-destructive" },
-  "1": { sym: "–", className: "text-muted-foreground" },
-  "0.5": { sym: "△", className: "bg-primary/15 text-primary" },
-  "0": { sym: "×", className: "bg-primary text-primary-foreground" },
+const MULT: Record<string, { sym: string; variant: "destructive" | "outline" | "ghost" | "secondary" | "default" }> = {
+  "2": { sym: "◎", variant: "destructive" },
+  "1.5": { sym: "○", variant: "outline" },
+  "1": { sym: "–", variant: "ghost" },
+  "0.5": { sym: "△", variant: "secondary" },
+  "0": { sym: "×", variant: "default" },
 }
 export const multiplierSymbol = (value: number) => (MULT[String(value)] ?? MULT["1"]).sym
 
 export function Multiplier({ value, className }: { value: number; className?: string }) {
   const m = MULT[String(value)] ?? MULT["1"]
   return (
-    <span
+    <Badge
+      variant={m.variant}
       title={`${value}x`}
-      className={cn(
-        "inline-flex h-6 min-w-8 items-center justify-center rounded-md border px-1.5 text-xs font-semibold",
-        m.className,
-        className
-      )}
+      className={cn("min-w-8 text-xs", value === 1.5 && "text-destructive", value === 1 && "text-muted-foreground", className)}
     >
       {m.sym}
-    </span>
+    </Badge>
   )
 }
 

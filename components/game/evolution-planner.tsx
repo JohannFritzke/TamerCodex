@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { DigimonAvatar } from "@/components/game/bits"
@@ -78,7 +79,10 @@ export function EvolutionPlanner({
   const pick = (column: number, id: number) =>
     setPath((p) => (p[column] === id ? p.slice(0, column) : [...p.slice(0, column), id]))
 
-  const card = (node: EvoGraphNode, opts: { column?: number; start?: boolean; partner?: boolean; selected?: boolean; inRoute?: boolean }) => (
+  const card = (
+    node: EvoGraphNode,
+    opts: { column?: number; start?: boolean; partner?: boolean; selected?: boolean; inRoute?: boolean; stacked?: boolean }
+  ) => (
     <EvoCard
       key={node.id}
       node={node}
@@ -93,13 +97,27 @@ export function EvolutionPlanner({
     />
   )
 
+  // De-evolving, the other form goes below the card, in the same column: the previous
+  // Digimon can turn into either one. Evolving, it goes beside the card.
+  const below = dir === "fr"
   const partners = (node: EvoGraphNode | undefined) => {
     if (!node) return null
     const others = formPartners(node, graph).map((id) => graph.get(id)!).filter(Boolean)
     if (!others.length) return null
+    if (below) {
+      return (
+        <div className="grid w-52 justify-items-center gap-2">
+          <span className="text-primary" title={t.planner.formChange}>
+            <RefreshCwIcon className="size-5" aria-hidden />
+            <span className="sr-only">{t.planner.formChange}</span>
+          </span>
+          {others.map((p) => card(p, { partner: true }))}
+        </div>
+      )
+    }
     return (
       <>
-        <span className="mt-[4.25rem] self-start text-primary" title={t.planner.formChange}>
+        <span className="mt-[42px] self-start text-primary" title={t.planner.formChange}>
           <RefreshCwIcon className="size-5" aria-hidden />
           <span className="sr-only">{t.planner.formChange}</span>
         </span>
@@ -138,24 +156,43 @@ export function EvolutionPlanner({
           <div className="grid content-start gap-2">
             <span className="text-xs font-medium text-muted-foreground">{t.planner.start}</span>
             {card(root, { start: true })}
+            {below && partners(root)}
           </div>
-          {partners(root)}
+          {!below && partners(root)}
           {columns.map((c, i) => (
             <React.Fragment key={i}>
-              <Arrow className="mt-[4.5rem] size-4 shrink-0 text-muted-foreground" aria-hidden />
+              <Arrow className="mt-[44px] size-4 shrink-0 text-muted-foreground" aria-hidden />
               <div className="grid content-start gap-2">
                 <span className="text-xs font-medium text-muted-foreground">
                   {t.planner.step} {i + 1} · {c.options.length}
                 </span>
-                {c.options.map((x) =>
-                  card(x, {
-                    column: i,
-                    selected: x.id === c.selected,
-                    inRoute: x.id !== c.selected && chain.slice(0, i + 1).includes(x.id),
-                  })
-                )}
+                {/* Stack: each card shows only its header; the hovered one comes up whole */}
+                <div className="flex flex-col">
+                  {c.options.map((x, k) => {
+                    const last = k === c.options.length - 1
+                    return (
+                      <div
+                        key={x.id}
+                        className={cn(
+                          "group/stack relative w-52 hover:z-30 has-focus-visible:z-30",
+                          !last && "h-14"
+                        )}
+                      >
+                        <div className={cn(!last && "absolute inset-x-0 top-0")}>
+                          {card(x, {
+                            column: i,
+                            selected: x.id === c.selected,
+                            inRoute: x.id !== c.selected && chain.slice(0, i + 1).includes(x.id),
+                            stacked: true,
+                          })}
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+                {below && c.selected != null && partners(graph.get(c.selected))}
               </div>
-              {c.selected != null && partners(graph.get(c.selected))}
+              {!below && c.selected != null && partners(graph.get(c.selected))}
             </React.Fragment>
           ))}
         </div>
@@ -177,6 +214,7 @@ function EvoCard({
   partner,
   selected,
   inRoute,
+  stacked,
   onPick,
 }: {
   node: EvoGraphNode
@@ -190,6 +228,8 @@ function EvoCard({
   partner?: boolean
   selected?: boolean
   inRoute?: boolean
+  /** Inside a stacked column: lifts and highlights on hover */
+  stacked?: boolean
   onPick?: () => void
 }) {
   const next = evoOptions(node, dir, graph).length
@@ -202,17 +242,17 @@ function EvoCard({
   const body = (
     <>
       <div
-        className="grid h-16 place-items-center"
+        className="flex h-14 shrink-0 items-center gap-2 px-2"
         style={{ background: `linear-gradient(135deg, ${node.c}, transparent 85%)` }}
       >
-        <DigimonAvatar digimon={{ name, color: node.c }} size={40} />
-      </div>
-      <div className="grid gap-1 p-2">
+        <DigimonAvatar digimon={{ name, color: node.c, slug: node.slug, art: node.art }} size={36} className="ring-2 ring-card" />
         <span className="truncate text-sm font-medium">{name}</span>
-        {inRoute && <span className="text-[11px] text-muted-foreground">{t.planner.alreadyInRoute}</span>}
-        <span className="text-[11px] text-muted-foreground">
-          {generationName}
-          {next > 0 && ` · ${next === 1 ? t.planner.option : fmt(t.planner.options, { n: next })}`}
+      </div>
+      <CardContent className="flex min-h-0 flex-col gap-1.5 py-2">
+        <span className="shrink-0 truncate text-[11px] text-muted-foreground">
+          {inRoute
+            ? t.planner.alreadyInRoute
+            : `${generationName}${next > 0 ? ` · ${next === 1 ? t.planner.option : fmt(t.planner.options, { n: next })}` : ""}`}
         </span>
         {showReq && node.rq && (
           <div className="flex flex-wrap gap-1">
@@ -227,32 +267,42 @@ function EvoCard({
               </Badge>
             ))}
             {node.rq.j.map((id) => graph.get(id)).filter(Boolean).map((p) => (
-              <Badge key={p!.id} variant="outline">
-                + {p!.n[locale]}
+              <Badge key={p!.id} variant="outline" className="max-w-full">
+                <span className="truncate">+ {p!.n[locale]}</span>
               </Badge>
             ))}
           </div>
         )}
-      </div>
+      </CardContent>
     </>
   )
-  const className = cn(
-    "grid w-40 shrink-0 overflow-hidden rounded-lg border bg-card text-left transition-colors",
-    start && "border-ring/60",
-    selected && "border-ring ring-[3px] ring-ring/30"
+  const card = (
+    <Card
+      size="sm"
+      className={cn(
+        "h-[184px] w-52 shrink-0 gap-0 py-0 text-left transition-all duration-150",
+        start && "ring-ring/60",
+        selected && "ring-2 ring-ring",
+        !still && !inRoute && "group-hover/evo:ring-ring/60",
+        inRoute && "*:opacity-45",
+        stacked && "shadow-md group-hover/stack:-translate-y-1 group-hover/stack:shadow-xl group-hover/stack:ring-ring"
+      )}
+    >
+      {body}
+    </Card>
   )
 
   // Start, form-change and end-of-line cards: no click, but they don't look disabled
-  if (still) return <div className={className}>{body}</div>
+  if (still) return card
   return (
     <button
       type="button"
       aria-pressed={selected}
       disabled={inRoute}
       onClick={onPick}
-      className={cn(className, inRoute ? "cursor-default opacity-45" : "cursor-pointer hover:border-ring/60")}
+      className="group/evo rounded-lg text-left outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default"
     >
-      {body}
+      {card}
     </button>
   )
 }

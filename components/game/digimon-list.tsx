@@ -177,7 +177,7 @@ export function DigimonList({
 
       {list.length ? (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
             {list.slice(0, shownCount).map((d) => (
               <DigimonCard key={d.id} d={d} locale={locale} t={t} names={names} total={nf.format(sum(statsOf(d)))} />
             ))}

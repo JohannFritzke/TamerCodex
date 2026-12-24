@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <ThemeProvider forcedTheme="dark" defaultTheme="dark" enableSystem={false}>
           <TooltipProvider>
             <SiteHeader locale={locale} t={t} />
-            <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:py-8">{children}</main>
+            <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-10 md:py-8">{children}</main>
             <SiteFooter t={t} />
           </TooltipProvider>
         </ThemeProvider>

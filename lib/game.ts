@@ -1,6 +1,6 @@
 import "server-only"
 
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
 import type { Digimon, Lookups, Meta, Packs, Skill, Localized } from "@/data/types"
@@ -23,9 +23,18 @@ interface Game {
   skillById: Map<number, Skill>
   /** skill id -> ids of the Digimon that learn it (signature or by level) */
   learners: Map<number, number[]>
+  /** Ids with extracted images (npm run data:images); empty when not extracted */
+  images: { art: Set<number>; dot: Set<number> }
 }
 
 let cache: Game | null = null
+
+function readImages(): Game["images"] {
+  const file = join(process.cwd(), "data", "dist", "images.json")
+  if (!existsSync(file)) return { art: new Set(), dot: new Set() }
+  const index = JSON.parse(readFileSync(file, "utf8")) as { art: number[]; dot: number[] }
+  return { art: new Set(index.art), dot: new Set(index.dot) }
+}
 
 export function getGame(): Game {
   if (cache) return cache
@@ -45,6 +54,7 @@ export function getGame(): Game {
     lookups: read<Lookups>("lookups.json"),
     packs: read<Packs>("packs.json"),
     meta: read<Meta>("meta.json"),
+    images: readImages(),
     byId: new Map(digimon.map((d) => [d.id, d])),
     bySlug: new Map(digimon.map((d) => [slugOf(d.key), d])),
     skillById: new Map(skills.map((s) => [s.id, s])),
@@ -54,8 +64,12 @@ export function getGame(): Game {
 }
 
 /** URL slug from the game key: "OMEGAMON_ALTER_B" -> "omegamon-alter-b" */
+/** URL and file name of a Digimon, from its internal key; data/manual/slugs.json fixes the odd ones */
+const SLUG_FIXES: Record<string, string> = JSON.parse(
+  readFileSync(join(process.cwd(), "data", "manual", "slugs.json"), "utf8")
+)
 export const slugOf = (key: string) =>
-  key.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+  SLUG_FIXES[key] ?? key.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
 
 /** Text in the current language, falling back to the other one */
 export const loc = (value: Localized | null | undefined, locale: Locale): string =>

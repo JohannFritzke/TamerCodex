@@ -5,6 +5,7 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { DigimonAvatar } from "@/components/game/bits"
@@ -98,29 +99,33 @@ export function RankingBoard({
         <CardContent className="flex flex-col gap-3">
           <div className="grid gap-2">
             {groups.map((g) => (
-              <div key={g.tier} className="grid grid-cols-[3.5rem_minmax(0,1fr)] overflow-hidden rounded-lg border">
+              <Card key={g.tier} size="sm" className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-0 py-0">
                 <div className={cn("grid place-items-center font-heading text-2xl font-bold", TIER_CLASS[g.tier])}>
                   {g.tier}
                 </div>
-                <div className="flex flex-wrap gap-2 bg-background/40 p-2">
+                <ItemGroup className="flex-row flex-wrap gap-2 p-2">
                   {g.items.map((x) => (
-                    <Link
+                    <Item
                       key={x.d.id}
-                      href={`/${locale}/digimon/${x.d.slug}`}
+                      variant="outline"
+                      size="xs"
+                      className="w-auto flex-nowrap"
                       title={`${x.d.name}: ${x.score}`}
-                      className="flex items-center gap-2 rounded-md border bg-card px-2 py-1.5 transition-colors hover:border-ring/60"
+                      render={<Link href={`/${locale}/digimon/${x.d.slug}`} />}
                     >
-                      <DigimonAvatar digimon={x.d} size={28} />
-                      <span className="grid leading-tight">
-                        <span className="text-sm font-medium">{x.d.name}</span>
-                        <span className="text-xs text-muted-foreground tabular-nums">
+                      <ItemMedia>
+                        <DigimonAvatar digimon={x.d} size={28} />
+                      </ItemMedia>
+                      <ItemContent>
+                        <ItemTitle className="text-sm">{x.d.name}</ItemTitle>
+                        <ItemDescription className="tabular-nums">
                           {x.score} · {generationNames[x.d.gen]}
-                        </span>
-                      </span>
-                    </Link>
+                        </ItemDescription>
+                      </ItemContent>
+                    </Item>
                   ))}
-                </div>
-              </div>
+                </ItemGroup>
+              </Card>
             ))}
           </div>
           <p className="text-xs text-muted-foreground">{t.ranking.tierNote}</p>

@@ -5,7 +5,7 @@ import { getGame, slugOf } from "@/lib/game"
 export const dynamic = "force-static"
 
 export function GET() {
-  const { digimon, skills, lookups, learners } = getGame()
+  const { digimon, skills, lookups, learners, images } = getGame()
   const two = (v: { pt?: string; en?: string } | null | undefined) => ({
     pt: v?.pt ?? v?.en ?? "",
     en: v?.en ?? v?.pt ?? "",
@@ -15,6 +15,7 @@ export function GET() {
       slug: slugOf(d.key),
       fg: d.fieldGuide,
       color: d.color ?? "#555555",
+      art: images.art.has(d.id),
       n: two(d.name),
       gen: two(lookups.generations[String(d.generation)]),
     })),

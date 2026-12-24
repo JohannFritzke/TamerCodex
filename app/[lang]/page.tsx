@@ -64,15 +64,15 @@ export default async function HomePage() {
         <h2 className="font-heading text-xl font-semibold">{t.home.browseByGen}</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {MAIN_GENERATIONS.map((g) => (
-            <Link
-              key={g}
-              href={`/${locale}/digimon?gen=${g}`}
-              className="grid gap-1 rounded-lg bg-card px-4 py-4 ring-1 ring-foreground/10 transition-shadow hover:ring-ring/60"
-            >
-              <span className="text-sm font-semibold">{names.generations[g]}</span>
-              <span className="text-xs text-muted-foreground tabular-nums">
-                {fmt(t.common.countDigimon, { n: digimon.filter((d) => d.generation === g).length })}
-              </span>
+            <Link key={g} href={`/${locale}/digimon?gen=${g}`} className="group/link rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Card size="sm" className="h-full transition-shadow group-hover/link:ring-ring/60">
+                <CardHeader>
+                  <CardTitle>{names.generations[g]}</CardTitle>
+                  <CardDescription className="tabular-nums">
+                    {fmt(t.common.countDigimon, { n: digimon.filter((d) => d.generation === g).length })}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
             </Link>
           ))}
         </div>

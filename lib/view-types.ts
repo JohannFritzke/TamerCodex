@@ -6,6 +6,8 @@ export interface DigimonMini {
   name: string
   color: string
   gen: number
+  /** Has official art in /digimon/art/ */
+  art: boolean
 }
 
 export interface DigimonCardView extends DigimonMini {
@@ -51,6 +53,7 @@ export interface EvoGraphNode {
   slug: string
   n: { pt: string; en: string }
   c: string
+  art: boolean
   g: number
   to: number[]
   fr: number[]

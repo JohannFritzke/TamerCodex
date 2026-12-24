@@ -14,7 +14,9 @@
     "data:extract": "node pipeline/extract.mjs",
     "data:build": "node pipeline/build.mjs && node pipeline/validate.mjs",
     "data:validate": "node pipeline/validate.mjs",
-    "proto:data": "node prototypes/build-data.mjs"
+    "proto:data": "node prototypes/build-data.mjs",
+    "data:images": "node pipeline/images.mjs",
+    "data:anims": "node pipeline/anims.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -39,6 +41,7 @@
     "eslint-config-next": "16.5.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

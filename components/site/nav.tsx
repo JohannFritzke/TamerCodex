@@ -2,9 +2,13 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { cn } from "@/lib/utils"
 
-import { buttonVariants } from "@/components/ui/button"
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+} from "@/components/ui/navigation-menu"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { locales, type Locale } from "@/lib/i18n"
 
@@ -12,22 +16,25 @@ import { locales, type Locale } from "@/lib/i18n"
 export function NavLinks({ locale, items }: { locale: Locale; items: { href: string; label: string }[] }) {
   const pathname = usePathname()
   return (
-    <nav className="flex items-center gap-0.5 overflow-x-auto">
-      {items.map((item) => {
-        const href = `/${locale}${item.href}`
-        const active = item.href === "" ? pathname === href : pathname.startsWith(href)
-        return (
-          <Link
-            key={item.href}
-            href={href}
-            aria-current={active ? "page" : undefined}
-            className={cn(buttonVariants({ variant: active ? "secondary" : "ghost", size: "sm" }))}
-          >
-            {item.label}
-          </Link>
-        )
-      })}
-    </nav>
+    <NavigationMenu>
+      <NavigationMenuList>
+        {items.map((item) => {
+          const href = `/${locale}${item.href}`
+          const active = item.href === "" ? pathname === href : pathname.startsWith(href)
+          return (
+            <NavigationMenuItem key={item.href}>
+              <NavigationMenuLink
+                active={active}
+                render={<Link href={href} />}
+                className="font-medium"
+              >
+                {item.label}
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+          )
+        })}
+      </NavigationMenuList>
+    </NavigationMenu>
   )
 }
 

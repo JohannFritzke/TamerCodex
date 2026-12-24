@@ -6,19 +6,17 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { AttributeBadge, DigimonAvatar, DigimonLink, ElementDot, Multiplier, multiplierSymbol } from "@/components/game/bits"
-import { AddToTeamButton, StatsCard, type StatSet } from "@/components/game/digimon-client"
+import { AttributeBadge, DigimonAvatar, ElementDot } from "@/components/game/bits"
+import { AddToTeamButton, StatsCard } from "@/components/game/digimon-client"
 import { EvolutionPlanner } from "@/components/game/evolution-planner"
 import { SkillItem, kindName } from "@/components/game/skill-item"
-import { ELEMENTS } from "@/lib/constants"
-import type { Digimon, Skill } from "@/data/types"
-import { fmt, type Locale } from "@/lib/i18n"
-import { getDictionary, getLocale, type Dictionary } from "@/lib/dictionaries"
+import { EvoChips, ResistCard, skillCard, statSet } from "@/components/game/digimon-sections"
+import type { Skill } from "@/data/types"
+import { fmt } from "@/lib/i18n"
+import { getDictionary, getLocale } from "@/lib/dictionaries"
 import { getGame, loc, slugOf, statArray } from "@/lib/game"
-import { lookupNames, miniOf, skillText } from "@/lib/views"
-import type { LookupNames, SkillCardView } from "@/lib/view-types"
+import { lookupNames, miniOf } from "@/lib/views"
 import { cn } from "@/lib/utils"
 
 // Every Digimon page is prerendered, in both languages.
@@ -40,29 +38,6 @@ export async function generateMetadata(props: PageProps<"/[lang]/digimon/[slug]"
   const locale = await getLocale()
   return { title: loc(d.name, locale), description: loc(d.profile, locale) || undefined }
 }
-
-/** Values, positions and scale of one stat set among every Digimon */
-function statSet(d: Digimon, pick: (x: Digimon) => number[] | null): StatSet | null {
-  const values = pick(d)
-  if (!values) return null
-  const all = getGame().digimon.map(pick).filter((x): x is number[] => Boolean(x))
-  return {
-    values,
-    ranks: values.map((v, i) => 1 + all.filter((x) => x[i] > v).length),
-    max: values.map((_, i) => Math.max(...all.map((x) => x[i]))),
-  }
-}
-
-const skillCard = (s: Skill, locale: Locale): SkillCardView => ({
-  id: s.id,
-  name: loc(s.name, locale),
-  text: skillText(s, locale),
-  kind: s.kind,
-  element: s.element,
-  power: s.power,
-  hits: s.hits ? [s.hits.min, s.hits.max] : null,
-  sp: s.spCost,
-})
 
 export default async function DigimonPage(props: PageProps<"/[lang]/digimon/[slug]">) {
   const d = await findDigimon(props)
@@ -266,74 +241,6 @@ export default async function DigimonPage(props: PageProps<"/[lang]/digimon/[slu
           </Card>
         </TabsContent>
       </Tabs>
-    </div>
-  )
-}
-
-function ResistCard({ d, t, names }: { d: Digimon; t: Dictionary; names: LookupNames }) {
-  const values = ELEMENTS.map((e) => d.resistances[e])
-  const group = (label: string, test: (v: number) => boolean) => {
-    const els = ELEMENTS.filter((_, i) => test(values[i]))
-    return (
-      <div className="grid gap-1.5">
-        <span className="text-xs text-muted-foreground">{label}</span>
-        <div className="flex flex-wrap gap-1.5">
-          {els.length ? (
-            els.map((e) => (
-              <Badge key={e} variant="outline">
-                <ElementDot element={e} />
-                {names.elements[e]} {multiplierSymbol(d.resistances[e])}
-              </Badge>
-            ))
-          ) : (
-            <span className="text-sm text-muted-foreground">{t.common.none}</span>
-          )}
-        </div>
-      </div>
-    )
-  }
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t.digimon.resistances}</CardTitle>
-        <CardDescription>{t.common.resistLegend}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="grid gap-3">
-          {group(t.common.weakTo, (v) => v > 1)}
-          {group(t.common.resists, (v) => v === 0.5)}
-          {values.some((v) => v === 0) && group(t.common.immune, (v) => v === 0)}
-        </div>
-        <Separator />
-        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-          {ELEMENTS.map((e, i) => (
-            <div key={e} className="flex items-center gap-2 rounded-md border px-2 py-1">
-              <ElementDot element={e} />
-              <span className="flex-1 truncate text-sm">{names.elements[e]}</span>
-              <Multiplier value={values[i]} />
-            </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-function EvoChips({ label, ids, locale, t }: { label: string; ids: number[]; locale: Locale; t: Dictionary }) {
-  const { byId } = getGame()
-  const list = ids.map((id) => byId.get(id)).filter((x): x is Digimon => Boolean(x))
-  return (
-    <div className="grid gap-1.5">
-      <span className="text-xs text-muted-foreground">{label}</span>
-      {list.length ? (
-        <div className="flex flex-wrap gap-1">
-          {list.map((x) => (
-            <DigimonLink key={x.id} digimon={miniOf(x, locale)} locale={locale} />
-          ))}
-        </div>
-      ) : (
-        <span className="text-sm text-muted-foreground">{t.common.none}</span>
-      )}
     </div>
   )
 }

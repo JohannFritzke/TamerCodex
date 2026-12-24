@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge"
+import { Item, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item"
 import { ElementBadge } from "@/components/game/bits"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { SkillCardView } from "@/lib/view-types"
@@ -22,23 +23,25 @@ export function SkillItem({
 }) {
   const multiHit = skill.hits && skill.hits[1] > 1
   return (
-    <div className="grid gap-1 rounded-lg border p-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge variant="secondary">{label}</Badge>
-        <span className="text-sm font-medium">{skill.name}</span>
-        {skill.element && <ElementBadge element={skill.element} name={elementNames[skill.element]} />}
-        <Badge variant="outline">{kindName(t, skill.kind)}</Badge>
-        <span className="ml-auto text-xs text-muted-foreground tabular-nums">
+    <Item variant="outline">
+      <ItemContent>
+        <ItemTitle className="line-clamp-none w-full flex-wrap">
+          <Badge variant="secondary">{label}</Badge>
+          <span className="text-sm">{skill.name}</span>
+          {skill.element && <ElementBadge element={skill.element} name={elementNames[skill.element]} />}
+          <Badge variant="outline">{kindName(t, skill.kind)}</Badge>
+          <span className="ml-auto text-xs font-normal text-muted-foreground tabular-nums">
           {skill.power != null && (
             <>
               {t.common.power} {skill.power}
               {multiHit && ` ×${hitsText(skill.hits)}`} ·{" "}
             </>
           )}
-          {t.common.sp} {skill.sp}
-        </span>
-      </div>
-      {skill.text && <p className="text-xs/relaxed text-muted-foreground">{skill.text}</p>}
-    </div>
+            {t.common.sp} {skill.sp}
+          </span>
+        </ItemTitle>
+        {skill.text && <ItemDescription className="line-clamp-none">{skill.text}</ItemDescription>}
+      </ItemContent>
+    </Item>
   )
 }

@@ -14,7 +14,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
   ]
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
+      <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-3 px-4 sm:px-6 lg:px-10">
         <Link href={`/${locale}`} className="flex shrink-0 items-center gap-2 font-heading font-semibold">
           <span className="grid size-7 place-items-center rounded-md bg-primary text-xs font-bold text-primary-foreground">
             TC
@@ -34,7 +34,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
 export function SiteFooter({ t }: { t: Dictionary }) {
   return (
     <footer className="mt-12 border-t">
-      <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted-foreground">{t.footer}</div>
+      <div className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-10 text-xs text-muted-foreground">{t.footer}</div>
     </footer>
   )
 }
