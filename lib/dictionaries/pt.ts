@@ -124,7 +124,7 @@ export const pt = {
   evoMap: {
     open: "Mapa de evolução",
     title: "Mapa de evolução · {name}",
-    hint: "Clique num Digimon para ver os requisitos e o caminho até ele.",
+    hint: "Clique num Digimon para ver os requisitos e o caminho até ele. Duplo clique para centralizar nele.",
     requirements: "Para evoluir até ele",
     noRequirements: "Sem requisitos",
     current: "Este Digimon",

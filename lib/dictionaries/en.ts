@@ -125,7 +125,7 @@ export const en: Dictionary = {
   evoMap: {
     open: "Evolution map",
     title: "Evolution map · {name}",
-    hint: "Click a Digimon to see its requirements and the path to it.",
+    hint: "Click a Digimon to see its requirements and the path to it. Double-click to centre on it.",
     requirements: "To evolve into it",
     noRequirements: "No requirements",
     current: "This Digimon",

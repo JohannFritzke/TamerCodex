@@ -300,6 +300,8 @@ function MapBody({
                     type="button"
                     aria-pressed={isPicked}
                     onClick={() => onPick(isPicked || isRoot ? null : k)}
+                    // Double click: same as "Centre here"
+                    onDoubleClick={() => !isRoot && onCentre(id)}
                     className={cn(
                       "absolute flex items-center gap-2 rounded-md bg-card px-2 text-left ring-1 ring-border transition-[box-shadow,background-color] outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
                       isRoot && "bg-muted font-semibold ring-2 ring-primary",
