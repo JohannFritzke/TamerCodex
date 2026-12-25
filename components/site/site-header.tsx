@@ -2,7 +2,7 @@ import Link from "next/link"
 
 import { LangSwitch, NavLinks } from "@/components/site/nav"
 import { SearchCommand } from "@/components/site/search-command"
-import { ThemeToggle } from "@/components/site/theme-toggle"
+import { PaletteMenu } from "@/components/site/palette-menu"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 
@@ -31,7 +31,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
         </div>
         <SearchCommand locale={locale} labels={t.search} />
         <div className="flex shrink-0 items-center gap-2 justify-self-end">
-          <ThemeToggle labels={t.theme} />
+          <PaletteMenu labels={t.theme} />
           <LangSwitch locale={locale} label={t.language} />
         </div>
       </div>

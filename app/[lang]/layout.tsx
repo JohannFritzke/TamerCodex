@@ -37,8 +37,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       className={cn("antialiased", fontMono.variable, "font-sans", figtree.variable)}
     >
       <body className="flex min-h-svh flex-col">
-        {/* Dark (Grafite suave) by default; the header switch picks light (Névoa azul) and remembers it */}
-        <ThemeProvider defaultTheme="dark" enableSystem={false}>
+        {/* Grafite by default; the header menu picks another palette and remembers it */}
+        <ThemeProvider>
           <TooltipProvider>
             <SiteHeader locale={locale} t={t} />
             {/* A page whose root is .game-screen fills the whole width and height under the header */}

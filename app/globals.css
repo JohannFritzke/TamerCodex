@@ -2,7 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* dark: applies on the dark palettes (and on the default, before a palette is picked) */
+@custom-variant dark (&:is(:root:not([data-theme]) *, [data-theme="grafite"] *, [data-theme="aco"] *, [data-theme="violeta"] *));
 
 @theme inline {
     --font-heading: var(--font-sans);
@@ -50,39 +51,11 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Light theme: palette 2 (Névoa azul). Dark theme: palette 1 (Grafite suave). Both after
-   Millenniummon, by the 60·30·10 rule: neutrals for 60%, brand (the tail's blue-violet) for 30%,
-   primary (the mane's yellow) for 10%. highlight is the 10% color for text, readable on the base. */
+/* Site palettes, all after Millenniummon and the 60·30·10 rule: neutrals (background, card,
+   muted) for 60%, brand for 30%, primary for 10%; highlight is the 10% color for text, readable
+   on the background. The header menu sets data-theme on <html>; Grafite is the default.
+   Keep the list in step with PALETTES in components/site/palette-menu.tsx. */
 :root {
-    --background: #eceff5;
-    --foreground: #1c1f29;
-    --card: #ffffff;
-    --card-foreground: #1c1f29;
-    --popover: #ffffff;
-    --popover-foreground: #1c1f29;
-    --primary: #f0b92b;
-    --primary-foreground: #1c1f29;
-    --secondary: #e1e6f0;
-    --secondary-foreground: #1c1f29;
-    --muted: #e1e6f0;
-    --muted-foreground: #545b6d;
-    --accent: #e1e6f0;
-    --accent-foreground: #1c1f29;
-    --destructive: #c62a3b;
-    --border: #cfd6e4;
-    --input: #cfd6e4;
-    --ring: #4b5cb8;
-    --brand: #4b5cb8;
-    --brand-foreground: #ffffff;
-    --highlight: #946800;
-    --sidebar: #ffffff;
-    --sidebar-foreground: #1c1f29;
-    --sidebar-primary: #4b5cb8;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #e1e6f0;
-    --sidebar-accent-foreground: #1c1f29;
-    --sidebar-border: #cfd6e4;
-    --sidebar-ring: #4b5cb8;
     --radius: 0.45rem;
     --chart-1: #f2c94c;
     --chart-2: #6f80d8;
@@ -91,7 +64,8 @@
     --chart-5: #a6acbb;
 }
 
-.dark {
+:root, [data-theme="grafite"] {
+    color-scheme: dark;
     --background: #1f222b;
     --foreground: #eef0f5;
     --card: #2a2e39;
@@ -121,12 +95,138 @@
     --sidebar-accent-foreground: #eef0f5;
     --sidebar-border: #3c4252;
     --sidebar-ring: #6f80d8;
-    --radius: 0.45rem;
-    --chart-1: #f2c94c;
-    --chart-2: #6f80d8;
-    --chart-3: #e0344a;
-    --chart-4: #4b5cb8;
-    --chart-5: #a6acbb;
+}
+
+[data-theme="nevoa"] {
+    color-scheme: light;
+    --background: #eceff5;
+    --foreground: #1c1f29;
+    --card: #ffffff;
+    --card-foreground: #1c1f29;
+    --popover: #ffffff;
+    --popover-foreground: #1c1f29;
+    --primary: #f0b92b;
+    --primary-foreground: #1c1f29;
+    --secondary: #e1e6f0;
+    --secondary-foreground: #1c1f29;
+    --muted: #e1e6f0;
+    --muted-foreground: #545b6d;
+    --accent: #e1e6f0;
+    --accent-foreground: #1c1f29;
+    --destructive: #c62a3b;
+    --border: #cfd6e4;
+    --input: #cfd6e4;
+    --ring: #4b5cb8;
+    --brand: #4b5cb8;
+    --brand-foreground: #ffffff;
+    --highlight: #946800;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #1c1f29;
+    --sidebar-primary: #4b5cb8;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #e1e6f0;
+    --sidebar-accent-foreground: #1c1f29;
+    --sidebar-border: #cfd6e4;
+    --sidebar-ring: #4b5cb8;
+}
+
+[data-theme="aco"] {
+    color-scheme: dark;
+    --background: #3d424e;
+    --foreground: #f4f5f8;
+    --card: #484e5c;
+    --card-foreground: #f4f5f8;
+    --popover: #484e5c;
+    --popover-foreground: #f4f5f8;
+    --primary: #f5cf3c;
+    --primary-foreground: #1a1600;
+    --secondary: #545b6b;
+    --secondary-foreground: #f4f5f8;
+    --muted: #545b6b;
+    --muted-foreground: #c9cdd6;
+    --accent: #545b6b;
+    --accent-foreground: #f4f5f8;
+    --destructive: #ff8a98;
+    --border: #5d6474;
+    --input: #5d6474;
+    --ring: #22242c;
+    --brand: #22242c;
+    --brand-foreground: #f4f5f8;
+    --highlight: #f5cf3c;
+    --sidebar: #484e5c;
+    --sidebar-foreground: #f4f5f8;
+    --sidebar-primary: #22242c;
+    --sidebar-primary-foreground: #f4f5f8;
+    --sidebar-accent: #545b6b;
+    --sidebar-accent-foreground: #f4f5f8;
+    --sidebar-border: #5d6474;
+    --sidebar-ring: #22242c;
+}
+
+[data-theme="pergaminho"] {
+    color-scheme: light;
+    --background: #f4f1ea;
+    --foreground: #24212b;
+    --card: #fffdf8;
+    --card-foreground: #24212b;
+    --popover: #fffdf8;
+    --popover-foreground: #24212b;
+    --primary: #cf2f3f;
+    --primary-foreground: #ffffff;
+    --secondary: #ebe5d8;
+    --secondary-foreground: #24212b;
+    --muted: #ebe5d8;
+    --muted-foreground: #5f5a66;
+    --accent: #ebe5d8;
+    --accent-foreground: #24212b;
+    --destructive: #b3202f;
+    --border: #ddd5c4;
+    --input: #ddd5c4;
+    --ring: #5b4ea6;
+    --brand: #5b4ea6;
+    --brand-foreground: #ffffff;
+    --highlight: #b3202f;
+    --sidebar: #fffdf8;
+    --sidebar-foreground: #24212b;
+    --sidebar-primary: #5b4ea6;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #ebe5d8;
+    --sidebar-accent-foreground: #24212b;
+    --sidebar-border: #ddd5c4;
+    --sidebar-ring: #5b4ea6;
+}
+
+[data-theme="violeta"] {
+    color-scheme: dark;
+    --background: #2c2a3c;
+    --foreground: #f2f1f8;
+    --card: #37354b;
+    --card-foreground: #f2f1f8;
+    --popover: #37354b;
+    --popover-foreground: #f2f1f8;
+    --primary: #e0344a;
+    --primary-foreground: #ffffff;
+    --secondary: #434160;
+    --secondary-foreground: #f2f1f8;
+    --muted: #434160;
+    --muted-foreground: #b9b6cf;
+    --accent: #434160;
+    --accent-foreground: #f2f1f8;
+    --destructive: #ff7a8a;
+    --border: #4a4866;
+    --input: #4a4866;
+    --ring: #f2c94c;
+    --brand: #f2c94c;
+    --brand-foreground: #1a1600;
+    --highlight: #ff7a8a;
+    --sidebar: #37354b;
+    --sidebar-foreground: #f2f1f8;
+    --sidebar-primary: #f2c94c;
+    --sidebar-primary-foreground: #1a1600;
+    --sidebar-accent: #434160;
+    --sidebar-accent-foreground: #f2f1f8;
+    --sidebar-border: #4a4866;
+    --sidebar-ring: #f2c94c;
 }
 
 @layer base {
@@ -139,11 +239,14 @@
   html {
     @apply font-sans;
     }
-  /* Tailwind v4 removed the pointer cursor from buttons: buttons, tab triggers,
-     toggles and select triggers get it back here, all at once */
+  /* Tailwind v4 removed the pointer cursor from buttons: buttons, tab triggers, toggles,
+     select triggers and menu items get it back here, all at once */
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
-  [role="tab"]:not([aria-disabled="true"]) {
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="menuitem"]:not([aria-disabled="true"]),
+  [role="menuitemradio"]:not([aria-disabled="true"]),
+  [role="menuitemcheckbox"]:not([aria-disabled="true"]) {
     cursor: pointer;
   }
 }
