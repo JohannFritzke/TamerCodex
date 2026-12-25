@@ -10,12 +10,16 @@
 // with sharp instead (same pixels, bigger file), and the log says so.
 //
 // Output: public/digimon/anim/<slug>.webp, public/digimon/anim/poster/<slug>.webp,
-// and data/dist/anims.json with each one's size.
+// and data/dist/anims.json with each one's [width, height, centre, version]: centre = where the
+// Digimon's body sits across the picture (0..1, the middle of its opaque pixels over the whole loop),
+// so the site can stand it in the middle of the circle without cropping or re-encoding the file;
+// version = a short hash of the file, put in its URL so browsers drop a cached older recording.
 //
 // Usage: node pipeline/anims.mjs <folder with the recordings> [--loops=3] [--force]
 // The recordings are named as the viewer names them (data/manual/nuffle.json maps our slugs to
 // those). Ones already made are skipped unless --force is given.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { basename, join } from 'node:path';
 
 import sharp from 'sharp';
@@ -27,6 +31,7 @@ const inDir = args.find((a) => !a.startsWith('--'));
 if (!inDir) throw new Error('Usage: node pipeline/anims.mjs <folder with .webp recordings> [--loops=3] [--force]');
 const loops = Number(args.find((a) => a.startsWith('--loops='))?.split('=')[1] ?? 3);
 const force = args.includes('--force');
+const recentre = args.includes('--centre'); // measure the centre again for every animation
 const STEP = 2; // keep every 2nd frame: 60 -> 30 fps
 const outDir = join(ROOT, 'public', 'digimon', 'anim');
 const posterDir = join(outDir, 'poster');
@@ -55,7 +60,7 @@ for (const file of readdirSync(inDir).filter((f) => f.endsWith('.webp'))) {
   if (!force && index[slug] && existsSync(out) && existsSync(poster)) continue;
   try {
     const { width, height, frames, how } = await prepare(src, out, poster);
-    index[slug] = [width, height];
+    index[slug] = [width, height, await centreOf(out), versionOf(out)];
     writeFileSync(indexPath, JSON.stringify(index) + '\n');
     done++;
     console.log(`${slug}: ${mb(src)} MB -> ${mb(out)} MB + poster ${(statSync(poster).size / 1e3).toFixed(0)} KB (${frames} frames, ${width}x${height}, ${how})`);
@@ -63,7 +68,40 @@ for (const file of readdirSync(inDir).filter((f) => f.endsWith('.webp'))) {
     console.warn(`${file}: failed, skipped (${e.message})`);
   }
 }
+// Centre and version of the ones made before those were kept (the centre of all with --centre)
+for (const [slug, size] of Object.entries(index)) {
+  const out = join(outDir, `${slug}.webp`);
+  if ((size.length > 3 && !recentre) || !existsSync(out)) continue;
+  index[slug] = [size[0], size[1], size.length > 2 && !recentre ? size[2] : await centreOf(out), versionOf(out)];
+  writeFileSync(indexPath, JSON.stringify(index) + '\n');
+}
 console.log(`${done} made, ${Object.keys(index).length} in the index`);
+
+/** A short hash of the file */
+function versionOf(file) {
+  return createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 8);
+}
+
+/**
+ * Where the Digimon stands across the picture, 0..1: the mean x of its opaque pixels, weighted by
+ * opacity, over every frame of the loop (a tail or a raised arm moves it less than a bounding box)
+ */
+async function centreOf(file) {
+  const { data, info } = await sharp(file, { animated: true, limitInputPixels: 4e9 })
+    .extractChannel('alpha')
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const w = info.width;
+  let sum = 0;
+  let mass = 0;
+  for (let i = 0; i < data.length; i++) {
+    const a = data[i];
+    if (a < 16) continue;
+    sum += (i % w) * a;
+    mass += a;
+  }
+  return mass ? Math.round(((sum / mass + 0.5) / w) * 1000) / 1000 : 0.5;
+}
 
 // ---- WebP container (RIFF) ----
 

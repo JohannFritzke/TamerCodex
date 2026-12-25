@@ -27,7 +27,7 @@ export interface GameScreenDigimon {
   color: string
   hasDot: boolean
   /** Animated idle (WebP from the DSTS Model Viewer) in /digimon/anim/, with its size in px */
-  anim: { width: number; height: number; share: number } | null
+  anim: { width: number; height: number; centre: number; version: string; share: number } | null
   attribute: { id: number; name: string }
   generation: string
   traits: string[]
@@ -425,10 +425,12 @@ function AnimStage({
   label,
 }: {
   slug: string
-  size: { width: number; height: number; share: number }
+  size: { width: number; height: number; centre: number; version: string; share: number }
   label: string
 }) {
   const [loaded, setLoaded] = useState(false)
+  // The file's version in the URL: a new recording isn't hidden behind the old one in the cache
+  const v = size.version ? `?v=${size.version}` : ""
   // Already in the cache: it can finish before React attaches onLoad
   const ref = useCallback((img: HTMLImageElement | null) => {
     if (img?.complete && img.naturalWidth) setLoaded(true)
@@ -441,14 +443,20 @@ function AnimStage({
       role="img"
       aria-label={label}
       aria-busy={!loaded}
-      className="relative max-w-full translate-y-[6%]"
-      // Never taller than the recording: scaling it up would blur it
-      style={{ height: `${size.share * 100}%`, maxHeight: size.height, aspectRatio: `${size.width} / ${size.height}` }}
+      className="relative max-w-full"
+      // Never taller than the recording: scaling it up would blur it. Shifted so the Digimon's body,
+      // not the middle of the picture, stands over the middle of the circle.
+      style={{
+        height: `${size.share * 100}%`,
+        maxHeight: size.height,
+        aspectRatio: `${size.width} / ${size.height}`,
+        transform: `translate(${((0.5 - size.centre) * 100).toFixed(1)}%, 6%)`,
+      }}
     >
       {!loaded && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={`/digimon/anim/poster/${slug}.webp`}
+          src={`/digimon/anim/poster/${slug}.webp${v}`}
           alt=""
           width={size.width}
           height={size.height}
@@ -460,7 +468,7 @@ function AnimStage({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         ref={ref}
-        src={`/digimon/anim/${slug}.webp`}
+        src={`/digimon/anim/${slug}.webp${v}`}
         alt=""
         width={size.width}
         height={size.height}
