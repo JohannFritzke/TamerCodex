@@ -123,6 +123,11 @@ export const en: Dictionary = {
     jogress: "Jogress with",
   },
   evoMap: {
+    focus: "Focus",
+    tree: "Tree",
+    hintFocus: "Click a Digimon to put it in the middle.",
+    lineEnd: "End of the line",
+    openPageOf: "Open {name}'s page",
     open: "Evolution map",
     title: "Evolution map · {name}",
     hint: "Click a Digimon to see its requirements and the path to it. Double-click to centre on it.",

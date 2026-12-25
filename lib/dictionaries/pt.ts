@@ -122,6 +122,11 @@ export const pt = {
     jogress: "Jogress com",
   },
   evoMap: {
+    focus: "Foco",
+    tree: "Árvore",
+    hintFocus: "Clique num Digimon para colocá-lo no centro.",
+    lineEnd: "Fim da linha",
+    openPageOf: "Abrir página de {name}",
     open: "Mapa de evolução",
     title: "Mapa de evolução · {name}",
     hint: "Clique num Digimon para ver os requisitos e o caminho até ele. Duplo clique para centralizar nele.",

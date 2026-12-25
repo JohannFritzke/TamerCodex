@@ -56,6 +56,8 @@ export interface EvoGraphNode {
   art: boolean
   /** Has the in-game pixel sprite */
   dot: boolean
+  /** Version of its animation poster (/digimon/anim/poster/), null if it has none */
+  av: string | null
   /** Attribute id */
   a: number
   g: number

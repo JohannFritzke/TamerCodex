@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { AttributeIcon, DigimonAvatar, dotUrl } from "@/components/game/bits"
 import { evoOptions } from "@/lib/analysis"
 import type { Dictionary } from "@/lib/dictionaries"
@@ -52,6 +53,8 @@ export function EvolutionMap({
   const [graph, setGraph] = React.useState<Graph | null>(null)
   const [centre, setCentre] = React.useState(rootId)
   const [picked, setPicked] = React.useState<string | null>(null)
+  // Two looks being compared: the Digimon big in the middle with one step each way, or the tree
+  const [view, setView] = React.useState<"focus" | "tree">("focus")
 
   // Fetched on first open only: most visits never open the map
   React.useEffect(() => {
@@ -81,15 +84,39 @@ export function EvolutionMap({
         <NetworkIcon data-icon="inline-start" />
         {t.evoMap.open}
       </DialogTrigger>
-      <DialogContent className="max-h-[calc(100svh-2rem)] grid-rows-[auto_minmax(0,1fr)_auto] gap-3 p-5 text-sm sm:max-w-[min(1240px,calc(100%-2rem))]">
-        <DialogHeader className="pr-8">
-          <DialogTitle className="flex items-center gap-3 font-heading text-xl">
-            <span aria-hidden className="h-5 w-1 bg-brand" />
-            {fmt(t.evoMap.title, { name: root ? name(centre) : "" })}
-          </DialogTitle>
-          <DialogDescription>{t.evoMap.hint}</DialogDescription>
-        </DialogHeader>
-        {graph && root ? (
+      <DialogContent className="h-[min(880px,calc(100svh-2rem))] grid-rows-[auto_minmax(0,1fr)_auto] gap-3 p-5 text-sm sm:max-w-[min(1240px,calc(100%-2rem))]">
+        <div className="flex flex-wrap items-start gap-3 pr-8">
+          <DialogHeader className="min-w-0 flex-1">
+            <DialogTitle className="flex items-center gap-3 font-heading text-xl">
+              <span aria-hidden className="h-5 w-1 bg-brand" />
+              {fmt(t.evoMap.title, { name: root ? name(centre) : "" })}
+            </DialogTitle>
+            <DialogDescription>{view === "focus" ? t.evoMap.hintFocus : t.evoMap.hint}</DialogDescription>
+          </DialogHeader>
+          <Tabs value={view} onValueChange={(v) => setView(v as "focus" | "tree")}>
+            <TabsList>
+              <TabsTrigger value="focus">{t.evoMap.focus}</TabsTrigger>
+              <TabsTrigger value="tree">{t.evoMap.tree}</TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
+        {graph && root && view === "focus" ? (
+          <FocusBody
+            key={centre}
+            graph={graph}
+            root={root}
+            pageId={rootId}
+            onCentre={(id) => {
+              setCentre(id)
+              setPicked(null)
+            }}
+            onNavigate={() => setOpen(false)}
+            locale={locale}
+            t={t}
+            statNames={statNames}
+            generationNames={generationNames}
+          />
+        ) : graph && root ? (
           <MapBody
             key={centre}
             graph={graph}
@@ -247,7 +274,6 @@ function MapBody({
   }
 
   const selected = picked ? graph.get(Number(picked.split(":")[1]))! : root
-  const nf = new Intl.NumberFormat(htmlLang[locale])
   const href = (n: EvoGraphNode) => `/${locale}/digimon/${n.slug}/v2`
 
   if (columns.length === 1) {
@@ -256,8 +282,8 @@ function MapBody({
 
   return (
     <>
-      <div className="min-h-0 overflow-auto rounded-lg bg-background/60 p-4">
-        <div className="mx-auto grid gap-3" style={{ width }}>
+      <div className="flex min-h-0 overflow-auto rounded-lg bg-background/60 p-4">
+        <div className="m-auto grid shrink-0 gap-3" style={{ width }}>
           {/* Level of each column */}
           <div className="grid" style={{ gridTemplateColumns: `repeat(${columns.length}, ${NODE_W}px)`, columnGap: COL_GAP }}>
             {columns.map((c) => (
@@ -335,32 +361,7 @@ function MapBody({
           <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
             {t.evoMap.requirements}
           </span>
-          <div className="flex flex-wrap gap-1">
-            {selected.rq && (selected.rq.rank > 0 || Object.keys(selected.rq.min).length || selected.rq.j.length) ? (
-              <>
-                {selected.rq.rank > 0 && (
-                  <Badge variant="secondary">
-                    {t.planner.rank} {selected.rq.rank}
-                  </Badge>
-                )}
-                {Object.entries(selected.rq.min).map(([k, v]) => (
-                  <Badge key={k} variant="outline">
-                    {statNames[k]} ≥ {nf.format(v)}
-                  </Badge>
-                ))}
-                {selected.rq.j
-                  .map((id) => graph.get(id))
-                  .filter((p): p is EvoGraphNode => Boolean(p))
-                  .map((p) => (
-                    <Badge key={p.id} variant="outline">
-                      {t.planner.jogress} {p.n[locale]}
-                    </Badge>
-                  ))}
-              </>
-            ) : (
-              <span className="text-xs text-muted-foreground">{t.evoMap.noRequirements}</span>
-            )}
-          </div>
+          <Requirements node={selected} graph={graph} locale={locale} t={t} statNames={statNames} />
         </div>
         <div className="flex flex-wrap gap-2">
           {root.id !== pageId && (
@@ -392,7 +393,7 @@ function Sprite({ node, locale, size }: { node: EvoGraphNode; locale: Locale; si
     return (
       <span
         aria-hidden
-        className="shrink-0"
+        className="inline-block shrink-0"
         style={{
           width: size,
           height: size,
@@ -404,4 +405,216 @@ function Sprite({ node, locale, size }: { node: EvoGraphNode; locale: Locale; si
     )
   }
   return <DigimonAvatar digimon={{ name: node.n[locale], color: node.c, slug: node.slug, art: node.art }} size={size} />
+}
+
+/** What it takes to evolve into this Digimon: rank, minimum stats, DNA partner */
+function Requirements({
+  node,
+  graph,
+  locale,
+  t,
+  statNames,
+  className,
+}: {
+  node: EvoGraphNode
+  graph: Graph
+  locale: Locale
+  t: Dictionary
+  statNames: Record<string, string>
+  className?: string
+}) {
+  const nf = new Intl.NumberFormat(htmlLang[locale])
+  const rq = node.rq
+  const partners = (rq?.j ?? []).map((id) => graph.get(id)).filter((p): p is EvoGraphNode => Boolean(p))
+  if (!rq || (rq.rank <= 0 && !Object.keys(rq.min).length && !partners.length)) {
+    return <span className={cn("text-xs text-muted-foreground", className)}>{t.evoMap.noRequirements}</span>
+  }
+  return (
+    <div className={cn("flex flex-wrap gap-1", className)}>
+      {rq.rank > 0 && (
+        <Badge variant="secondary">
+          {t.planner.rank} {rq.rank}
+        </Badge>
+      )}
+      {Object.entries(rq.min).map(([k, v]) => (
+        <Badge key={k} variant="outline">
+          {statNames[k]} ≥ {nf.format(v)}
+        </Badge>
+      ))}
+      {partners.map((p) => (
+        <Badge key={p.id} variant="outline">
+          {t.planner.jogress} {p.n[locale]}
+        </Badge>
+      ))}
+    </div>
+  )
+}
+
+// ---- Focus look: the Digimon big in the middle, where it comes from and what it becomes ----
+
+const F = { leftW: 260, leftH: 64, rightW: 330, rightH: 124, gap: 12, link: 88, mid: 300, ring: 220 }
+
+function FocusBody({
+  graph,
+  root,
+  pageId,
+  onCentre,
+  onNavigate,
+  locale,
+  t,
+  statNames,
+  generationNames,
+}: {
+  graph: Graph
+  root: EvoGraphNode
+  pageId: number
+  onCentre: (id: number) => void
+  onNavigate: () => void
+  locale: Locale
+  t: Dictionary
+  statNames: Record<string, string>
+  generationNames: Record<string, string>
+}) {
+  const prev = evoOptions(root, "fr", graph).map((id) => graph.get(id)!)
+  const next = evoOptions(root, "to", graph).map((id) => graph.get(id)!)
+  const colH = (n: number, h: number) => (n ? n * h + (n - 1) * F.gap : 0)
+  const height = Math.max(colH(prev.length, F.leftH), colH(next.length, F.rightH), 400)
+  const width = F.leftW + F.link + F.mid + F.link + F.rightW
+  const midX = F.leftW + F.link
+  const rightX = midX + F.mid + F.link
+  const ringTop = height / 2 - F.ring / 2 - 40
+  const ringY = ringTop + F.ring / 2
+  const ringL = midX + (F.mid - F.ring) / 2
+  const ringR = ringL + F.ring
+  const top = (n: number, h: number) => (height - colH(n, h)) / 2
+
+  const curve = (x1: number, y1: number, x2: number, y2: number) => {
+    const m = (x1 + x2) / 2
+    return `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`
+  }
+  const back = prev.map((_, i) => curve(F.leftW, top(prev.length, F.leftH) + i * (F.leftH + F.gap) + F.leftH / 2, ringL, ringY))
+  const fwd = next.map((_, i) => curve(ringR, ringY, rightX, top(next.length, F.rightH) + i * (F.rightH + F.gap) + F.rightH / 2))
+  const href = (n: EvoGraphNode) => `/${locale}/digimon/${n.slug}/v2`
+  const label = "text-[11px] font-medium tracking-wide text-muted-foreground uppercase"
+
+  return (
+    <>
+      <div className="flex min-h-0 overflow-auto rounded-lg bg-background/60 p-4">
+        <div className="m-auto grid shrink-0 gap-3" style={{ width }}>
+          <div className="flex justify-between">
+            <span className={label}>{prev.length ? `${t.digimon.evolvesFrom} · ${generationNames[prev[0].g]}` : ""}</span>
+            <span className={label}>{next.length ? `${t.digimon.evolvesTo} · ${generationNames[next[0].g]}` : ""}</span>
+          </div>
+          <div className="relative" style={{ height }}>
+            <svg aria-hidden width={width} height={height} className="absolute inset-0">
+              {back.map((d, i) => (
+                <path key={`b${i}`} d={d} fill="none" className="stroke-border" strokeWidth={1.5} />
+              ))}
+              {fwd.map((d, i) => (
+                <path key={`f${i}`} d={d} fill="none" className="stroke-brand" strokeWidth={2} />
+              ))}
+            </svg>
+
+            {prev.map((n, i) => (
+              <button
+                key={n.id}
+                type="button"
+                onClick={() => onCentre(n.id)}
+                className="absolute flex items-center gap-2.5 rounded-lg bg-card px-3 text-left ring-1 ring-border transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                style={{ left: 0, top: top(prev.length, F.leftH) + i * (F.leftH + F.gap), width: F.leftW, height: F.leftH }}
+              >
+                <Sprite node={n} locale={locale} size={40} />
+                <span className="grid min-w-0 flex-1">
+                  <span className="truncate font-semibold">{n.n[locale]}</span>
+                  <span className="truncate text-xs text-muted-foreground">{generationNames[n.g]}</span>
+                </span>
+                <AttributeIcon attr={n.a} className="size-4 shrink-0" />
+              </button>
+            ))}
+
+            {/* The Digimon in the middle, on its ring */}
+            <div className="absolute grid justify-items-center gap-2 text-center" style={{ left: midX, top: ringTop, width: F.mid }}>
+              <div
+                className="relative grid place-items-center rounded-full bg-card ring-2 ring-primary"
+                style={{ width: F.ring, height: F.ring, boxShadow: "0 0 0 8px var(--background), 0 0 0 9px var(--border)" }}
+              >
+                <Portrait node={root} locale={locale} />
+              </div>
+              <span className="mt-2 flex items-center gap-2 font-heading text-xl font-semibold">
+                {root.n[locale]}
+                <AttributeIcon attr={root.a} className="size-5" />
+              </span>
+              <span className="text-xs text-muted-foreground">
+                {generationNames[root.g]}
+                {root.id === pageId && ` · ${t.evoMap.current}`}
+              </span>
+              <Requirements node={root} graph={graph} locale={locale} t={t} statNames={statNames} className="justify-center" />
+            </div>
+
+            {next.map((n, i) => {
+              const after = evoOptions(n, "to", graph).map((id) => graph.get(id)!)
+              return (
+                <button
+                  key={n.id}
+                  type="button"
+                  onClick={() => onCentre(n.id)}
+                  className="absolute grid content-start gap-2 rounded-lg bg-card p-3 text-left ring-1 ring-border transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                  style={{ left: rightX, top: top(next.length, F.rightH) + i * (F.rightH + F.gap), width: F.rightW, height: F.rightH }}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Sprite node={n} locale={locale} size={36} />
+                    <span className="min-w-0 flex-1 truncate font-semibold">{n.n[locale]}</span>
+                    <AttributeIcon attr={n.a} className="size-4 shrink-0" />
+                  </span>
+                  <Requirements node={n} graph={graph} locale={locale} t={t} statNames={statNames} className="flex-nowrap overflow-hidden" />
+                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                    {after.slice(0, 7).map((a) => (
+                      <span key={a.id} title={a.n[locale]}>
+                        <Sprite node={a} locale={locale} size={20} />
+                      </span>
+                    ))}
+                    <span className="ml-1 truncate">
+                      {after.length
+                        ? `${after.length > 7 ? `+${after.length - 7} · ` : ""}${generationNames[after[0].g]}`
+                        : t.evoMap.lineEnd}
+                    </span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {root.id !== pageId && (
+          <Button variant="ghost" onClick={() => onCentre(pageId)}>
+            <Undo2Icon data-icon="inline-start" />
+            {fmt(t.evoMap.backTo, { name: graph.get(pageId)?.n[locale] ?? "" })}
+          </Button>
+        )}
+        {root.id !== pageId && (
+          <Button render={<Link href={href(root)} onClick={onNavigate} />} nativeButton={false}>
+            {fmt(t.evoMap.openPageOf, { name: root.n[locale] })}
+          </Button>
+        )}
+      </div>
+    </>
+  )
+}
+
+/** Big picture of the Digimon in the middle: its animation's first frame, else the pixel sprite */
+function Portrait({ node, locale }: { node: EvoGraphNode; locale: Locale }) {
+  const [failed, setFailed] = React.useState(false)
+  if (node.av == null || failed) return <Sprite node={node} locale={locale} size={128} />
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/digimon/anim/poster/${node.slug}.webp${node.av ? `?v=${node.av}` : ""}`}
+      alt=""
+      draggable={false}
+      onError={() => setFailed(true)}
+      className="absolute inset-5 size-[calc(100%-2.5rem)] object-contain select-none"
+    />
+  )
 }
