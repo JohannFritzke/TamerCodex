@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { AttributeBadge, DigimonAvatar, ElementDot } from "@/components/game/bits"
+import { AttributeBadge, DigimonAvatar, ElementIcon } from "@/components/game/bits"
 import { AddToTeamButton, StatsCard } from "@/components/game/digimon-client"
 import { EvolutionPlanner } from "@/components/game/evolution-planner"
 import { SkillItem, kindName } from "@/components/game/skill-item"
@@ -143,7 +143,7 @@ export default async function DigimonPage(props: PageProps<"/[lang]/digimon/[slu
                 {signature.length ? (
                   signature.map((s) => (
                     <div key={s.id} className="flex items-center gap-2 text-sm">
-                      <ElementDot element={s.element} />
+                      <ElementIcon element={s.element} />
                       <span className="flex-1 truncate font-medium">{s.name}</span>
                       <span className="text-muted-foreground">{kindName(t, s.kind)}</span>
                       <span className="w-20 text-right text-muted-foreground tabular-nums">

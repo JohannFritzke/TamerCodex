@@ -55,7 +55,7 @@ import {
   DigimonAvatar,
   DigimonLink,
   AttributeIcon,
-  ElementDot,
+  ElementIcon,
   Multiplier,
 } from "@/components/game/bits"
 import { ROLE_KEYS, type RoleKey } from "@/lib/analysis"
@@ -264,7 +264,7 @@ export function TeamBuilder({
           {weak.length ? (
             weak.map((e) => (
               <span key={e} className="inline-flex items-center gap-1">
-                <ElementDot element={e} />
+                <ElementIcon element={e} />
                 {names.elements[e]}
               </span>
             ))
@@ -386,7 +386,7 @@ export function TeamBuilder({
                     variant="outline"
                     className={cn(!analysis.elements.has(e) && "opacity-35")}
                   >
-                    <ElementDot element={e} />
+                    <ElementIcon element={e} />
                     {names.elements[e]}
                   </Badge>
                 ))}
@@ -565,7 +565,7 @@ function WeakMatrix({
           {ELEMENTS.map((e, i) => (
             <TableHead key={e} className={cn("px-1 text-center", hl(i))}>
               <span className="inline-flex flex-col items-center gap-1 py-1">
-                <ElementDot element={e} />
+                <ElementIcon element={e} />
                 <span className="text-xs">{names.elements[e]}</span>
               </span>
             </TableHead>

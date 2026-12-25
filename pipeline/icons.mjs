@@ -1,12 +1,13 @@
-// Extracts the game's attribute icons (Vaccine, Data, Virus…) and saves them for the site.
-//   ui_icon_type_NNN.img (128x128, BC7) -> public/digimon/icon/attribute/<n>.png (lossless, full size)
-// <n> is the attribute id (0 Vaccine … 6 No Data, as in lookups.json); the game file for each id is in ICONS below.
+// Extracts the game's UI icons and saves them for the site, lossless at full size:
+//   attributes  ui_icon_type_NNN.img  -> public/digimon/icon/attribute/<id>.png  (0 Vaccine … 6 No Data, as in lookups.json)
+//   elements    ui_icon_skill_NNN.img -> public/digimon/icon/element/<key>.png   (null, fire… as in lib/constants.ts)
+// Which game file is which comes from the game's own text (digimon_type and skill_explanation use {image(...)}).
 // Later layers (patch, DLC) override earlier ones.
 //
 // Needs Python 3 with Pillow, like data:images.
 // Usage: node pipeline/icons.mjs [--force] [--all]
 //   --force  extracts again even if cached
-//   --all    also saves every ui_icon_type_* file as public/digimon/icon/attribute/raw_NNN.png, to check the mapping
+//   --all    also saves every file of each set as raw_NNN.png in its folder, to check the mapping
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -19,10 +20,24 @@ const all = process.argv.includes('--all');
 const exe = join(paths.tools, 'MVGLToolsCLI.exe');
 const gameData = config.gameDataPath;
 const rawDir = join(paths.raw, 'images', 'icons');
-const outDir = join(ROOT, 'public', 'digimon', 'icon', 'attribute');
+const iconDir = join(ROOT, 'public', 'digimon', 'icon');
 
-/** Attribute id -> number in ui_icon_type_NNN */
-const ICONS = { 0: '000', 1: '020', 2: '040', 3: '060', 4: '080', 5: '100', 6: '120' };
+/** Each set: game file prefix, output folder, and site name -> NNN in the game file */
+const SETS = [
+  {
+    prefix: 'ui_icon_type_',
+    folder: 'attribute',
+    icons: { 0: '000', 1: '020', 2: '040', 3: '060', 4: '080', 5: '100', 6: '120' },
+  },
+  {
+    prefix: 'ui_icon_skill_',
+    folder: 'element',
+    icons: {
+      null: '000', fire: '001', ice: '002', plant: '003', water: '004', electric: '005',
+      steel: '006', wind: '007', earth: '008', light: '009', dark: '010',
+    },
+  },
+];
 
 if (!existsSync(exe)) throw new Error('MVGLTools not found: run npm run data:setup');
 if (!existsSync(join(gameData, 'app_0.dx11.mvgl'))) throw new Error(`Game data not found in ${gameData}`);
@@ -34,11 +49,11 @@ const archives = [
   ...files.filter((f) => /^addcont_\d+\.dx11\.mvgl$/.test(f)).sort(),
 ];
 
-/** NNN -> { archive, path }, the last archive wins */
+/** "<prefix>NNN" -> { archive, path }, the last archive wins */
 const sources = new Map();
 for (const archive of archives) {
   for (const f of listMvglFiles(join(gameData, archive))) {
-    const m = /(?:^|\/)ui_icon_type_(\d+)\.img$/.exec(f.path);
+    const m = /(?:^|\/)(ui_icon_(?:type|skill)_\d+)\.img$/.exec(f.path);
     if (m) sources.set(m[1], { archive, path: f.path });
   }
 }
@@ -57,16 +72,21 @@ function run(cmd, args, input) {
 }
 
 const jobs = [];
-for (const [nnn, src] of sources) {
-  const targets = Object.entries(ICONS).filter(([, n]) => n === nnn).map(([id]) => join(outDir, `${id}.png`));
-  if (all) targets.push(join(outDir, `raw_${nnn}.png`));
-  if (targets.length) jobs.push({ kind: 'icon', raw: join(rawDir, `type_${nnn}.img`), target: targets, src });
-}
-const missing = Object.values(ICONS).filter((n) => !sources.has(n));
-if (missing.length) console.warn(`Not in the game files: ui_icon_type_${missing.join(', ui_icon_type_')}`);
-
 mkdirSync(rawDir, { recursive: true });
-mkdirSync(outDir, { recursive: true });
+for (const set of SETS) {
+  const outDir = join(iconDir, set.folder);
+  mkdirSync(outDir, { recursive: true });
+  for (const [name, src] of sources) {
+    if (!name.startsWith(set.prefix)) continue;
+    const nnn = name.slice(set.prefix.length);
+    const targets = Object.entries(set.icons).filter(([, n]) => n === nnn).map(([id]) => join(outDir, `${id}.png`));
+    if (all) targets.push(join(outDir, `raw_${nnn}.png`));
+    if (targets.length) jobs.push({ kind: 'icon', raw: join(rawDir, `${name}.img`), target: targets, src });
+  }
+  const missing = Object.values(set.icons).filter((n) => !sources.has(set.prefix + n));
+  if (missing.length) console.warn(`Not in the game files: ${missing.map((n) => set.prefix + n).join(', ')}`);
+}
+
 for (const j of jobs) {
   if (!force && existsSync(j.raw)) continue;
   await run(exe, ['--game=dsts', '--mode=unpack-mvgl-file', '-i', join(gameData, j.src.archive), '-o', j.raw, '--file', j.src.path]);

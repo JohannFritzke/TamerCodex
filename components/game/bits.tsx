@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
-import { ATTRIBUTE_COLOR, ELEMENT_COLOR, contrastText, type ElementKey } from "@/lib/constants"
+import { ATTRIBUTE_COLOR, contrastText } from "@/lib/constants"
 import type { DigimonMini } from "@/lib/view-types"
 
 // Small building blocks used across the screens. They work in Server and Client Components.
@@ -15,6 +15,7 @@ export const artUrl = (slug: string, size: 160 | 512 = 160) => `/digimon/art/${s
 export const dotUrl = (slug: string) => `/digimon/dot/${slug}.png`
 /** Attribute icons extracted by `npm run data:icons` (128px, white on transparent) */
 export const attributeIconUrl = (attr: number) => `/digimon/icon/attribute/${attr}.png`
+export const elementIconUrl = (element: string) => `/digimon/icon/element/${element}.png`
 
 /** Digimon avatar: the official art on a tint of its color; initials while it loads or when there is none */
 export function DigimonAvatar({
@@ -95,9 +96,24 @@ export function AttributeIcon({ attr, className }: { attr: number; className?: s
   )
 }
 
-export const ElementDot = ({ element, className }: { element: string | null; className?: string }) => (
-  <Dot color={element ? ELEMENT_COLOR[element as ElementKey] : "#52525b"} className={className} />
-)
+/**
+ * The game's element icon (full color, 128px), shown small; a gray dot when a skill has no element.
+ * Default 14px; pass a size class to change it.
+ */
+export function ElementIcon({ element, className }: { element: string | null; className?: string }) {
+  if (!element) return <Dot color="#52525b" className={className} />
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- tiny static icon, no optimization needed
+    <img
+      src={elementIconUrl(element)}
+      alt=""
+      aria-hidden
+      draggable={false}
+      loading="lazy"
+      className={cn("inline-block size-3.5 shrink-0 object-contain", className)}
+    />
+  )
+}
 
 export function AttributeBadge({ attr, name }: { attr: number; name: string }) {
   return (
@@ -111,7 +127,7 @@ export function AttributeBadge({ attr, name }: { attr: number; name: string }) {
 export function ElementBadge({ element, name }: { element: string; name: string }) {
   return (
     <Badge variant="outline">
-      <ElementDot element={element} />
+      <ElementIcon element={element} />
       {name}
     </Badge>
   )

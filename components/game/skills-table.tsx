@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/card"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { DigimonLink, ElementDot } from "@/components/game/bits"
+import { DigimonLink, ElementIcon } from "@/components/game/bits"
 import { SimpleSelect } from "@/components/game/simple-select"
 import { hitsText, kindName } from "@/components/game/skill-item"
 import { ELEMENTS } from "@/lib/constants"
@@ -154,7 +154,7 @@ export function SkillsTable({ locale, t, elementNames, skills, kinds, digimon, i
                     <TableCell>
                       {s.element ? (
                         <span className="inline-flex items-center gap-1.5">
-                          <ElementDot element={s.element} />
+                          <ElementIcon element={s.element} />
                           {elementNames[s.element]}
                         </span>
                       ) : (

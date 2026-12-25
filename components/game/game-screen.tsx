@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { Spinner } from "@/components/ui/spinner"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { AttributeIcon, DotSprite, dotUrl, ElementDot } from "@/components/game/bits"
+import { AttributeIcon, DotSprite, dotUrl, ElementIcon } from "@/components/game/bits"
 import { AddToTeamButton } from "@/components/game/digimon-client"
 import type { Dictionary } from "@/lib/dictionaries"
 import { fmt, type Locale } from "@/lib/i18n"
@@ -175,7 +175,7 @@ export function GameScreen({
               <ResistRow title={s.elemResist}>
                 {d.elemResist.map((e) => (
                   <ResistIcon key={e.key} label={e.name} mult={e.mult}>
-                    <ElementDot element={e.key} className="size-4" />
+                    <ElementIcon element={e.key} className="size-5" />
                   </ResistIcon>
                 ))}
               </ResistRow>
@@ -398,7 +398,7 @@ function SkillRow({
         render={<Button variant="ghost" className="h-7 justify-between rounded-none px-2 font-normal hover:bg-muted" />}
       >
         <span className="flex min-w-0 items-center gap-2">
-          <ElementDot element={skill.element} />
+          <ElementIcon element={skill.element} />
           <span className="truncate">{skill.name}</span>
           {level && <span className="text-xs text-muted-foreground">{level}</span>}
         </span>

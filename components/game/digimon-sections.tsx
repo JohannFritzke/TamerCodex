@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Item, ItemActions, ItemContent, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { Separator } from "@/components/ui/separator"
-import { DigimonLink, ElementDot, Multiplier, multiplierSymbol } from "@/components/game/bits"
+import { DigimonLink, ElementIcon, Multiplier, multiplierSymbol } from "@/components/game/bits"
 import type { StatSet } from "@/components/game/digimon-client"
 import type { Digimon, Skill } from "@/data/types"
 import { ELEMENTS } from "@/lib/constants"
@@ -49,7 +49,7 @@ export function ResistCard({ d, t, names }: { d: Digimon; t: Dictionary; names: 
           {els.length ? (
             els.map((e) => (
               <Badge key={e} variant="outline">
-                <ElementDot element={e} />
+                <ElementIcon element={e} />
                 {names.elements[e]} {multiplierSymbol(d.resistances[e])}
               </Badge>
             ))
@@ -77,7 +77,7 @@ export function ResistCard({ d, t, names }: { d: Digimon; t: Dictionary; names: 
           {ELEMENTS.map((e, i) => (
             <Item key={e} variant="outline" size="xs" className="flex-nowrap">
               <ItemMedia>
-                <ElementDot element={e} />
+                <ElementIcon element={e} />
               </ItemMedia>
               <ItemContent className="min-w-0">
                 <ItemTitle className="truncate">{names.elements[e]}</ItemTitle>

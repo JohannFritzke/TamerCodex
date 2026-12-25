@@ -15,7 +15,7 @@ import {
   CommandList,
 } from "@/components/ui/command"
 import { Kbd } from "@/components/ui/kbd"
-import { DigimonAvatar, ElementDot } from "@/components/game/bits"
+import { DigimonAvatar, ElementIcon } from "@/components/game/bits"
 import type { Locale } from "@/lib/i18n"
 
 interface SearchIndex {
@@ -128,7 +128,7 @@ export function SearchCommand({
                         )
                       }
                     >
-                      <ElementDot element={s.e} />
+                      <ElementIcon element={s.e} />
                       <span className="flex-1">{s.n[locale]}</span>
                     </CommandItem>
                   ))}

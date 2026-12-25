@@ -13,7 +13,7 @@ import { Field, FieldLabel } from "@/components/ui/field"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { AttributeBadge, AttributeIcon, DigimonAvatar, ElementDot } from "@/components/game/bits"
+import { AttributeBadge, AttributeIcon, DigimonAvatar, ElementIcon } from "@/components/game/bits"
 import { SimpleSelect } from "@/components/game/simple-select"
 import { useIncremental } from "@/hooks/use-incremental"
 import { ATTRIBUTES, ELEMENTS, MAIN_GENERATIONS, STATS } from "@/lib/constants"
@@ -242,7 +242,7 @@ const DigimonCard = React.memo(function DigimonCard({
           {weak.length ? (
             weak.map((e) => (
               <span key={e} className="inline-flex items-center gap-1 text-xs">
-                <ElementDot element={e} />
+                <ElementIcon element={e} />
                 {names.elements[e]}
               </span>
             ))
