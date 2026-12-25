@@ -63,19 +63,6 @@ function attributeTaken(defender: number, attacker: number) {
   return 1
 }
 
-/** The line it most likely came from: first pre-evolution, back to the baby (no loops) */
-function historyOf(d: Digimon) {
-  const { byId } = getGame()
-  const line: Digimon[] = [d]
-  let cur = d
-  while (cur.evolvesFrom.length && line.length < 7) {
-    const prev = byId.get(cur.evolvesFrom[0])
-    if (!prev || line.includes(prev) || prev.generation >= cur.generation) break
-    line.unshift(prev)
-    cur = prev
-  }
-  return line
-}
 
 function screenData(d: Digimon, locale: Locale): GameScreenDigimon {
   const game = getGame()
@@ -102,8 +89,7 @@ function screenData(d: Digimon, locale: Locale): GameScreenDigimon {
     traits: [...d.traits]
       .sort((a, b) => Number(a < 7) - Number(b < 7))
       .map((x) => loc(game.lookups.traits[String(x)], locale)),
-    personality: d.defaultPersonality ? loc(game.lookups.personalities[String(d.defaultPersonality)], locale) : null,
-    stats: { lv99: statArray(d.stats99), base: statArray(d.baseStats)! },
+    stats: statArray(d.baseStats)!,
     attrResist: ATTRIBUTES.map((a) => ({
       name: names.attributes[a],
       color: ATTRIBUTE_COLOR[a] ?? "#888",
@@ -113,11 +99,6 @@ function screenData(d: Digimon, locale: Locale): GameScreenDigimon {
     signature,
     learned,
     profile: loc(d.profile, locale),
-    history: historyOf(d).map((x) => ({
-      slug: slugOf(x.key),
-      name: loc(x.name, locale),
-      hasDot: game.images.dot.has(x.id),
-    })),
   }
 }
 

@@ -1,15 +1,13 @@
 "use client"
 
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
 
-import { Button, buttonVariants } from "@/components/ui/button"
-import { Kbd } from "@/components/ui/kbd"
+import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { Spinner } from "@/components/ui/spinner"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { DotSprite, ElementDot, dotUrl, multiplierSymbol } from "@/components/game/bits"
+import { DotSprite, ElementDot, multiplierSymbol } from "@/components/game/bits"
 import type { Dictionary } from "@/lib/dictionaries"
 import { fmt, type Locale } from "@/lib/i18n"
 import type { SkillCardView } from "@/lib/view-types"
@@ -31,15 +29,14 @@ export interface GameScreenDigimon {
   attribute: { name: string; color: string }
   generation: string
   traits: string[]
-  personality: string | null
   /** hp sp atk def int spi spd */
-  stats: { lv99: number[] | null; base: number[] }
+  /** Level 1 stats, as the Field Guide shows them */
+  stats: number[]
   attrResist: { name: string; color: string; mult: number }[]
   elemResist: { key: string; name: string; mult: number }[]
   signature: SkillCardView[]
   learned: (SkillCardView & { level: number })[]
   profile: string
-  history: { slug: string; name: string; hasDot: boolean }[]
 }
 
 interface Neighbor {
@@ -71,13 +68,8 @@ export function GameScreen({
   const s = t.screen
   const router = useRouter()
   const [page, setPage] = useState<Page>("status")
-  const [lv99, setLv99] = useState(Boolean(d.stats.lv99))
-  const skills = [...d.signature, ...d.learned]
-  const [selected, setSelected] = useState(skills[0]?.id ?? null)
-  const skill = skills.find((x) => x.id === selected) ?? null
-  const stats = (lv99 && d.stats.lv99) || d.stats.base
+  const stats = d.stats
   const href = (slug: string) => `/${locale}/digimon/${slug}/v2`
-  const nextPage = () => setPage((p) => PAGES[(PAGES.indexOf(p) + 1) % PAGES.length])
 
   // Keyboard like the game: C switches info, arrows browse the Field Guide, X goes back
   useEffect(() => {
@@ -87,7 +79,6 @@ export function GameScreen({
       if (el.closest("input, textarea, [role=dialog], [contenteditable=true]")) return
       const key = e.key.toLowerCase()
       if (key === "c") setPage((p) => PAGES[(PAGES.indexOf(p) + 1) % PAGES.length])
-      else if (key === "v" && d.stats.lv99) setLv99((v) => !v)
       else if (key === "arrowleft" && prev) router.push(href(prev.slug))
       else if (key === "arrowright" && next) router.push(href(next.slug))
       else if (key === "x") router.push(`/${locale}/digimon`)
@@ -98,12 +89,12 @@ export function GameScreen({
     return () => window.removeEventListener("keydown", onKey)
     // href only depends on locale
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prev, next, locale, router, d.stats.lv99])
+  }, [prev, next, locale, router])
 
   const [first, ...restTitle] = s.title
 
   return (
-    <div className="game-screen relative isolate overflow-hidden rounded-xl border border-cyan-400/10 bg-[#070b14] text-slate-100 lg:min-h-[calc(100svh-9rem)]">
+    <div className="game-screen relative isolate flex min-h-[calc(100svh-3.5rem-1px)] flex-col overflow-hidden bg-[#070b14] text-slate-100">
       {/* Scene: dark room, drifting data particles, floor rings under the Digimon */}
       <div aria-hidden className="game-particles pointer-events-none absolute inset-0 -z-10" />
       <div
@@ -114,7 +105,7 @@ export function GameScreen({
         }}
       />
 
-      <div className="grid gap-6 p-4 sm:p-6 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:gap-4 lg:p-8">
+      <div className="grid flex-1 gap-6 p-4 sm:p-6 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:gap-4 lg:p-8">
         {/* ── Left: the info panel ───────────────────────────── */}
         <div className="flex min-w-0 flex-col gap-3">
           <h1 className="flex items-center gap-3 font-heading text-4xl font-semibold tracking-tight">
@@ -138,18 +129,13 @@ export function GameScreen({
                   {[`Digimon ${d.attribute.name}`, d.traits[0], d.generation].filter(Boolean).join(" / ")}
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={() => d.stats.lv99 && setLv99((v) => !v)}
-                title={d.stats.lv99 ? (lv99 ? s.lv1 : s.lv99) : undefined}
-                className="grid shrink-0 justify-items-end leading-none"
-              >
+              <div className="grid shrink-0 justify-items-end leading-none">
                 <span className="text-sm font-medium text-amber-400">{s.level}</span>
                 <span className="font-heading text-4xl font-semibold text-amber-300 tabular-nums">
-                  {lv99 ? 99 : 1}
+                  1
                 </span>
                 <span className="text-xs text-slate-400">/99</span>
-              </button>
+              </div>
             </div>
 
             {page === "status" && (
@@ -158,9 +144,6 @@ export function GameScreen({
                   <div className="grid content-start gap-1.5">
                     <Bar label={statNames[0]} value={stats[0]} tone="hp" />
                     <Bar label={statNames[1]} value={stats[1]} tone="sp" />
-                    <Row label={s.exp} value="0 / 8" mock={s.mock} />
-                    <Row label={s.talent} value="100" mock={s.mock} />
-                    <Row label={s.bond} value="0%" mock={s.mock} />
                   </div>
                   <div className="grid content-start gap-0.5 border-l border-white/10 pl-4">
                     {statNames.slice(2).map((n, i) => (
@@ -171,16 +154,6 @@ export function GameScreen({
                         </span>
                       </div>
                     ))}
-                    <div className="mt-1 flex items-baseline justify-between gap-2">
-                      <span className="text-slate-300">{s.personality}</span>
-                      <span className="truncate">{d.personality ?? "–"}</span>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-2 text-xs">
-                      <span className="text-slate-300">{s.personalitySkill}</span>
-                      <span className="truncate text-slate-400" title={s.mock}>
-                        –
-                      </span>
-                    </div>
                   </div>
                 </div>
 
@@ -203,7 +176,7 @@ export function GameScreen({
 
                 <SkillList title={s.special} sp={statNames[1]}>
                   {d.signature.map((x) => (
-                    <SkillRow key={x.id} skill={x} active={x.id === selected} onSelect={setSelected} />
+                    <SkillRow key={x.id} skill={x} elementNames={elementNames} />
                   ))}
                 </SkillList>
 
@@ -227,8 +200,7 @@ export function GameScreen({
                     key={`${x.id}-${x.level}`}
                     skill={x}
                     level={fmt(t.digimon.level, { n: x.level })}
-                    active={x.id === selected}
-                    onSelect={setSelected}
+                    elementNames={elementNames}
                   />
                 ))}
               </SkillList>
@@ -243,39 +215,9 @@ export function GameScreen({
           </section>
         </div>
 
-        {/* ── Right: evolution history, the Digimon, skill text ─ */}
+        {/* ── Right: Field Guide number, the Digimon, profile ─ */}
         <div className="relative flex min-h-[420px] min-w-0 flex-col">
-          <div className="flex items-start justify-between gap-4">
-            <div className="grid gap-2">
-              <span className="text-sm text-slate-300">· {s.history}</span>
-              <div className="flex flex-wrap items-center gap-1">
-                {d.history.map((h, i) => (
-                  <span key={h.slug} className="flex items-center gap-1">
-                    {i > 0 && <span className="text-slate-500">-</span>}
-                    <Link
-                      href={href(h.slug)}
-                      title={h.name}
-                      className={cn(
-                        "grid size-10 place-items-center rounded-sm transition-colors hover:bg-white/10",
-                        i === d.history.length - 1 && "outline-1 outline-white/70 outline-dashed"
-                      )}
-                    >
-                      {h.hasDot && (
-                        <span
-                          aria-hidden
-                          className="size-8"
-                          style={{
-                            backgroundImage: `url(${dotUrl(h.slug)})`,
-                            backgroundSize: "200% 200%",
-                            imageRendering: "pixelated",
-                          }}
-                        />
-                      )}
-                    </Link>
-                  </span>
-                ))}
-              </div>
-            </div>
+          <div className="flex justify-end">
             {/* Field Guide number, the big outlined digits of the in-game guide */}
             <span
               aria-hidden
@@ -285,8 +227,8 @@ export function GameScreen({
             </span>
           </div>
 
-          {/* Stage */}
-          <div className="relative min-h-[360px] flex-1 lg:min-h-[480px]">
+          {/* Stage: just to look at, the Digimon can't be dragged, selected or saved */}
+          <div className="pointer-events-none relative min-h-[360px] flex-1 select-none lg:min-h-[480px]">
             <div aria-hidden className="absolute bottom-10 left-1/2 h-24 w-[min(520px,90%)] -translate-x-1/2 lg:bottom-28">
               <div className="absolute inset-0 rounded-[50%] border-2 border-amber-400/70 shadow-[0_0_30px_#f59e0b55]" />
               <div className="absolute inset-[18%] rounded-[50%] border border-amber-300/40" />
@@ -306,43 +248,19 @@ export function GameScreen({
                 )
               )}
             </div>
-            {!d.anim && (
-              <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-center text-[11px] text-slate-500 lg:bottom-20">
-                {s.modelSoon}
-              </span>
-            )}
           </div>
 
-          {/* Selected skill, like the text box at the lower right of the game screen */}
-          {skill && (
-            <div className="relative z-10 max-w-xl self-end text-sm/relaxed text-slate-100 lg:absolute lg:bottom-0 lg:left-[12%] lg:max-w-xl">
-              <p className="mb-1 flex items-center gap-2 font-medium">
-                <ElementDot element={skill.element} />
-                {skill.name}
-                <span className="text-slate-400">
-                  · {skill.element ? elementNames[skill.element] : ""} {skill.power ? `· ${skill.power}` : ""}
-                </span>
-              </p>
-              <p className="whitespace-pre-line text-slate-300">{skill.text}</p>
+          {/* Field Guide profile, in the text box at the lower right of the game screen. Long ones
+              scroll inside it instead of covering the stage. */}
+          {d.profile && (
+            <div className="relative z-10 text-xs/relaxed text-slate-300 lg:absolute lg:inset-x-[6%] lg:bottom-0">
+              <p className="mb-1 text-sm font-medium text-slate-100">{s.profile}</p>
+              <p className="max-h-20 overflow-y-auto pr-2 whitespace-pre-line">{d.profile}</p>
             </div>
           )}
         </div>
       </div>
 
-      {/* ── Footer: help line and controls ───────────────────── */}
-      <div className="flex flex-col gap-3 border-t border-white/5 px-4 py-4 sm:px-8">
-        <p className="text-sm text-slate-300">{s.help}</p>
-        <div className="flex flex-wrap items-center justify-end gap-1">
-          <Hint k="←" label={prev ? `${s.prev} · ${prev.name}` : s.prev} href={prev ? href(prev.slug) : undefined} />
-          <Hint k="→" label={next ? `${s.next} · ${next.name}` : s.next} href={next ? href(next.slug) : undefined} />
-          {d.stats.lv99 && <Hint k="V" label={lv99 ? s.lv1 : s.lv99} onClick={() => setLv99((v) => !v)} />}
-          <Hint k="C" label={s.toggle} onClick={nextPage} />
-          <Hint k="X" label={s.back} href={`/${locale}/digimon`} />
-          <Link href={`/${locale}/digimon/${d.slug}`} className={cn(buttonVariants({ variant: "link", size: "sm" }), "text-slate-400")}>
-            {s.oldVersion}
-          </Link>
-        </div>
-      </div>
     </div>
   )
 }
@@ -366,15 +284,6 @@ function Bar({ label, value, tone }: { label: string; value: number; tone: "hp" 
             : "**:data-[slot=progress-indicator]:bg-slate-100"
         )}
       />
-    </div>
-  )
-}
-
-function Row({ label, value, mock }: { label: string; value: string; mock?: string }) {
-  return (
-    <div className="flex items-baseline justify-between border-b border-white/5 pb-0.5" title={mock}>
-      <span className="text-slate-300">{label}</span>
-      <span className={cn(mock && "text-slate-400")}>{value}</span>
     </div>
   )
 }
@@ -428,59 +337,42 @@ function SkillList({ title, sp, children }: { title: string; sp?: string; childr
   )
 }
 
+/** A skill of the list; its description shows on hover or focus */
 function SkillRow({
   skill,
   level,
-  active,
-  onSelect,
+  elementNames,
 }: {
   skill: SkillCardView
   level?: string
-  active: boolean
-  onSelect: (id: number) => void
+  elementNames: Record<string, string>
 }) {
   return (
-    <Button
-      variant="ghost"
-      onClick={() => onSelect(skill.id)}
-      aria-pressed={active}
-      className={cn(
-        "h-7 justify-between rounded-none px-2 font-normal hover:bg-white/10",
-        active && "bg-white/15 ring-2 ring-slate-100 ring-inset"
-      )}
-    >
-      <span className="flex min-w-0 items-center gap-2">
-        <ElementDot element={skill.element} />
-        <span className="truncate">{skill.name}</span>
-        {level && <span className="text-xs text-slate-400">{level}</span>}
-      </span>
-      <span className="tabular-nums">{skill.sp}</span>
-    </Button>
+    <Tooltip>
+      <TooltipTrigger
+        render={<Button variant="ghost" className="h-7 justify-between rounded-none px-2 font-normal hover:bg-white/10" />}
+      >
+        <span className="flex min-w-0 items-center gap-2">
+          <ElementDot element={skill.element} />
+          <span className="truncate">{skill.name}</span>
+          {level && <span className="text-xs text-slate-400">{level}</span>}
+        </span>
+        <span className="tabular-nums">{skill.sp}</span>
+      </TooltipTrigger>
+      <TooltipContent side="right" className="max-w-sm flex-col items-start gap-1">
+        <p className="font-medium">
+          {skill.name}
+          {skill.element && ` · ${elementNames[skill.element]}`}
+          {skill.power ? ` · ${skill.power}` : ""}
+        </p>
+        <p className="whitespace-pre-line">{skill.text}</p>
+      </TooltipContent>
+    </Tooltip>
   )
 }
 
 function EmptyRow({ label }: { label: string }) {
   return <span className="h-6 px-8 text-sm leading-6 text-slate-500">{label}</span>
-}
-
-function Hint({ k, label, href, onClick }: { k: string; label: string; href?: string; onClick?: () => void }) {
-  const content = (
-    <>
-      <Kbd className="bg-slate-100 text-slate-900">{k}</Kbd>
-      <span className="max-w-48 truncate">{label}</span>
-    </>
-  )
-  if (href)
-    return (
-      <Link href={href} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-slate-100")}>
-        {content}
-      </Link>
-    )
-  return (
-    <Button variant="ghost" size="sm" onClick={onClick} disabled={!onClick && !href} className="text-slate-100">
-      {content}
-    </Button>
-  )
 }
 
 /**
@@ -514,6 +406,7 @@ function AnimStage({
         width={size.width}
         height={size.height}
         fetchPriority="high"
+        draggable={false}
         onLoad={() => setLoaded(true)}
         style={{ height: `${size.share * 100}%` }}
         className={cn(

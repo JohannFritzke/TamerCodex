@@ -5,7 +5,9 @@
 // generation, so keep as many pixels as there are: scaling down here blurs them on screen.
 // Output: public/digimon/anim/<slug>.webp, and data/dist/anims.json with each one's size.
 //
-// Usage: node pipeline/anims.mjs <folder with <slug>.webp recordings> [--loops=3]
+// Usage: node pipeline/anims.mjs <folder with the recordings> [--loops=3] [--force]
+// The recordings are named as the viewer names them (data/manual/nuffle.json maps our slugs to
+// those). Ones already made are skipped unless --force is given.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
@@ -26,8 +28,21 @@ mkdirSync(outDir, { recursive: true });
 const indexPath = join(paths.dist, 'anims.json');
 const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : {};
 
+// viewer name -> our slug
+const ourSlug = Object.fromEntries(
+  Object.entries(JSON.parse(readFileSync(join(paths.manual, 'nuffle.json'), 'utf8'))).map(([ours, theirs]) => [theirs, ours]),
+);
+const force = process.argv.includes('--force');
+
 for (const file of readdirSync(inDir).filter((f) => f.endsWith('.webp'))) {
   const src = join(inDir, file);
+  const slug = ourSlug[basename(file, '.webp')];
+  if (!slug) {
+    console.warn(`${file}: not a Digimon of ours, skipped`);
+    continue;
+  }
+  const out = join(outDir, `${slug}.webp`);
+  if (!force && index[slug] && existsSync(out)) continue;
   const meta = await sharp(src, { animated: true }).metadata();
   const pages = meta.pages ?? 1;
   const perLoop = Math.max(1, Math.round(pages / loops));
@@ -43,12 +58,11 @@ for (const file of readdirSync(inDir).filter((f) => f.endsWith('.webp'))) {
     delays.push((meta.delay ?? []).slice(i, i + STEP).reduce((a, b) => a + b, 0) || 33);
   }
 
-  const out = join(outDir, file);
   await sharp(frames, { join: { animated: true } })
     .webp({ quality: 82, effort: 4, loop: 0, delay: delays })
     .toFile(out);
   const mb = (p) => (statSync(p).size / 1e6).toFixed(2);
-  console.log(`${basename(file)}: ${mb(src)} MB -> ${mb(out)} MB (${frames.length} frames, ${width}x${h})`);
-  index[basename(file, '.webp')] = [width, h];
+  console.log(`${slug}: ${mb(src)} MB -> ${mb(out)} MB (${frames.length} frames, ${width}x${h})`);
+  index[slug] = [width, h];
 }
 writeFileSync(indexPath, JSON.stringify(index) + '\n');
