@@ -54,12 +54,12 @@ import {
 import {
   DigimonAvatar,
   DigimonLink,
-  Dot,
+  AttributeIcon,
   ElementDot,
   Multiplier,
 } from "@/components/game/bits"
 import { ROLE_KEYS, type RoleKey } from "@/lib/analysis"
-import { ATTRIBUTE_COLOR, ELEMENTS, STATS } from "@/lib/constants"
+import { ELEMENTS, STATS } from "@/lib/constants"
 import type { Dictionary } from "@/lib/dictionaries"
 import { fmt, htmlLang, type Locale } from "@/lib/i18n"
 import { ACTIVE_SIZE, TEAM_SIZE, useTeam, type Team } from "@/lib/team-store"
@@ -208,7 +208,7 @@ export function TeamBuilder({
           {d.name}
         </Link>
         <span className="inline-flex items-center gap-1 truncate text-xs text-muted-foreground">
-          {names.generations[d.gen]} · <Dot color={ATTRIBUTE_COLOR[d.attr]} />{" "}
+          {names.generations[d.gen]} · <AttributeIcon attr={d.attr} className="-mt-0.5 align-middle" />{" "}
           {names.attributes[d.attr]}
         </span>
       </div>
@@ -479,7 +479,7 @@ export function TeamBuilder({
                   <Item key={a} variant="outline">
                     <ItemContent>
                       <ItemDescription className="inline-flex items-center gap-1.5">
-                        <Dot color={ATTRIBUTE_COLOR[a]} />
+                        <AttributeIcon attr={a} />
                         {names.attributes[a]}
                       </ItemDescription>
                       <ItemTitle className="font-heading text-2xl font-semibold tabular-nums">

@@ -13,6 +13,8 @@ const initials = (name: string) => name.replace(/[^A-Za-z0-9 ]/g, "").slice(0, 2
 /** Paths of the images extracted by `npm run data:images` */
 export const artUrl = (slug: string, size: 160 | 512 = 160) => `/digimon/art/${size}/${slug}.webp`
 export const dotUrl = (slug: string) => `/digimon/dot/${slug}.png`
+/** Attribute icons extracted by `npm run data:icons` (128px, white on transparent) */
+export const attributeIconUrl = (attr: number) => `/digimon/icon/attribute/${attr}.png`
 
 /** Digimon avatar: the official art on a tint of its color; initials while it loads or when there is none */
 export function DigimonAvatar({
@@ -78,6 +80,21 @@ export function Dot({ color, className }: { color: string; className?: string })
   )
 }
 
+/**
+ * The game's attribute icon (Vaccine, Data, Virus…), painted in the attribute's color like in the game.
+ * The 128px PNG is a mask, so it stays sharp at any size and on both themes.
+ */
+export function AttributeIcon({ attr, className }: { attr: number; className?: string }) {
+  const url = `url(${attributeIconUrl(attr)})`
+  return (
+    <span
+      aria-hidden
+      className={cn("inline-block size-4 shrink-0 mask-contain mask-center mask-no-repeat", className)}
+      style={{ background: ATTRIBUTE_COLOR[attr] ?? "#888", maskImage: url, WebkitMaskImage: url }}
+    />
+  )
+}
+
 export const ElementDot = ({ element, className }: { element: string | null; className?: string }) => (
   <Dot color={element ? ELEMENT_COLOR[element as ElementKey] : "#52525b"} className={className} />
 )
@@ -85,7 +102,7 @@ export const ElementDot = ({ element, className }: { element: string | null; cla
 export function AttributeBadge({ attr, name }: { attr: number; name: string }) {
   return (
     <Badge variant="outline">
-      <Dot color={ATTRIBUTE_COLOR[attr] ?? "#888"} />
+      <AttributeIcon attr={attr} />
       {name}
     </Badge>
   )

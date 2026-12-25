@@ -13,10 +13,10 @@ import { Field, FieldLabel } from "@/components/ui/field"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { AttributeBadge, DigimonAvatar, Dot, ElementDot } from "@/components/game/bits"
+import { AttributeBadge, AttributeIcon, DigimonAvatar, ElementDot } from "@/components/game/bits"
 import { SimpleSelect } from "@/components/game/simple-select"
 import { useIncremental } from "@/hooks/use-incremental"
-import { ATTRIBUTES, ATTRIBUTE_COLOR, ELEMENTS, MAIN_GENERATIONS, STATS } from "@/lib/constants"
+import { ATTRIBUTES, ELEMENTS, MAIN_GENERATIONS, STATS } from "@/lib/constants"
 import type { Dictionary } from "@/lib/dictionaries"
 import { fmt, htmlLang, type Locale } from "@/lib/i18n"
 import type { DigimonCardView, LookupNames } from "@/lib/view-types"
@@ -167,7 +167,7 @@ export function DigimonList({
           <ToggleGroup multiple value={attrs} onValueChange={setAttrs} variant="outline" size="sm" className="flex-wrap">
             {ATTRIBUTES.map((a) => (
               <ToggleGroupItem key={a} value={String(a)}>
-                <Dot color={ATTRIBUTE_COLOR[a]} />
+                <AttributeIcon attr={a} />
                 {names.attributes[a]}
               </ToggleGroupItem>
             ))}

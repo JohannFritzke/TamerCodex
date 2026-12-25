@@ -24,6 +24,7 @@ export const en: Dictionary = {
     loading: "Loading…",
   },
   language: "Language",
+  theme: { light: "Switch to the light theme", dark: "Switch to the dark theme" },
   footer:
     "Tamer Codex is a fan project, not affiliated with Bandai Namco. Digimon is a trademark of its owners.",
   common: {

@@ -38,6 +38,9 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
+    --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
+    --color-highlight: var(--highlight);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -47,73 +50,83 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Light theme: palette 2 (Névoa azul). Dark theme: palette 1 (Grafite suave). Both after
+   Millenniummon, by the 60·30·10 rule: neutrals for 60%, brand (the tail's blue-violet) for 30%,
+   primary (the mane's yellow) for 10%. highlight is the 10% color for text, readable on the base. */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.852 0.199 91.936);
-    --primary-foreground: oklch(0.421 0.095 57.708);
-    --secondary: oklch(0.967 0.001 286.375);
-    --secondary-foreground: oklch(0.21 0.006 285.885);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.905 0.182 98.111);
-    --chart-2: oklch(0.795 0.184 86.047);
-    --chart-3: oklch(0.681 0.162 75.834);
-    --chart-4: oklch(0.554 0.135 66.442);
-    --chart-5: oklch(0.476 0.114 61.907);
+    --background: #eceff5;
+    --foreground: #1c1f29;
+    --card: #ffffff;
+    --card-foreground: #1c1f29;
+    --popover: #ffffff;
+    --popover-foreground: #1c1f29;
+    --primary: #f0b92b;
+    --primary-foreground: #1c1f29;
+    --secondary: #e1e6f0;
+    --secondary-foreground: #1c1f29;
+    --muted: #e1e6f0;
+    --muted-foreground: #545b6d;
+    --accent: #e1e6f0;
+    --accent-foreground: #1c1f29;
+    --destructive: #c62a3b;
+    --border: #cfd6e4;
+    --input: #cfd6e4;
+    --ring: #4b5cb8;
+    --brand: #4b5cb8;
+    --brand-foreground: #ffffff;
+    --highlight: #946800;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #1c1f29;
+    --sidebar-primary: #4b5cb8;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #e1e6f0;
+    --sidebar-accent-foreground: #1c1f29;
+    --sidebar-border: #cfd6e4;
+    --sidebar-ring: #4b5cb8;
     --radius: 0.45rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.681 0.162 75.834);
-    --sidebar-primary-foreground: oklch(0.987 0.026 102.212);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --chart-1: #f2c94c;
+    --chart-2: #6f80d8;
+    --chart-3: #e0344a;
+    --chart-4: #4b5cb8;
+    --chart-5: #a6acbb;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.795 0.184 86.047);
-    --primary-foreground: oklch(0.421 0.095 57.708);
-    --secondary: oklch(0.274 0.006 286.033);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.905 0.182 98.111);
-    --chart-2: oklch(0.795 0.184 86.047);
-    --chart-3: oklch(0.681 0.162 75.834);
-    --chart-4: oklch(0.554 0.135 66.442);
-    --chart-5: oklch(0.476 0.114 61.907);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.795 0.184 86.047);
-    --sidebar-primary-foreground: oklch(0.987 0.026 102.212);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: #1f222b;
+    --foreground: #eef0f5;
+    --card: #2a2e39;
+    --card-foreground: #eef0f5;
+    --popover: #2a2e39;
+    --popover-foreground: #eef0f5;
+    --primary: #f2c94c;
+    --primary-foreground: #1a1600;
+    --secondary: #353a47;
+    --secondary-foreground: #eef0f5;
+    --muted: #353a47;
+    --muted-foreground: #a6acbb;
+    --accent: #353a47;
+    --accent-foreground: #eef0f5;
+    --destructive: #ff6b7d;
+    --border: #3c4252;
+    --input: #3c4252;
+    --ring: #6f80d8;
+    --brand: #6f80d8;
+    --brand-foreground: #10131c;
+    --highlight: #f2c94c;
+    --sidebar: #2a2e39;
+    --sidebar-foreground: #eef0f5;
+    --sidebar-primary: #6f80d8;
+    --sidebar-primary-foreground: #10131c;
+    --sidebar-accent: #353a47;
+    --sidebar-accent-foreground: #eef0f5;
+    --sidebar-border: #3c4252;
+    --sidebar-ring: #6f80d8;
+    --radius: 0.45rem;
+    --chart-1: #f2c94c;
+    --chart-2: #6f80d8;
+    --chart-3: #e0344a;
+    --chart-4: #4b5cb8;
+    --chart-5: #a6acbb;
 }
 
 @layer base {
@@ -151,10 +164,10 @@
 /* Game screen (Digimon page v2): drifting data particles, like the Digivice backdrop */
 .game-particles {
   background-image:
-    radial-gradient(1.5px 1.5px at 20px 30px, #22d3ee99, transparent 60%),
-    radial-gradient(1px 1px at 120px 80px, #22d3ee66, transparent 60%),
-    radial-gradient(1.5px 3px at 200px 160px, #38bdf880, transparent 60%),
-    radial-gradient(1px 2px at 60px 200px, #22d3ee55, transparent 60%);
+    radial-gradient(1.5px 1.5px at 20px 30px, color-mix(in oklab, var(--brand) 60%, transparent), transparent 60%),
+    radial-gradient(1px 1px at 120px 80px, color-mix(in oklab, var(--brand) 40%, transparent), transparent 60%),
+    radial-gradient(1.5px 3px at 200px 160px, color-mix(in oklab, var(--brand) 50%, transparent), transparent 60%),
+    radial-gradient(1px 2px at 60px 200px, color-mix(in oklab, var(--brand) 35%, transparent), transparent 60%);
   background-size: 240px 240px;
   animation: game-drift 24s linear infinite;
   opacity: 0.7;

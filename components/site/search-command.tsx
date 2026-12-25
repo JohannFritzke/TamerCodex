@@ -79,13 +79,13 @@ export function SearchCommand({
       <Button
         variant="outline"
         size="sm"
-        className="text-muted-foreground"
+        className="justify-start text-muted-foreground md:w-64 xl:w-80 2xl:w-140"
         onClick={() => setOpen(true)}
       >
         <SearchIcon data-icon="inline-start" />
         <span className="hidden md:inline">{labels.placeholder}</span>
         <span className="md:hidden">{labels.short}</span>
-        <Kbd className="hidden md:inline-flex">Ctrl K</Kbd>
+        <Kbd className="ml-auto hidden md:inline-flex">Ctrl K</Kbd>
       </Button>
       <CommandDialog
         open={open}

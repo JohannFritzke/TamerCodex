@@ -34,11 +34,11 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html
       lang={htmlLang[locale]}
       suppressHydrationWarning
-      className={cn("dark antialiased", fontMono.variable, "font-sans", figtree.variable)}
+      className={cn("antialiased", fontMono.variable, "font-sans", figtree.variable)}
     >
       <body className="flex min-h-svh flex-col">
-        {/* The site is dark only, as decided in the prototype */}
-        <ThemeProvider forcedTheme="dark" defaultTheme="dark" enableSystem={false}>
+        {/* Dark (Grafite suave) by default; the header switch picks light (Névoa azul) and remembers it */}
+        <ThemeProvider defaultTheme="dark" enableSystem={false}>
           <TooltipProvider>
             <SiteHeader locale={locale} t={t} />
             {/* A page whose root is .game-screen fills the whole width and height under the header */}

@@ -23,6 +23,7 @@ export const pt = {
     loading: "Carregando…",
   },
   language: "Idioma",
+  theme: { light: "Mudar para o tema claro", dark: "Mudar para o tema escuro" },
   footer:
     "Tamer Codex é um projeto de fãs, sem vínculo com a Bandai Namco. Digimon é marca registrada de seus donos.",
   common: {

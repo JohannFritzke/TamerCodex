@@ -7,7 +7,7 @@ import { notFound } from "next/navigation"
 import { skillCard } from "@/components/game/digimon-sections"
 import { GameScreen, type GameScreenDigimon } from "@/components/game/game-screen"
 import type { Digimon, Skill } from "@/data/types"
-import { ATTRIBUTE_COLOR, ATTRIBUTES, ELEMENTS, STATS } from "@/lib/constants"
+import { ATTRIBUTES, ELEMENTS, STATS } from "@/lib/constants"
 import { getDictionary, getLocale } from "@/lib/dictionaries"
 import { getGame, loc, slugOf, statArray } from "@/lib/game"
 import type { Locale } from "@/lib/i18n"
@@ -84,7 +84,7 @@ function screenData(d: Digimon, locale: Locale): GameScreenDigimon {
     color: d.color ?? "#555555",
     hasDot: game.images.dot.has(d.id),
     anim: animSize(slugOf(d.key), d.generation),
-    attribute: { name: names.attributes[d.attribute], color: ATTRIBUTE_COLOR[d.attribute] ?? "#888" },
+    attribute: { id: d.attribute, name: names.attributes[d.attribute] },
     generation: names.generations[d.generation],
     // Species first (ids 0-6 are groups like Royal Knight and the body sizes), like the game header
     traits: [...d.traits]
@@ -93,7 +93,7 @@ function screenData(d: Digimon, locale: Locale): GameScreenDigimon {
     stats: statArray(d.baseStats)!,
     attrResist: ATTRIBUTES.map((a) => ({
       name: names.attributes[a],
-      color: ATTRIBUTE_COLOR[a] ?? "#888",
+      id: a,
       mult: attributeTaken(d.attribute, a),
     })),
     elemResist: ELEMENTS.map((e) => ({ key: e, name: names.elements[e], mult: d.resistances[e] })),
