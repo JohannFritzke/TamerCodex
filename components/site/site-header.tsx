@@ -33,7 +33,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
 
 export function SiteFooter({ t }: { t: Dictionary }) {
   return (
-    <footer className="mt-12 border-t [main:has(>.game-screen)+&]:mt-0">
+    <footer className="mt-12 border-t lg:[main:has(>.game-screen)+&]:hidden [main:has(>.game-screen)+&]:mt-0">
       <div className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-10 text-xs text-muted-foreground">{t.footer}</div>
     </footer>
   )

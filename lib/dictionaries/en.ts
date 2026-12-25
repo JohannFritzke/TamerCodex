@@ -70,15 +70,15 @@ export const en: Dictionary = {
     clearFilters: "Clear filters",
   },
   screen: {
+    browse: "Nearby Digimon in the Field Guide",
+    showAll: "Show all ({n})",
+    showLess: "Show less",
     title: "Field Guide",
     level: "Level",
     attrResist: "Attribute Resistance",
     elemResist: "Element Resistance",
     special: "Special Skills",
     learned: "Learned Skills",
-    accessory: "Attachment Skills",
-    equipment: "Equipment",
-    empty: "Empty",
     profile: "Profile",
   },
   digimon: {

@@ -76,6 +76,7 @@ function screenData(d: Digimon, locale: Locale): GameScreenDigimon {
     .filter((x): x is { skill: Skill; level: number } => Boolean(x.skill))
     .map((x) => ({ ...skillCard(x.skill, locale), level: x.level }))
   return {
+    id: d.id,
     slug: slugOf(d.key),
     name: loc(d.name, locale),
     ja: d.name.ja ?? null,
@@ -102,6 +103,9 @@ function screenData(d: Digimon, locale: Locale): GameScreenDigimon {
   }
 }
 
+/** Digimon shown on each side of this one in the strip above the stage */
+const AROUND = 3
+
 export default async function DigimonPageV2(props: PageProps<"/[lang]/digimon/[slug]/v2">) {
   const d = await findDigimon(props)
   const locale = await getLocale()
@@ -117,6 +121,11 @@ export default async function DigimonPageV2(props: PageProps<"/[lang]/digimon/[s
       d={screenData(d, locale)}
       prev={neighbor(game.digimon[index - 1])}
       next={neighbor(game.digimon[index + 1])}
+      around={game.digimon.slice(Math.max(0, index - AROUND), index + AROUND + 1).map((x) => ({
+        ...neighbor(x)!,
+        hasDot: game.images.dot.has(x.id),
+        current: x === d,
+      }))}
       locale={locale}
       t={t}
       statNames={STATS.map((s) => names.stats[s])}

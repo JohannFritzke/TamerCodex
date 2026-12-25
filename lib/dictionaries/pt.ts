@@ -69,15 +69,15 @@ export const pt = {
     clearFilters: "Limpar filtros",
   },
   screen: {
+    browse: "Digimon vizinhos no Guia de Campo",
+    showAll: "Ver todas ({n})",
+    showLess: "Ver menos",
     title: "Guia de Campo",
     level: "Nível",
     attrResist: "Resistência ao Atributo",
     elemResist: "Resistência ao Elemento",
     special: "Habilidades Especiais",
     learned: "Habilidades Aprendidas",
-    accessory: "Habilidades de Acessório",
-    equipment: "Equipamento",
-    empty: "Vazio",
     profile: "Perfil",
   },
   digimon: {
