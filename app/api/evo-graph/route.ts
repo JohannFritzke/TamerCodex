@@ -13,6 +13,8 @@ export function GET() {
     n: { pt: d.name.pt ?? d.name.en ?? "", en: d.name.en ?? d.name.pt ?? "" },
     c: d.color ?? "#555555",
     art: images.art.has(d.id),
+    dot: images.dot.has(d.id),
+    a: d.attribute,
     g: d.generation,
     to: d.evolvesTo,
     fr: d.evolvesFrom,

@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { DigimonAvatar } from "@/components/game/bits"
 import { evoOptions, formPartners } from "@/lib/analysis"
+import { loadEvoGraph } from "@/lib/evo-graph-client"
 import type { Dictionary } from "@/lib/dictionaries"
 import { fmt, htmlLang, type Locale } from "@/lib/i18n"
 import type { EvoGraphNode } from "@/lib/view-types"
@@ -18,11 +19,6 @@ import type { EvoGraphNode } from "@/lib/view-types"
 type Dir = "to" | "fr"
 const MAX_COLUMNS = 10
 
-let graphPromise: Promise<Map<number, EvoGraphNode>> | null = null
-const loadGraph = () =>
-  (graphPromise ??= fetch("/api/evo-graph")
-    .then((r) => r.json() as Promise<EvoGraphNode[]>)
-    .then((nodes) => new Map(nodes.map((n) => [n.id, n]))))
 
 /**
  * Evolution planner. The start Digimon sits alone in the first column; clicking a card opens a
@@ -48,7 +44,7 @@ export function EvolutionPlanner({
 
   React.useEffect(() => {
     let alive = true
-    loadGraph().then((g) => alive && setGraph(g))
+    loadEvoGraph().then((g) => alive && setGraph(g))
     return () => {
       alive = false
     }

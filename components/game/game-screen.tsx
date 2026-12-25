@@ -10,6 +10,7 @@ import { Progress } from "@/components/ui/progress"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { AttributeIcon, DotSprite, dotUrl, ElementIcon } from "@/components/game/bits"
 import { AddToTeamButton } from "@/components/game/digimon-client"
+import { EvolutionMap } from "@/components/game/evolution-map"
 import type { Dictionary } from "@/lib/dictionaries"
 import { fmt, type Locale } from "@/lib/i18n"
 import type { SkillCardView } from "@/lib/view-types"
@@ -64,6 +65,8 @@ export function GameScreen({
   locale,
   t,
   statNames,
+  statRecord,
+  generationNames,
   elementNames,
 }: {
   d: GameScreenDigimon
@@ -74,6 +77,9 @@ export function GameScreen({
   locale: Locale
   t: Dictionary
   statNames: string[]
+  /** Short stat names by key (hp, atk…), for the evolution requirements */
+  statRecord: Record<string, string>
+  generationNames: Record<string, string>
   elementNames: Record<string, string>
 }) {
   const s = t.screen
@@ -288,7 +294,14 @@ export function GameScreen({
               </div>
             </div>
 
-            <div className="absolute right-0 bottom-0 z-10">
+            <div className="absolute right-0 bottom-0 z-10 flex flex-wrap justify-end gap-2">
+              <EvolutionMap
+                rootId={d.id}
+                locale={locale}
+                t={t}
+                statNames={statRecord}
+                generationNames={generationNames}
+              />
               <AddToTeamButton id={d.id} t={t} />
             </div>
           </div>

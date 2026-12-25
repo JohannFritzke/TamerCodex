@@ -122,6 +122,18 @@ export const en: Dictionary = {
     rank: "Rank",
     jogress: "Jogress with",
   },
+  evoMap: {
+    open: "Evolution map",
+    title: "Evolution map · {name}",
+    hint: "Click a Digimon to see its requirements and the path to it.",
+    requirements: "To evolve into it",
+    noRequirements: "No requirements",
+    current: "This Digimon",
+    centre: "Centre here",
+    openPage: "Open page",
+    backTo: "Back to {name}",
+    empty: "This Digimon doesn't evolve or de-evolve.",
+  },
   skills: {
     allElements: "All elements",
     allKinds: "All kinds",

@@ -54,6 +54,10 @@ export interface EvoGraphNode {
   n: { pt: string; en: string }
   c: string
   art: boolean
+  /** Has the in-game pixel sprite */
+  dot: boolean
+  /** Attribute id */
+  a: number
   g: number
   to: number[]
   fr: number[]

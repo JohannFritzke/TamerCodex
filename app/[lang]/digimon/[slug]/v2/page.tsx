@@ -141,6 +141,8 @@ export default async function DigimonPageV2(props: PageProps<"/[lang]/digimon/[s
       locale={locale}
       t={t}
       statNames={STATS.map((s) => names.stats[s])}
+      statRecord={names.stats}
+      generationNames={names.generations}
       elementNames={names.elements}
     />
   )

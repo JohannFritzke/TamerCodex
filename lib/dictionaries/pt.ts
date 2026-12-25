@@ -121,6 +121,18 @@ export const pt = {
     rank: "Rank",
     jogress: "Jogress com",
   },
+  evoMap: {
+    open: "Mapa de evolução",
+    title: "Mapa de evolução · {name}",
+    hint: "Clique num Digimon para ver os requisitos e o caminho até ele.",
+    requirements: "Para evoluir até ele",
+    noRequirements: "Sem requisitos",
+    current: "Este Digimon",
+    centre: "Centralizar aqui",
+    openPage: "Abrir página",
+    backTo: "Voltar para {name}",
+    empty: "Este Digimon não evolui nem regride.",
+  },
   skills: {
     allElements: "Todos os elementos",
     allKinds: "Todos os tipos",
