@@ -7,7 +7,6 @@ import { useCallback, useEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
-import { Spinner } from "@/components/ui/spinner"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { AttributeIcon, DotSprite, dotUrl, ElementIcon } from "@/components/game/bits"
 import { AddToTeamButton } from "@/components/game/digimon-client"
@@ -276,7 +275,7 @@ export function GameScreen({
               </div>
               <div className="absolute inset-x-0 top-6 bottom-10 flex items-end justify-center">
                 {d.anim ? (
-                  <AnimStage key={d.slug} slug={d.slug} size={d.anim} label={t.search.loading} />
+                  <AnimStage key={d.slug} slug={d.slug} size={d.anim} label={d.name} />
                 ) : (
                   d.hasDot && (
                     <DotSprite
@@ -434,10 +433,29 @@ function AnimStage({
   const ref = useCallback((img: HTMLImageElement | null) => {
     if (img?.complete && img.naturalWidth) setLoaded(true)
   }, [])
+  // Both pictures fill one box sized like the recording: the first frame (a small still, cut from
+  // the same file) shows at once, the animation fades in over it once loaded, then the still goes,
+  // or it would show through the animation's transparent parts.
   return (
-    <>
+    <span
+      role="img"
+      aria-label={label}
+      aria-busy={!loaded}
+      className="relative max-w-full translate-y-[6%]"
+      // Never taller than the recording: scaling it up would blur it
+      style={{ height: `${size.share * 100}%`, maxHeight: size.height, aspectRatio: `${size.width} / ${size.height}` }}
+    >
       {!loaded && (
-        <Spinner aria-label={label} className="absolute bottom-[20%] left-1/2 size-8 -translate-x-1/2 text-highlight" />
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={`/digimon/anim/poster/${slug}.webp`}
+          alt=""
+          width={size.width}
+          height={size.height}
+          fetchPriority="high"
+          draggable={false}
+          className="absolute inset-0 size-full object-contain object-bottom"
+        />
       )}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -449,12 +467,11 @@ function AnimStage({
         fetchPriority="high"
         draggable={false}
         onLoad={() => setLoaded(true)}
-        style={{ height: `${size.share * 100}%` }}
         className={cn(
-          "relative z-10 w-auto max-w-full translate-y-[6%] object-contain object-bottom transition-opacity duration-300",
+          "absolute inset-0 z-10 size-full object-contain object-bottom transition-opacity duration-300",
           loaded ? "opacity-100" : "opacity-0"
         )}
       />
-    </>
+    </span>
   )
 }
