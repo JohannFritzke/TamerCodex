@@ -83,6 +83,8 @@ export const pt = {
     special: "Habilidades Especiais",
     learned: "Habilidades Aprendidas",
     profile: "Perfil",
+    dlc: "DLC",
+    dlcFrom: "Digimon do {pack}",
   },
   digimon: {
     back: "Voltar à lista",

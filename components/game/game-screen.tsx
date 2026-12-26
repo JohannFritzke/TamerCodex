@@ -5,12 +5,15 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
 
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { AttributeIcon, DotSprite, dotUrl, ElementIcon } from "@/components/game/bits"
+import { AttributeIcon, DotSprite, dotUrl, ElementIcon, portraitUrl } from "@/components/game/bits"
 import { AddToTeamButton } from "@/components/game/digimon-client"
 import { EvolutionMap } from "@/components/game/evolution-map"
+import { hitsText, kindName } from "@/components/game/skill-item"
 import type { Dictionary } from "@/lib/dictionaries"
 import { fmt, type Locale } from "@/lib/i18n"
 import type { SkillCardView } from "@/lib/view-types"
@@ -27,6 +30,8 @@ export interface GameScreenDigimon {
   fg: number
   color: string
   hasDot: boolean
+  /** Has the in-game profile portrait */
+  hasIcon: boolean
   /** Animated idle (WebP from the DSTS Model Viewer) in /digimon/anim/, with its size in px */
   anim: { width: number; height: number; centre: number; version: string; share: number } | null
   attribute: { id: number; name: string }
@@ -35,6 +40,8 @@ export interface GameScreenDigimon {
   /** hp sp atk def int spi spd */
   /** Level 1 stats, as the Field Guide shows them */
   stats: number[]
+  /** Name of the DLC it comes from; null in the base game */
+  pack: string | null
   attrResist: { id: number; name: string; mult: number }[]
   elemResist: { key: string; name: string; mult: number }[]
   signature: SkillCardView[]
@@ -56,6 +63,10 @@ export interface ListNeighbor extends Neighbor {
 
 /** Learned skills shown before "show all" */
 const LEARNED_PREVIEW = 5
+/** …and on a short window (up to 840px tall) */
+const LEARNED_PREVIEW_SHORT = 3
+const SHORT_HIDDEN = "[@media(max-height:840px)]:hidden"
+const SHORT_ONLY = "hidden [@media(max-height:840px)]:inline-flex"
 
 export function GameScreen({
   d,
@@ -86,8 +97,11 @@ export function GameScreen({
   const router = useRouter()
   const [allLearned, setAllLearned] = useState(false)
   const stats = d.stats
+  // "[Physical]", "[Magic ×2–4]": the kind, and the hits when there are several
+  const skillKind = (x: SkillCardView) =>
+    `[${kindName(t, x.kind)}${x.hits && x.hits[1] > 1 ? ` ×${hitsText(x.hits)}` : ""}]`
   const learned = allLearned ? d.learned : d.learned.slice(0, LEARNED_PREVIEW)
-  const href = (slug: string) => `/${locale}/digimon/${slug}/v2`
+  const href = (slug: string) => `/${locale}/digimon/${slug}`
 
   // Keyboard like the game: arrows browse the Field Guide, X goes back
   useEffect(() => {
@@ -111,7 +125,7 @@ export function GameScreen({
   const [first, ...restTitle] = s.title
 
   return (
-    <div className="game-screen relative isolate flex min-h-[calc(100svh-3.5rem-1px)] flex-col overflow-hidden bg-background text-foreground lg:h-[calc(100svh-3.5rem-1px)]">
+    <div className="game-screen relative isolate flex min-h-[calc(100svh-3.5rem-1px)] flex-col overflow-hidden bg-background text-foreground lg:[@media(min-height:800px)]:h-[calc(100svh-3.5rem-1px)]">
       {/* Scene: dark room, drifting data particles, floor rings under the Digimon */}
       <div aria-hidden className="game-particles pointer-events-none absolute inset-0 -z-10" />
       <div
@@ -122,7 +136,8 @@ export function GameScreen({
         }}
       />
 
-      {/* On a large screen everything fits the window: no page scroll, the panel scrolls inside if it must */}
+      {/* On a large screen everything fits the window, without scrolling; the profile gives up room first.
+          Below 800px of height that can't fit, so the screen grows and the page scrolls instead of the panel */}
       <div className="grid flex-1 gap-6 p-4 sm:p-6 lg:min-h-0 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:gap-6 lg:p-6">
         {/* ── Left: the info panel ───────────────────────────── */}
         <div className="flex min-w-0 flex-col gap-3 lg:min-h-0">
@@ -134,14 +149,36 @@ export function GameScreen({
             </span>
           </h1>
 
-          <section className="relative flex flex-1 flex-col gap-2 lg:min-h-0 lg:overflow-y-auto bg-card p-4 pt-3 text-card-foreground shadow-xl ring-1 ring-border [clip-path:polygon(0_0,calc(100%-18px)_0,100%_18px,100%_100%,0_100%)]">
+          <section
+            className={cn(
+              "relative flex flex-1 flex-col gap-2 bg-card p-4 pt-3 text-card-foreground shadow-xl ring-1 ring-border [clip-path:polygon(0_0,calc(100%-18px)_0,100%_18px,100%_100%,0_100%)] lg:min-h-0",
+              // Never scrolls; only the whole list of learned skills, once opened, may need to
+              allLearned ? "lg:overflow-y-auto" : "lg:overflow-hidden"
+            )}
+          >
             {/* Header: portrait, name, level */}
             <div className="flex items-center gap-3">
-              <div className="relative grid size-20 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand/30 to-brand/5 ring-2 ring-brand ring-offset-4 ring-offset-card">
-                {d.hasDot && <DotSprite slug={d.slug} size={60} />}
+              <div className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-brand/30 to-brand/5 ring-2 ring-brand ring-offset-4 ring-offset-card">
+                {/* The in-game profile portrait; the pixel sprite for the few without one */}
+                {d.hasIcon ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={portraitUrl(d.slug, 512)}
+                    alt=""
+                    width={80}
+                    height={80}
+                    draggable={false}
+                    className="size-full object-cover select-none"
+                  />
+                ) : (
+                  d.hasDot && <DotSprite slug={d.slug} size={60} />
+                )}
               </div>
               <div className="grid min-w-0 flex-1 gap-1">
-                <span className="truncate font-heading text-3xl font-medium">{d.name}</span>
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className="truncate font-heading text-3xl font-medium">{d.name}</span>
+                  {d.pack && <DlcBadge label={s.dlc} text={fmt(s.dlcFrom, { pack: d.pack })} />}
+                </span>
                 <span className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
                   <AttributeIcon attr={d.attribute.id} className="size-4" />
                   {[`Digimon ${d.attribute.name}`, d.traits[0], d.generation].filter(Boolean).join(" / ")}
@@ -188,25 +225,31 @@ export function GameScreen({
 
             <SkillList title={s.special} sp={statNames[1]}>
               {d.signature.map((x) => (
-                <SkillRow key={x.id} skill={x} elementNames={elementNames} />
+                <SkillRow key={x.id} skill={x} kind={skillKind(x)} elementNames={elementNames} />
               ))}
             </SkillList>
 
             {d.learned.length > 0 && (
               <SkillList title={s.learned} sp={statNames[1]}>
-                {learned.map((x) => (
+                {learned.map((x, i) => (
                   <SkillRow
                     key={`${x.id}-${x.level}`}
                     skill={x}
                     level={fmt(t.digimon.level, { n: x.level })}
+                    kind={skillKind(x)}
                     elementNames={elementNames}
+                    // On a short window fewer rows show before "show all", so the panel still fits
+                    className={!allLearned && i >= LEARNED_PREVIEW_SHORT ? SHORT_HIDDEN : undefined}
                   />
                 ))}
-                {d.learned.length > LEARNED_PREVIEW && (
+                {d.learned.length > LEARNED_PREVIEW_SHORT && (
                   <Button
                     variant="link"
                     size="sm"
-                    className="justify-start px-2 text-highlight"
+                    className={cn(
+                      "justify-start px-2 text-highlight",
+                      !allLearned && d.learned.length <= LEARNED_PREVIEW && SHORT_ONLY
+                    )}
                     onClick={() => setAllLearned((v) => !v)}
                   >
                     {allLearned ? s.showLess : fmt(s.showAll, { n: d.learned.length })}
@@ -216,9 +259,10 @@ export function GameScreen({
             )}
 
             {d.profile && (
-              <div className="mt-auto">
-                <SkillList title={s.profile}>
-                  <p className="max-h-44 overflow-y-auto [scrollbar-color:rgb(148_163_184/0.3)_transparent] [scrollbar-width:thin] px-2 py-1 pr-3 text-xs/relaxed whitespace-pre-line text-muted-foreground">
+              // Takes the room left at the bottom: it shrinks (and scrolls inside) so the panel never scrolls
+              <div className="mt-auto flex min-h-16 flex-col">
+                <SkillList title={s.profile} className="min-h-0 grid-rows-[auto_minmax(0,1fr)]">
+                  <p className="min-h-0 scroll-thin overflow-y-auto px-2 py-1 pr-3 text-xs/relaxed whitespace-pre-line text-muted-foreground">
                     {d.profile}
                   </p>
                 </SkillList>
@@ -263,13 +307,20 @@ export function GameScreen({
               ))}
             </nav>
 
-            {/* Field Guide number, the big outlined digits of the in-game guide */}
-            <span
-              aria-hidden
-              className="absolute top-0 right-0 font-heading text-7xl font-black tracking-tighter text-transparent tabular-nums [-webkit-text-stroke:2px_color-mix(in_oklab,var(--muted-foreground)_45%,transparent)] select-none"
-            >
-              {String(d.fg).padStart(3, "0")}
-            </span>
+            {/* Field Guide number, the big outlined digits of the in-game guide, and the Japanese name under it */}
+            <div className="absolute top-0 right-0 grid justify-items-end gap-1 font-heading select-none">
+              <span
+                aria-hidden
+                className="text-7xl leading-none font-black tracking-tighter text-transparent tabular-nums [-webkit-text-stroke:2px_color-mix(in_oklab,var(--muted-foreground)_45%,transparent)]"
+              >
+                {String(d.fg).padStart(3, "0")}
+              </span>
+              {d.ja && (
+                <span lang="ja" className="text-xl font-semibold tracking-wide text-muted-foreground/70">
+                  {d.ja}
+                </span>
+              )}
+            </div>
 
             {/* Stage: just to look at, the Digimon can't be dragged, selected or saved */}
             <div className="pointer-events-none relative flex-1 select-none">
@@ -309,6 +360,45 @@ export function GameScreen({
         </div>
       </div>
     </div>
+  )
+}
+
+/**
+ * "DLC" next to the name; which DLC shows on hover, and a click pins it open until another click,
+ * a click outside or Escape
+ */
+function DlcBadge({ label, text }: { label: string; text: string }) {
+  const [open, setOpen] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  return (
+    <Popover
+      open={open}
+      onOpenChange={(next, details) => {
+        if (details.reason === "trigger-press") {
+          // Click: pin it (even if hovering opened it), or unpin and close
+          const pin = !pinned
+          setPinned(pin)
+          setOpen(pin)
+          return
+        }
+        // Hovering away doesn't close a pinned one
+        if (!next && pinned && (details.reason === "trigger-hover" || details.reason === "focus-out")) return
+        if (!next) setPinned(false)
+        setOpen(next)
+      }}
+    >
+      <PopoverTrigger
+        openOnHover
+        delay={100}
+        render={<Badge variant="outline" className="shrink-0 cursor-pointer border-highlight/60 text-highlight" />}
+        nativeButton={false}
+      >
+        {label}
+      </PopoverTrigger>
+      <PopoverContent side="bottom" align="start" className="w-auto text-sm">
+        {text}
+      </PopoverContent>
+    </Popover>
   )
 }
 
@@ -379,9 +469,19 @@ function ResistIcon({ label, mult, children }: { label: string; mult: number; ch
   )
 }
 
-function SkillList({ title, sp, children }: { title: string; sp?: string; children: React.ReactNode }) {
+function SkillList({
+  title,
+  sp,
+  className,
+  children,
+}: {
+  title: string
+  sp?: string
+  className?: string
+  children: React.ReactNode
+}) {
   return (
-    <div className="grid gap-0.5">
+    <div className={cn("grid gap-0.5", className)}>
       <div className="flex items-center justify-between bg-brand px-2 py-0.5 text-sm font-medium text-brand-foreground">
         <span className="flex items-center gap-2">
           <span aria-hidden className="size-2 rotate-45 border border-current" />
@@ -398,21 +498,27 @@ function SkillList({ title, sp, children }: { title: string; sp?: string; childr
 function SkillRow({
   skill,
   level,
+  kind,
   elementNames,
+  className,
 }: {
   skill: SkillCardView
+  className?: string
   level?: string
+  /** "[Physical ×2–4]" */
+  kind: string
   elementNames: Record<string, string>
 }) {
   return (
     <Tooltip>
       <TooltipTrigger
-        render={<Button variant="ghost" className="h-7 justify-between rounded-none px-2 font-normal hover:bg-muted" />}
+        render={<Button variant="ghost" className={cn("h-7 justify-between rounded-none px-2 font-normal hover:bg-muted", className)} />}
       >
         <span className="flex min-w-0 items-center gap-2">
           <ElementIcon element={skill.element} />
           <span className="truncate">{skill.name}</span>
           {level && <span className="text-xs text-muted-foreground">{level}</span>}
+          <span className="shrink-0 text-xs text-muted-foreground">{kind}</span>
         </span>
         <span className="tabular-nums">{skill.sp}</span>
       </TooltipTrigger>

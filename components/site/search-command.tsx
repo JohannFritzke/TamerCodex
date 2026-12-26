@@ -24,6 +24,7 @@ interface SearchIndex {
     fg: number
     color: string
     art: boolean
+    icon: boolean
     n: Record<Locale, string>
     gen: Record<Locale, string>
   }[]
@@ -107,7 +108,7 @@ export function SearchCommand({
                       onSelect={() => go(`/${locale}/digimon/${d.slug}`)}
                     >
                       <DigimonAvatar
-                        digimon={{ name: d.n[locale], color: d.color, slug: d.slug, art: d.art }}
+                        digimon={{ name: d.n[locale], color: d.color, slug: d.slug, art: d.art, icon: d.icon }}
                         size={20}
                       />
                       <span className="flex-1">{d.n[locale]}</span>

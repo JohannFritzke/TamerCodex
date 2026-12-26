@@ -8,6 +8,8 @@ export interface DigimonMini {
   gen: number
   /** Has official art in /digimon/art/ */
   art: boolean
+  /** Has the in-game profile portrait in /digimon/icon/ */
+  icon: boolean
 }
 
 export interface DigimonCardView extends DigimonMini {
@@ -54,10 +56,10 @@ export interface EvoGraphNode {
   n: { pt: string; en: string }
   c: string
   art: boolean
+  /** Has the in-game profile portrait */
+  icon: boolean
   /** Has the in-game pixel sprite */
   dot: boolean
-  /** Version of its animation poster (/digimon/anim/poster/), null if it has none */
-  av: string | null
   /** Attribute id */
   a: number
   g: number

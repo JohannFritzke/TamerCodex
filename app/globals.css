@@ -282,3 +282,33 @@
 @media (prefers-reduced-motion: reduce) {
   .game-particles { animation: none; }
 }
+
+/*
+ * Minimal scrollbar: a thin rounded thumb in the theme's muted colour, no track, no arrows.
+ * Chrome/Edge/Safari draw it with ::-webkit-scrollbar (they ignore it once scrollbar-color is
+ * set, which on Windows still shows arrow buttons), so the standard properties go to Firefox only.
+ */
+@utility scroll-thin {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track,
+  &::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+  }
+  @supports (-moz-appearance: none) {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 35%, transparent) transparent;
+  }
+}

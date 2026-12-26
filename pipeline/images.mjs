@@ -1,7 +1,8 @@
 // Extracts each Digimon's images from the game and converts them for the site.
 //   art  ui_digicard_thum_digimonNNN.img (512px official art, transparent) -> public/digimon/art/{512,160}/<slug>.webp
 //   dot  dotNNN.img (32x32 pixel sprite, 2x2 frames of 16px)               -> public/digimon/dot/<slug>.png
-// NNN is the Digimon id. Later layers (patch, DLC) override earlier ones.
+//   icon ui_chara_icon_NNNN.img (512px profile portrait, transparent)      -> public/digimon/icon/{512,96}/<slug>.webp
+// NNN is the Digimon id (for icons NNNN is 1000 + the id; the others are people). Later layers (patch, DLC) override earlier ones.
 // Writes data/dist/images.json with the ids that have each kind, so the site can fall back to initials.
 //
 // Needs Python 3 with Pillow (pip install pillow), used to decode the BC7 textures.
@@ -38,7 +39,10 @@ const archives = [
 const KINDS = {
   art: /(?:^|\/)ui_digicard_thum_digimon(\d+)\.img$/,
   dot: /(?:^|\/)dot(\d+)\.img$/,
+  icon: /(?:^|\/)ui_chara_icon_(\d+)\.img$/,
 };
+/** Added to the Digimon id in the file name */
+const ID_OFFSET = { icon: 1000 };
 
 /** id -> { kind -> { archive, path } }, the last archive wins */
 const sources = new Map();
@@ -47,7 +51,7 @@ for (const archive of archives) {
     for (const [kind, re] of Object.entries(KINDS)) {
       const m = re.exec(f.path);
       if (!m) continue;
-      const id = Number(m[1]);
+      const id = Number(m[1]) - (ID_OFFSET[kind] ?? 0);
       if (!sources.has(id)) sources.set(id, {});
       sources.get(id)[kind] = { archive, path: f.path };
     }
@@ -85,7 +89,9 @@ for (const d of digimon) {
     const target =
       kind === 'art'
         ? [join(outDir, 'art', '512', `${slug(d.key)}.webp`), join(outDir, 'art', '160', `${slug(d.key)}.webp`)]
-        : [join(outDir, 'dot', `${slug(d.key)}.png`)];
+        : kind === 'icon'
+          ? [join(outDir, 'icon', '512', `${slug(d.key)}.webp`), join(outDir, 'icon', '96', `${slug(d.key)}.webp`)]
+          : [join(outDir, 'dot', `${slug(d.key)}.png`)];
     jobs.push({ id: d.id, kind, raw, target, src: src[kind] });
   }
 }
@@ -96,20 +102,21 @@ await pool(toExtract, 6, (j) =>
 );
 
 // 2. Convert with Pillow
-for (const dir of ['art/512', 'art/160', 'dot']) mkdirSync(join(outDir, dir), { recursive: true });
+for (const dir of ['art/512', 'art/160', 'dot', 'icon/512', 'icon/96']) mkdirSync(join(outDir, dir), { recursive: true });
 const toConvert = jobs.filter((j) => force || j.target.some((t) => !existsSync(t)));
 console.log(`Converting ${toConvert.length} images…`);
 if (toConvert.length) {
   const python = process.env.PYTHON ?? 'python';
   // -P: don't put the script's or current folder on the import path
-  const out = await run(python, ['-P', join(ROOT, 'pipeline', 'images.py')], JSON.stringify(toConvert));
+  const out = await run(python, ['-P', join(ROOT, 'pipeline', 'images.py')], JSON.stringify(toConvert.map((j) => ({ ...j, kind: j.kind === 'icon' ? 'portrait' : j.kind }))));
   process.stdout.write(out);
 }
 
 // 3. Index for the site
 const has = (kind) => jobs.filter((j) => j.kind === kind).map((j) => j.id).sort((a, b) => a - b);
-const index = { art: has('art'), dot: has('dot') };
+const index = { art: has('art'), dot: has('dot'), icon: has('icon') };
 writeFileSync(join(paths.dist, 'images.json'), JSON.stringify(index) + '\n');
 const missing = (kind) => digimon.filter((d) => !index[kind].includes(d.id)).map((d) => d.key);
 console.log(`art: ${index.art.length}/${digimon.length}${missing('art').length ? ` (sem: ${missing('art').join(', ')})` : ''}`);
+console.log(`icon: ${index.icon.length}/${digimon.length}${missing('icon').length ? ` (sem: ${missing('icon').join(', ')})` : ''}`);
 console.log(`dot: ${index.dot.length}/${digimon.length}${missing('dot').length ? ` (sem: ${missing('dot').join(', ')})` : ''}`);

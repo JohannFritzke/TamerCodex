@@ -1,29 +1,22 @@
-import type { Metadata } from "next"
-import Link from "next/link"
-import { notFound } from "next/navigation"
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
+import { existsSync, readFileSync } from "node:fs"
+import { join } from "node:path"
 
-import { Badge } from "@/components/ui/badge"
-import { buttonVariants } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { AttributeBadge, DigimonAvatar, ElementIcon } from "@/components/game/bits"
-import { AddToTeamButton, StatsCard } from "@/components/game/digimon-client"
-import { EvolutionPlanner } from "@/components/game/evolution-planner"
-import { SkillItem, kindName } from "@/components/game/skill-item"
-import { EvoChips, ResistCard, skillCard, statSet } from "@/components/game/digimon-sections"
-import type { Skill } from "@/data/types"
-import { fmt } from "@/lib/i18n"
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+
+import { skillCard } from "@/components/game/digimon-sections"
+import { GameScreen, type GameScreenDigimon } from "@/components/game/game-screen"
+import type { Digimon, Skill } from "@/data/types"
+import { ATTRIBUTES, ELEMENTS, STATS } from "@/lib/constants"
 import { getDictionary, getLocale } from "@/lib/dictionaries"
 import { getGame, loc, slugOf, statArray } from "@/lib/game"
-import { lookupNames, miniOf } from "@/lib/views"
-import { cn } from "@/lib/utils"
+import type { Locale } from "@/lib/i18n"
+import { lookupNames } from "@/lib/views"
 
-// Every Digimon page is prerendered, in both languages.
+// The Digimon page, rebuilt after the Digimon screen of the in-game Digivice.
 export function generateStaticParams() {
   return getGame().digimon.map((d) => ({ slug: slugOf(d.key) }))
 }
-// Unknown slugs are a 404, not rendered on demand
 export const dynamicParams = false
 
 async function findDigimon(props: PageProps<"/[lang]/digimon/[slug]">) {
@@ -39,17 +32,52 @@ export async function generateMetadata(props: PageProps<"/[lang]/digimon/[slug]"
   return { title: loc(d.name, locale), description: loc(d.profile, locale) || undefined }
 }
 
-export default async function DigimonPage(props: PageProps<"/[lang]/digimon/[slug]">) {
-  const d = await findDigimon(props)
-  const locale = await getLocale()
-  const t = await getDictionary()
+/**
+ * The animated idles (npm run data:anims): slug -> [width, height, centre, version].
+ * Read once in production; in development on every request, so a new recording shows at once.
+ */
+let anims: Record<string, [number, number, number?, string?]> | null = null
+/**
+ * Per-Digimon size fixes (data/manual/anim-scale.json): slug -> factor on its share of the stage,
+ * for a pose that makes it look smaller or bigger than others of its level. Still never upscaled.
+ */
+let animScale: Record<string, number> | null = null
+/**
+ * How tall the Digimon stands, as a share of the stage, by generation: the recordings don't keep
+ * the real proportions, so a higher level simply stands taller.
+ */
+const STAGE_SHARE: Record<number, number> = {
+  1: 0.28, 2: 0.36, 3: 0.5, 4: 0.64, 5: 0.78, 6: 0.9, 7: 0.95,
+  8: 0.64, 9: 0.64, 10: 0.78, 11: 0.78, 12: 0.78, 13: 0.78,
+}
+function animSize(slug: string, generation: number) {
+  if (!anims || process.env.NODE_ENV === "development") {
+    const file = join(process.cwd(), "data", "dist", "anims.json")
+    anims = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}
+    const scale = join(process.cwd(), "data", "manual", "anim-scale.json")
+    animScale = existsSync(scale) ? JSON.parse(readFileSync(scale, "utf8")) : {}
+  }
+  const size = anims![slug]
+  return size
+    ? { width: size[0], height: size[1], centre: size[2] ?? 0.5, version: size[3] ?? "", share: Math.min(1, (STAGE_SHARE[generation] ?? 0.64) * (animScale![slug] ?? 1)) }
+    : null
+}
+
+/**
+ * Attribute damage taken, from the attribute triangle (Vaccine beats Virus, Virus beats Data,
+ * Data beats Vaccine). Derived, not read from the game files: the other attributes are neutral.
+ */
+const BEATS: Record<number, number> = { 0: 2, 2: 1, 1: 0 }
+function attributeTaken(defender: number, attacker: number) {
+  if (BEATS[attacker] === defender) return 1.5
+  if (BEATS[defender] === attacker) return 0.5
+  return 1
+}
+
+
+function screenData(d: Digimon, locale: Locale): GameScreenDigimon {
   const game = getGame()
   const names = lookupNames(locale)
-
-  const index = game.digimon.indexOf(d)
-  const prev = game.digimon[index - 1]
-  const next = game.digimon[index + 1]
-
   const signature = d.signatureSkills
     .map((x) => game.skillById.get(x.id))
     .filter((s): s is Skill => Boolean(s))
@@ -58,189 +86,65 @@ export default async function DigimonPage(props: PageProps<"/[lang]/digimon/[slu
     .map((x) => ({ skill: game.skillById.get(x.id), level: x.level }))
     .filter((x): x is { skill: Skill; level: number } => Boolean(x.skill))
     .map((x) => ({ ...skillCard(x.skill, locale), level: x.level }))
-  const skillCount = signature.length + learned.length
-  const evoCount = d.evolvesFrom.length + d.evolvesTo.length
+  return {
+    id: d.id,
+    slug: slugOf(d.key),
+    name: loc(d.name, locale),
+    ja: d.name.ja ?? null,
+    fg: d.fieldGuide,
+    color: d.color ?? "#555555",
+    hasDot: game.images.dot.has(d.id),
+    hasIcon: game.images.icon.has(d.id),
+    anim: animSize(slugOf(d.key), d.generation),
+    attribute: { id: d.attribute, name: names.attributes[d.attribute] },
+    generation: names.generations[d.generation],
+    // Species first (ids 0-6 are groups like Royal Knight and the body sizes), like the game header
+    traits: [...d.traits]
+      .sort((a, b) => Number(a < 7) - Number(b < 7))
+      .map((x) => loc(game.lookups.traits[String(x)], locale)),
+    stats: statArray(d.baseStats)!,
+    pack: d.pack !== "base" ? names.packs[d.pack] ?? d.pack : null,
+    attrResist: ATTRIBUTES.map((a) => ({
+      name: names.attributes[a],
+      id: a,
+      mult: attributeTaken(d.attribute, a),
+    })),
+    elemResist: ELEMENTS.map((e) => ({ key: e, name: names.elements[e], mult: d.resistances[e] })),
+    signature,
+    learned,
+    profile: loc(d.profile, locale),
+  }
+}
 
-  const level99 = statSet(d, (x) => statArray(x.stats99))
-  const base = statSet(d, (x) => statArray(x.baseStats))!
+/** Digimon shown on each side of this one in the strip above the stage */
+const AROUND = 3
+
+export default async function DigimonPage(props: PageProps<"/[lang]/digimon/[slug]">) {
+  const d = await findDigimon(props)
+  const locale = await getLocale()
+  const t = await getDictionary()
+  const game = getGame()
+  const names = lookupNames(locale)
+  const index = game.digimon.indexOf(d)
+  const neighbor = (x: Digimon | undefined) =>
+    x ? { slug: slugOf(x.key), name: loc(x.name, locale), fg: x.fieldGuide } : null
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Link href={`/${locale}/digimon`} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2 text-muted-foreground")}>
-          <ArrowLeftIcon data-icon="inline-start" />
-          {t.digimon.back}
-        </Link>
-        <div className="flex min-w-0 gap-2">
-          {prev && (
-            <Link href={`/${locale}/digimon/${miniOf(prev, locale).slug}`} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "max-w-[44vw]")}>
-              <ArrowLeftIcon data-icon="inline-start" />
-              <span className="truncate">
-                #{prev.fieldGuide} {loc(prev.name, locale)}
-              </span>
-            </Link>
-          )}
-          {next && (
-            <Link href={`/${locale}/digimon/${miniOf(next, locale).slug}`} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "max-w-[44vw]")}>
-              <span className="truncate">
-                #{next.fieldGuide} {loc(next.name, locale)}
-              </span>
-              <ArrowRightIcon data-icon="inline-end" />
-            </Link>
-          )}
-        </div>
-      </div>
-
-      <Card className="pt-0">
-        <div className="h-20 md:h-24" style={{ background: `linear-gradient(120deg, ${d.color ?? "#555"}, transparent 70%)` }} />
-        <div className="-mt-12 flex flex-wrap items-end gap-4 px-6">
-          <DigimonAvatar digimon={miniOf(d, locale)} size={88} className="ring-4 ring-card" />
-          <div className="grid min-w-[220px] flex-1 gap-1.5">
-            <p className="text-sm text-muted-foreground">
-              #{d.fieldGuide}
-              {d.name.ja ? ` · ${d.name.ja}` : ""}
-            </p>
-            <h1 className="font-heading text-3xl leading-tight font-semibold tracking-tight md:text-4xl">{loc(d.name, locale)}</h1>
-            <div className="flex flex-wrap gap-1.5">
-              <Badge variant="secondary">{names.generations[d.generation]}</Badge>
-              <AttributeBadge attr={d.attribute} name={names.attributes[d.attribute]} />
-              {d.pack !== "base" && <Badge>{names.packs[d.pack]}</Badge>}
-            </div>
-          </div>
-          <AddToTeamButton id={d.id} t={t} />
-        </div>
-      </Card>
-
-      <Tabs defaultValue="overview">
-          <TabsList>
-            <TabsTrigger value="overview">{t.digimon.tabs.overview}</TabsTrigger>
-            <TabsTrigger value="skills">
-              {t.digimon.tabs.skills} ({skillCount})
-            </TabsTrigger>
-            <TabsTrigger value="evolution">
-              {t.digimon.tabs.evolution} ({evoCount})
-            </TabsTrigger>
-            <TabsTrigger value="profile">{t.digimon.tabs.profile}</TabsTrigger>
-          </TabsList>
-
-        <TabsContent value="overview" className="pt-2">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <StatsCard
-              locale={locale}
-              t={t}
-              title={t.digimon.stats}
-              description={fmt(t.digimon.rankHint, { n: game.digimon.length })}
-              statNames={names.stats}
-              level99={level99}
-              base={base}
-            />
-            <ResistCard d={d} t={t} names={names} />
-            <Card>
-              <CardHeader>
-                <CardTitle>{t.digimon.signatureSkills}</CardTitle>
-              </CardHeader>
-              <CardContent className="grid gap-2">
-                {signature.length ? (
-                  signature.map((s) => (
-                    <div key={s.id} className="flex items-center gap-2 text-sm">
-                      <ElementIcon element={s.element} />
-                      <span className="flex-1 truncate font-medium">{s.name}</span>
-                      <span className="text-muted-foreground">{kindName(t, s.kind)}</span>
-                      <span className="w-20 text-right text-muted-foreground tabular-nums">
-                        {s.power != null ? `${t.common.power} ${s.power}` : ""}
-                      </span>
-                    </div>
-                  ))
-                ) : (
-                  <span className="text-sm text-muted-foreground">{t.common.none}</span>
-                )}
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>{t.digimon.evolution}</CardTitle>
-              </CardHeader>
-              <CardContent className="grid gap-3">
-                <EvoChips label={t.digimon.evolvesFrom} ids={d.evolvesFrom} locale={locale} t={t} />
-                <EvoChips label={t.digimon.evolvesTo} ids={d.evolvesTo} locale={locale} t={t} />
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-
-        <TabsContent value="skills" className="pt-2">
-          <div className="grid gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>{t.digimon.signatureSkills}</CardTitle>
-                <CardDescription>{t.digimon.signatureHint}</CardDescription>
-              </CardHeader>
-              <CardContent className="grid gap-2">
-                {signature.length ? (
-                  signature.map((s) => <SkillItem key={s.id} skill={s} label={t.digimon.signature} t={t} elementNames={names.elements} />)
-                ) : (
-                  <p className="text-sm text-muted-foreground">{t.common.none}</p>
-                )}
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>{t.digimon.learnedSkills}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {learned.length ? (
-                  <ol className="grid gap-2">
-                    {learned.map((s) => (
-                      <li key={`${s.id}-${s.level}`}>
-                        <SkillItem skill={s} label={fmt(t.digimon.level, { n: s.level })} t={t} elementNames={names.elements} />
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p className="text-sm text-muted-foreground">{t.common.none}</p>
-                )}
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-
-        <TabsContent value="evolution" className="pt-2">
-          <Card>
-            <CardContent>
-              <EvolutionPlanner
-                rootId={d.id}
-                locale={locale}
-                t={t}
-                statNames={names.stats}
-                generationNames={names.generations}
-              />
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="profile" className="pt-2">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t.digimon.profile}</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-5">
-              <p className="max-w-[70ch] text-sm/relaxed text-muted-foreground">{loc(d.profile, locale) || t.common.none}</p>
-              <div className="grid gap-2">
-                <span className="text-sm font-medium">{t.digimon.traits}</span>
-                <div className="flex flex-wrap gap-1.5">
-                  {d.traits.length
-                    ? d.traits.map((x) => (
-                        <Badge key={x} variant="outline">
-                          {loc(game.lookups.traits[String(x)], locale)}
-                        </Badge>
-                      ))
-                    : t.common.none}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
-    </div>
+    <GameScreen
+      d={screenData(d, locale)}
+      prev={neighbor(game.digimon[index - 1])}
+      next={neighbor(game.digimon[index + 1])}
+      around={game.digimon.slice(Math.max(0, index - AROUND), index + AROUND + 1).map((x) => ({
+        ...neighbor(x)!,
+        hasDot: game.images.dot.has(x.id),
+        current: x === d,
+      }))}
+      locale={locale}
+      t={t}
+      statNames={STATS.map((s) => names.stats[s])}
+      statRecord={names.stats}
+      generationNames={names.generations}
+      elementNames={names.elements}
+    />
   )
 }

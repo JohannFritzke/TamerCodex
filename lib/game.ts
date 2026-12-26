@@ -24,16 +24,16 @@ interface Game {
   /** skill id -> ids of the Digimon that learn it (signature or by level) */
   learners: Map<number, number[]>
   /** Ids with extracted images (npm run data:images); empty when not extracted */
-  images: { art: Set<number>; dot: Set<number> }
+  images: { art: Set<number>; dot: Set<number>; icon: Set<number> }
 }
 
 let cache: Game | null = null
 
 function readImages(): Game["images"] {
   const file = join(process.cwd(), "data", "dist", "images.json")
-  if (!existsSync(file)) return { art: new Set(), dot: new Set() }
-  const index = JSON.parse(readFileSync(file, "utf8")) as { art: number[]; dot: number[] }
-  return { art: new Set(index.art), dot: new Set(index.dot) }
+  if (!existsSync(file)) return { art: new Set(), dot: new Set(), icon: new Set() }
+  const index = JSON.parse(readFileSync(file, "utf8")) as { art: number[]; dot: number[]; icon?: number[] }
+  return { art: new Set(index.art), dot: new Set(index.dot), icon: new Set(index.icon ?? []) }
 }
 
 export function getGame(): Game {

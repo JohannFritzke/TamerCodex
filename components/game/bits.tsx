@@ -13,27 +13,42 @@ const initials = (name: string) => name.replace(/[^A-Za-z0-9 ]/g, "").slice(0, 2
 /** Paths of the images extracted by `npm run data:images` */
 export const artUrl = (slug: string, size: 160 | 512 = 160) => `/digimon/art/${size}/${slug}.webp`
 export const dotUrl = (slug: string) => `/digimon/dot/${slug}.png`
+/** In-game profile portrait (npm run data:images): 512px, or 96px for small avatars */
+export const portraitUrl = (slug: string, size: 96 | 512 = 96) => `/digimon/icon/${size}/${slug}.webp`
 /** Attribute icons extracted by `npm run data:icons` (128px, white on transparent) */
 export const attributeIconUrl = (attr: number) => `/digimon/icon/attribute/${attr}.png`
 export const elementIconUrl = (element: string) => `/digimon/icon/element/${element}.png`
 
-/** Digimon avatar: the official art on a tint of its color; initials while it loads or when there is none */
+/**
+ * Digimon avatar: the in-game profile portrait filling the circle; without one, the official art on
+ * a tint of its color; initials while it loads or when there is neither
+ */
 export function DigimonAvatar({
   digimon,
   size = 32,
   className,
 }: {
-  digimon: Pick<DigimonMini, "name" | "color"> & Partial<Pick<DigimonMini, "slug" | "art">>
+  digimon: Pick<DigimonMini, "name" | "color"> & Partial<Pick<DigimonMini, "slug" | "art" | "icon">>
   size?: number
   className?: string
 }) {
-  const hasArt = Boolean(digimon.art && digimon.slug)
+  const hasIcon = Boolean(digimon.icon && digimon.slug)
+  const hasArt = !hasIcon && Boolean(digimon.art && digimon.slug)
   return (
     <Avatar
       className={cn("shrink-0", className)}
-      style={{ width: size, height: size, background: hasArt ? `${digimon.color}33` : undefined }}
+      style={{ width: size, height: size, background: hasIcon || hasArt ? `${digimon.color}33` : undefined }}
       aria-hidden
     >
+      {hasIcon && (
+        <AvatarImage
+          src={portraitUrl(digimon.slug!, size > 48 ? 512 : 96)}
+          alt=""
+          loading="lazy"
+          draggable={false}
+          className="object-cover"
+        />
+      )}
       {hasArt && (
         <AvatarImage src={artUrl(digimon.slug!)} alt="" loading="lazy" className="scale-110 object-contain p-[6%]" />
       )}

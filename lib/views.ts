@@ -51,6 +51,7 @@ export const miniOf = (d: Digimon, locale: Locale): DigimonMini => ({
   color: d.color ?? "#555555",
   gen: d.generation,
   art: getGame().images.art.has(d.id),
+  icon: getGame().images.icon.has(d.id),
 })
 
 export const cardOf = (d: Digimon, locale: Locale): DigimonCardView => ({

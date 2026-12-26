@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { AttributeIcon, DigimonAvatar, dotUrl } from "@/components/game/bits"
+import { AttributeIcon, DigimonAvatar, dotUrl, portraitUrl } from "@/components/game/bits"
 import { evoOptions } from "@/lib/analysis"
 import type { Dictionary } from "@/lib/dictionaries"
 import { loadEvoGraph } from "@/lib/evo-graph-client"
@@ -53,8 +53,8 @@ export function EvolutionMap({
   const [graph, setGraph] = React.useState<Graph | null>(null)
   const [centre, setCentre] = React.useState(rootId)
   const [picked, setPicked] = React.useState<string | null>(null)
-  // Two looks being compared: the Digimon big in the middle with one step each way, or the tree
-  const [view, setView] = React.useState<"focus" | "tree">("focus")
+  // Two looks: the tree (default) or the Digimon big in the middle with one step each way
+  const [view, setView] = React.useState<"focus" | "tree">("tree")
 
   // Fetched on first open only: most visits never open the map
   React.useEffect(() => {
@@ -84,7 +84,7 @@ export function EvolutionMap({
         <NetworkIcon data-icon="inline-start" />
         {t.evoMap.open}
       </DialogTrigger>
-      <DialogContent className="h-[min(880px,calc(100svh-2rem))] grid-rows-[auto_minmax(0,1fr)_auto] gap-3 p-5 text-sm sm:max-w-[min(1240px,calc(100%-2rem))]">
+      <DialogContent className="h-[min(760px,calc(100svh-2rem))] grid-rows-[auto_minmax(0,1fr)_auto] gap-3 p-5 text-sm sm:max-w-[min(1240px,calc(100%-2rem))]">
         <div className="flex flex-wrap items-start gap-3 pr-8">
           <DialogHeader className="min-w-0 flex-1">
             <DialogTitle className="flex items-center gap-3 font-heading text-xl">
@@ -95,8 +95,8 @@ export function EvolutionMap({
           </DialogHeader>
           <Tabs value={view} onValueChange={(v) => setView(v as "focus" | "tree")}>
             <TabsList>
-              <TabsTrigger value="focus">{t.evoMap.focus}</TabsTrigger>
               <TabsTrigger value="tree">{t.evoMap.tree}</TabsTrigger>
+              <TabsTrigger value="focus">{t.evoMap.focus}</TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
@@ -274,7 +274,7 @@ function MapBody({
   }
 
   const selected = picked ? graph.get(Number(picked.split(":")[1]))! : root
-  const href = (n: EvoGraphNode) => `/${locale}/digimon/${n.slug}/v2`
+  const href = (n: EvoGraphNode) => `/${locale}/digimon/${n.slug}`
 
   if (columns.length === 1) {
     return <p className="py-10 text-center text-muted-foreground">{t.evoMap.empty}</p>
@@ -282,7 +282,7 @@ function MapBody({
 
   return (
     <>
-      <div className="flex min-h-0 overflow-auto rounded-lg bg-background/60 p-4">
+      <div className="scroll-thin flex min-h-0 overflow-auto rounded-lg bg-background/60 p-4">
         <div className="m-auto grid shrink-0 gap-3" style={{ width }}>
           {/* Level of each column */}
           <div className="grid" style={{ gridTemplateColumns: `repeat(${columns.length}, ${NODE_W}px)`, columnGap: COL_GAP }}>
@@ -404,7 +404,7 @@ function Sprite({ node, locale, size }: { node: EvoGraphNode; locale: Locale; si
       />
     )
   }
-  return <DigimonAvatar digimon={{ name: node.n[locale], color: node.c, slug: node.slug, art: node.art }} size={size} />
+  return <DigimonAvatar digimon={{ name: node.n[locale], color: node.c, slug: node.slug, art: node.art, icon: node.icon }} size={size} />
 }
 
 /** What it takes to evolve into this Digimon: rank, minimum stats, DNA partner */
@@ -494,12 +494,12 @@ function FocusBody({
   }
   const back = prev.map((_, i) => curve(F.leftW, top(prev.length, F.leftH) + i * (F.leftH + F.gap) + F.leftH / 2, ringL, ringY))
   const fwd = next.map((_, i) => curve(ringR, ringY, rightX, top(next.length, F.rightH) + i * (F.rightH + F.gap) + F.rightH / 2))
-  const href = (n: EvoGraphNode) => `/${locale}/digimon/${n.slug}/v2`
+  const href = (n: EvoGraphNode) => `/${locale}/digimon/${n.slug}`
   const label = "text-[11px] font-medium tracking-wide text-muted-foreground uppercase"
 
   return (
     <>
-      <div className="flex min-h-0 overflow-auto rounded-lg bg-background/60 p-4">
+      <div className="scroll-thin flex min-h-0 overflow-auto rounded-lg bg-background/60 p-4">
         <div className="m-auto grid shrink-0 gap-3" style={{ width }}>
           <div className="flex justify-between">
             <span className={label}>{prev.length ? `${t.digimon.evolvesFrom} · ${generationNames[prev[0].g]}` : ""}</span>
@@ -535,7 +535,7 @@ function FocusBody({
             {/* The Digimon in the middle, on its ring */}
             <div className="absolute grid justify-items-center gap-2 text-center" style={{ left: midX, top: ringTop, width: F.mid }}>
               <div
-                className="relative grid place-items-center rounded-full bg-card ring-2 ring-primary"
+                className="relative grid place-items-center overflow-hidden rounded-full bg-card ring-2 ring-primary"
                 style={{ width: F.ring, height: F.ring, boxShadow: "0 0 0 8px var(--background), 0 0 0 9px var(--border)" }}
               >
                 <Portrait node={root} locale={locale} />
@@ -603,18 +603,18 @@ function FocusBody({
   )
 }
 
-/** Big picture of the Digimon in the middle: its animation's first frame, else the pixel sprite */
+/** Big picture of the Digimon in the middle: its in-game profile portrait, else the pixel sprite */
 function Portrait({ node, locale }: { node: EvoGraphNode; locale: Locale }) {
   const [failed, setFailed] = React.useState(false)
-  if (node.av == null || failed) return <Sprite node={node} locale={locale} size={128} />
+  if (!node.icon || failed) return <Sprite node={node} locale={locale} size={128} />
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/digimon/anim/poster/${node.slug}.webp${node.av ? `?v=${node.av}` : ""}`}
+      src={portraitUrl(node.slug, 512)}
       alt=""
       draggable={false}
       onError={() => setFailed(true)}
-      className="absolute inset-5 size-[calc(100%-2.5rem)] object-contain select-none"
+      className="absolute inset-0 size-full rounded-full object-cover select-none"
     />
   )
 }

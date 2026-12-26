@@ -84,6 +84,8 @@ export const en: Dictionary = {
     special: "Special Skills",
     learned: "Learned Skills",
     profile: "Profile",
+    dlc: "DLC",
+    dlcFrom: "Digimon from {pack}",
   },
   digimon: {
     back: "Back to list",

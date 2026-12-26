@@ -4,6 +4,7 @@ Reads a JSON list of jobs on stdin: {"kind": "art" | "dot", "raw": "<.img path>"
   art -> target[0] 512px WebP, target[1] 160px WebP (lists and avatars)
   dot -> target[0] lossless 32x32 PNG (2x2 frames, scaled up in the browser with pixelated rendering)
   icon -> every target: lossless PNG at the texture's own size (UI icons, 128px)
+  portrait -> target[0] lossless 512px WebP, target[1] lossless 96px WebP (profile portraits)
 """
 
 import json
@@ -29,6 +30,10 @@ def main() -> None:
             im.save(job["target"][0], "WEBP", quality=82, method=6)
             small = im.resize((160, 160), Image.LANCZOS)
             small.save(job["target"][1], "WEBP", quality=80, method=6)
+        elif job["kind"] == "portrait":
+            im.save(job["target"][0], "WEBP", lossless=True, quality=100, method=4)
+            small = im.resize((96, 96), Image.LANCZOS)
+            small.save(job["target"][1], "WEBP", lossless=True, quality=100, method=4)
         elif job["kind"] == "icon":
             for target in job["target"]:
                 im.save(target, "PNG", optimize=True)

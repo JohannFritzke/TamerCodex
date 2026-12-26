@@ -16,6 +16,7 @@ export function GET() {
       fg: d.fieldGuide,
       color: d.color ?? "#555555",
       art: images.art.has(d.id),
+      icon: images.icon.has(d.id),
       n: two(d.name),
       gen: two(lookups.generations[String(d.generation)]),
     })),
