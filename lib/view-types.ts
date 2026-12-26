@@ -18,6 +18,8 @@ export interface DigimonCardView extends DigimonMini {
   nameAlt: string
   attr: number
   pack: string
+  /** Has a dot sprite */
+  dot: boolean
   /** STATS order */
   base: number[]
   s99: number[] | null
@@ -36,8 +38,12 @@ export interface SkillRowView {
   hits: [number, number] | null
   sp: number
   target: string
+  accuracy: number | null
+  crit: number | null
   /** Ids of the Digimon that learn it */
   learners: number[]
+  /** Level each learner learns it at (same order); 0 for a signature skill */
+  learnedAt: number[]
 }
 
 /** Names of lookup ids in the current language */
@@ -78,4 +84,16 @@ export interface SkillCardView {
   power: number | null
   hits: [number, number] | null
   sp: number
+}
+
+/** Animated idle in /digimon/anim/: its size in px, where the body stands and how tall it shows */
+export interface AnimSize {
+  width: number
+  height: number
+  /** Alpha-weighted middle of the body, 0–1 across the width */
+  centre: number
+  /** Short hash of the file, for the cache */
+  version: string
+  /** Share of the stage's height */
+  share: number
 }

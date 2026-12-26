@@ -4,8 +4,20 @@ import type { Digimon, Skill } from "@/data/types"
 import type { Locale } from "@/lib/i18n"
 import type { SkillLite } from "@/lib/analysis"
 import { rolesOf } from "@/lib/analysis"
-import { getGame, loc, resistArray, skillIdsOf, slugOf, statArray } from "@/lib/game"
-import type { DigimonCardView, DigimonMini, LookupNames, SkillRowView } from "@/lib/view-types"
+import {
+  getGame,
+  loc,
+  resistArray,
+  skillIdsOf,
+  slugOf,
+  statArray,
+} from "@/lib/game"
+import type {
+  DigimonCardView,
+  DigimonMini,
+  LookupNames,
+  SkillRowView,
+} from "@/lib/view-types"
 import { names } from "@/lib/game"
 
 export function lookupNames(locale: Locale): LookupNames {
@@ -16,9 +28,14 @@ export function lookupNames(locale: Locale): LookupNames {
     elements: names(lookups.elements, locale),
     // Short labels: "PV máximos" / "Max HP" -> "PV" / "HP"
     stats: Object.fromEntries(
-      Object.entries(names(lookups.stats, locale)).map(([k, v]) => [k, v.replace(/ máximos$|^Max /, "")])
+      Object.entries(names(lookups.stats, locale)).map(([k, v]) => [
+        k,
+        v.replace(/ máximos$|^Max /, ""),
+      ])
     ),
-    packs: Object.fromEntries(Object.entries(packs).map(([k, p]) => [k, loc(p.name, locale)])),
+    packs: Object.fromEntries(
+      Object.entries(packs).map(([k, p]) => [k, loc(p.name, locale)])
+    ),
   }
 }
 
@@ -60,20 +77,26 @@ export const cardOf = (d: Digimon, locale: Locale): DigimonCardView => ({
   nameAlt: loc(d.name, locale === "pt" ? "en" : "pt"),
   attr: d.attribute,
   pack: d.pack,
+  dot: getGame().images.dot.has(d.id),
   base: statArray(d.baseStats)!,
   s99: statArray(d.stats99),
   res: resistArray(d),
 })
 
 /** Official description when the game has one, else the summary built from the data */
-export const skillText = (s: Skill, locale: Locale) => loc(s.description, locale) || loc(s.summary, locale)
+export const skillText = (s: Skill, locale: Locale) =>
+  loc(s.description, locale) || loc(s.summary, locale)
 
 /** Target name without the "[Alvo: ...]" wrapper the game uses */
 export const targetName = (s: Skill, locale: Locale) =>
-  loc(getGame().lookups.targets[String(s.target)], locale).replace(/^\[[^:]+:\s*|\]$/g, "")
+  loc(getGame().lookups.targets[String(s.target)], locale).replace(
+    /^\[[^:]+:\s*|\]$/g,
+    ""
+  )
 
 export function skillRowOf(s: Skill, locale: Locale): SkillRowView {
-  const { learners } = getGame()
+  const { learners, byId } = getGame()
+  const ids = learners.get(s.id) ?? []
   return {
     id: s.id,
     name: loc(s.name, locale),
@@ -85,6 +108,12 @@ export function skillRowOf(s: Skill, locale: Locale): SkillRowView {
     hits: s.hits ? [s.hits.min, s.hits.max] : null,
     sp: s.spCost,
     target: targetName(s, locale),
-    learners: learners.get(s.id) ?? [],
+    accuracy: s.accuracy,
+    crit: s.critRate,
+    learners: ids,
+    // The level each one learns it at; 0 for a signature skill
+    learnedAt: ids.map(
+      (id) => byId.get(id)?.learnedSkills.find((x) => x.id === s.id)?.level ?? 0
+    ),
   }
 }

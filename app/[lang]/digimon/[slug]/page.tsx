@@ -1,6 +1,3 @@
-import { existsSync, readFileSync } from "node:fs"
-import { join } from "node:path"
-
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -11,6 +8,7 @@ import { ATTRIBUTES, ELEMENTS, STATS } from "@/lib/constants"
 import { getDictionary, getLocale } from "@/lib/dictionaries"
 import { getGame, loc, slugOf, statArray } from "@/lib/game"
 import type { Locale } from "@/lib/i18n"
+import { animOf } from "@/lib/anims"
 import { lookupNames } from "@/lib/views"
 
 // The Digimon page, rebuilt after the Digimon screen of the in-game Digivice.
@@ -30,37 +28,6 @@ export async function generateMetadata(props: PageProps<"/[lang]/digimon/[slug]"
   const d = await findDigimon(props)
   const locale = await getLocale()
   return { title: loc(d.name, locale), description: loc(d.profile, locale) || undefined }
-}
-
-/**
- * The animated idles (npm run data:anims): slug -> [width, height, centre, version].
- * Read once in production; in development on every request, so a new recording shows at once.
- */
-let anims: Record<string, [number, number, number?, string?]> | null = null
-/**
- * Per-Digimon size fixes (data/manual/anim-scale.json): slug -> factor on its share of the stage,
- * for a pose that makes it look smaller or bigger than others of its level. Still never upscaled.
- */
-let animScale: Record<string, number> | null = null
-/**
- * How tall the Digimon stands, as a share of the stage, by generation: the recordings don't keep
- * the real proportions, so a higher level simply stands taller.
- */
-const STAGE_SHARE: Record<number, number> = {
-  1: 0.28, 2: 0.36, 3: 0.5, 4: 0.64, 5: 0.78, 6: 0.9, 7: 0.95,
-  8: 0.64, 9: 0.64, 10: 0.78, 11: 0.78, 12: 0.78, 13: 0.78,
-}
-function animSize(slug: string, generation: number) {
-  if (!anims || process.env.NODE_ENV === "development") {
-    const file = join(process.cwd(), "data", "dist", "anims.json")
-    anims = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}
-    const scale = join(process.cwd(), "data", "manual", "anim-scale.json")
-    animScale = existsSync(scale) ? JSON.parse(readFileSync(scale, "utf8")) : {}
-  }
-  const size = anims![slug]
-  return size
-    ? { width: size[0], height: size[1], centre: size[2] ?? 0.5, version: size[3] ?? "", share: Math.min(1, (STAGE_SHARE[generation] ?? 0.64) * (animScale![slug] ?? 1)) }
-    : null
 }
 
 /**
@@ -95,7 +62,7 @@ function screenData(d: Digimon, locale: Locale): GameScreenDigimon {
     color: d.color ?? "#555555",
     hasDot: game.images.dot.has(d.id),
     hasIcon: game.images.icon.has(d.id),
-    anim: animSize(slugOf(d.key), d.generation),
+    anim: animOf(slugOf(d.key), d.generation),
     attribute: { id: d.attribute, name: names.attributes[d.attribute] },
     generation: names.generations[d.generation],
     // Species first (ids 0-6 are groups like Royal Knight and the body sizes), like the game header

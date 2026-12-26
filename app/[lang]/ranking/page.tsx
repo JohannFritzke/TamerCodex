@@ -3,7 +3,8 @@ import type { Metadata } from "next"
 import { RankingBoard, type RankRow } from "@/components/game/ranking-board"
 import { RANK_ROLES, rankScores, rolesOf } from "@/lib/analysis"
 import { getDictionary, getLocale } from "@/lib/dictionaries"
-import { getGame, statArray } from "@/lib/game"
+import { animOf } from "@/lib/anims"
+import { getGame, slugOf, statArray } from "@/lib/game"
 import { lookupNames, miniOf, skillLite, skillsOf } from "@/lib/views"
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,7 +22,24 @@ export default async function RankingPage() {
       const skills = skillsOf(d).map(skillLite)
       const stats = statArray(d.stats99)!
       const scores = rankScores(skills, stats, rolesOf(skills, stats))
-      return { d: miniOf(d, locale), raw: RANK_ROLES.map((k) => scores[k]) }
+      return {
+        d: miniOf(d, locale),
+        raw: RANK_ROLES.map((k) => scores[k]),
+        anim: animOf(slugOf(d.key), d.generation),
+        dot: getGame().images.dot.has(d.id),
+        attr: d.attribute,
+        stats,
+      }
     })
-  return <RankingBoard locale={locale} t={t} rows={rows} generationNames={lookupNames(locale).generations} />
+  const names = lookupNames(locale)
+  return (
+    <RankingBoard
+      locale={locale}
+      t={t}
+      rows={rows}
+      generationNames={names.generations}
+      attributeNames={names.attributes}
+      statNames={names.stats}
+    />
+  )
 }

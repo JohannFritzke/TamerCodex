@@ -3,7 +3,8 @@ import type { Metadata } from "next"
 import { TeamBuilder, type TeamDigimon } from "@/components/game/team-builder"
 import { DAMAGE_KINDS, ROLE_KEYS, rolesOf } from "@/lib/analysis"
 import { getDictionary, getLocale } from "@/lib/dictionaries"
-import { getGame, loc, resistArray, statArray } from "@/lib/game"
+import { animOf } from "@/lib/anims"
+import { getGame, loc, resistArray, slugOf, statArray } from "@/lib/game"
 import { lookupNames, miniOf, skillLite, skillsOf } from "@/lib/views"
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,8 +27,23 @@ export default async function TeamPage() {
       stats,
       res: resistArray(d),
       roles: ROLE_KEYS.filter((k) => roles[k]),
-      attack: [...new Set(skills.filter((s) => DAMAGE_KINDS.has(s.kind) && s.element).map((s) => s.element!))],
+      anim: animOf(slugOf(d.key), d.generation),
+      dot: getGame().images.dot.has(d.id),
+      attack: [
+        ...new Set(
+          skills
+            .filter((s) => DAMAGE_KINDS.has(s.kind) && s.element)
+            .map((s) => s.element!)
+        ),
+      ],
     }
   })
-  return <TeamBuilder locale={locale} t={t} names={lookupNames(locale)} pool={pool} />
+  return (
+    <TeamBuilder
+      locale={locale}
+      t={t}
+      names={lookupNames(locale)}
+      pool={pool}
+    />
+  )
 }

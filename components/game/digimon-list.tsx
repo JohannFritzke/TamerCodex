@@ -2,26 +2,43 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { SearchIcon } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty"
 import { Field, FieldLabel } from "@/components/ui/field"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
+import { Progress } from "@/components/ui/progress"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { AttributeBadge, AttributeIcon, DigimonAvatar, ElementIcon } from "@/components/game/bits"
+import {
+  AttributeIcon,
+  DigimonAvatar,
+  DotSprite,
+  ElementIcon,
+  portraitUrl,
+} from "@/components/game/bits"
+import { PanelSection, Screen } from "@/components/game/screen"
 import { SimpleSelect } from "@/components/game/simple-select"
 import { useIncremental } from "@/hooks/use-incremental"
 import { ATTRIBUTES, ELEMENTS, MAIN_GENERATIONS, STATS } from "@/lib/constants"
 import type { Dictionary } from "@/lib/dictionaries"
 import { fmt, htmlLang, type Locale } from "@/lib/i18n"
 import type { DigimonCardView, LookupNames } from "@/lib/view-types"
+import { cn } from "@/lib/utils"
 
-type StatMode = "99" | "base"
+// The Field Guide list: filters and the picked Digimon in the panel, every Digimon on the stage.
+
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
 
 interface Props {
@@ -38,7 +55,14 @@ export function DigimonListFromUrl(props: Props) {
   const params = useSearchParams()
   const gen = params.get("gen")
   const q = params.get("q") ?? ""
-  return <DigimonList key={`${gen}|${q}`} {...props} initialGen={gen} initialQuery={q} />
+  return (
+    <DigimonList
+      key={`${gen}|${q}`}
+      {...props}
+      initialGen={gen}
+      initialQuery={q}
+    />
+  )
 }
 
 export function DigimonList({
@@ -50,20 +74,32 @@ export function DigimonList({
   initialGen,
   initialQuery = "",
 }: Props & { initialGen?: string | null; initialQuery?: string }) {
-  const [mode, setMode] = React.useState<StatMode>("99")
+  const router = useRouter()
   const [q, setQ] = React.useState(initialQuery)
-  const [gens, setGens] = React.useState<string[]>(initialGen ? [initialGen] : [])
+  const [gens, setGens] = React.useState<string[]>(
+    initialGen ? [initialGen] : []
+  )
   const [attrs, setAttrs] = React.useState<string[]>([])
   const [weak, setWeak] = React.useState<string | null>(null)
   const [pack, setPack] = React.useState<string | null>(null)
   const [sort, setSort] = React.useState<string | null>("fg")
+  const [picked, setPicked] = React.useState<number | null>(null)
 
-  const statsOf = React.useCallback((d: DigimonCardView) => (mode === "99" && d.s99 ? d.s99 : d.base), [mode])
-  const nf = React.useMemo(() => new Intl.NumberFormat(htmlLang[locale]), [locale])
+  const nf = React.useMemo(
+    () => new Intl.NumberFormat(htmlLang[locale]),
+    [locale]
+  )
+  // Highest level 1 value of each stat, the scale of the bars
+  const max = React.useMemo(
+    () => STATS.map((_, i) => Math.max(...digimon.map((d) => d.base[i]))),
+    [digimon]
+  )
 
   const list = React.useMemo(() => {
     const query = q.trim().toLowerCase()
-    const weakIndex = weak ? ELEMENTS.indexOf(weak as (typeof ELEMENTS)[number]) : -1
+    const weakIndex = weak
+      ? ELEMENTS.indexOf(weak as (typeof ELEMENTS)[number])
+      : -1
     const result = digimon.filter(
       (d) =>
         (!query ||
@@ -77,13 +113,27 @@ export function DigimonList({
     )
     const key = sort ?? "fg"
     const statIndex = STATS.indexOf(key as (typeof STATS)[number])
-    if (key === "name") return result.sort((a, b) => a.name.localeCompare(b.name, htmlLang[locale]))
+    if (key === "name")
+      return result.sort((a, b) =>
+        a.name.localeCompare(b.name, htmlLang[locale])
+      )
     if (key === "fg") return result.sort((a, b) => a.fg - b.fg)
-    const value = key === "total" ? (d: DigimonCardView) => sum(statsOf(d)) : (d: DigimonCardView) => statsOf(d)[statIndex]
+    const value =
+      key === "total"
+        ? (d: DigimonCardView) => sum(d.base)
+        : (d: DigimonCardView) => d.base[statIndex]
     return result.sort((a, b) => value(b) - value(a))
-  }, [digimon, q, gens, attrs, weak, pack, sort, statsOf, locale])
+  }, [digimon, q, gens, attrs, weak, pack, sort, locale])
 
-  const { count: shownCount, more: hasMore, showMore, sentinel } = useIncremental(list.length, 40, list)
+  const {
+    count: shownCount,
+    more: hasMore,
+    showMore,
+    sentinel,
+  } = useIncremental(list.length, 60, list)
+  // The picked one, or the first of the list when it was filtered out
+  const sel = list.find((d) => d.id === picked) ?? list[0]
+  const href = (d: DigimonCardView) => `/${locale}/digimon/${d.slug}`
 
   const clear = () => {
     setQ("")
@@ -93,103 +143,208 @@ export function DigimonList({
     setPack(null)
   }
 
-  return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-heading text-3xl font-semibold tracking-tight">{t.nav.digimon}</h1>
-          <p className="text-sm text-muted-foreground">{fmt(t.common.countDigimon, { n: list.length })}</p>
-        </div>
-        <Tabs value={mode} onValueChange={(v) => setMode(v as StatMode)}>
-          <TabsList>
-            <TabsTrigger value="99">{t.common.level99}</TabsTrigger>
-            <TabsTrigger value="base">{t.common.base}</TabsTrigger>
-          </TabsList>
-        </Tabs>
+  const panel = (
+    <>
+      <Field>
+        <FieldLabel htmlFor="list-q">{t.list.searchLabel}</FieldLabel>
+        <InputGroup>
+          <InputGroupInput
+            id="list-q"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={t.search.placeholder.replace(
+              / ou skill| or skills/,
+              ""
+            )}
+            autoComplete="off"
+          />
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
+        </InputGroup>
+      </Field>
+
+      <PanelSection title={t.common.generation}>
+        <ToggleGroup
+          multiple
+          value={gens}
+          onValueChange={setGens}
+          variant="outline"
+          size="sm"
+          className="flex-wrap py-1.5"
+        >
+          {MAIN_GENERATIONS.map((g) => (
+            <ToggleGroupItem key={g} value={String(g)}>
+              {names.generations[g]}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      </PanelSection>
+
+      <PanelSection title={t.common.attribute}>
+        <ToggleGroup
+          multiple
+          value={attrs}
+          onValueChange={setAttrs}
+          variant="outline"
+          size="sm"
+          className="flex-wrap py-1.5"
+        >
+          {ATTRIBUTES.map((a) => (
+            <ToggleGroupItem key={a} value={String(a)}>
+              <AttributeIcon attr={a} />
+              {names.attributes[a]}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      </PanelSection>
+
+      <div className="grid grid-cols-3 gap-2">
+        <SimpleSelect
+          id="list-weak"
+          label={t.common.weakTo}
+          value={weak}
+          onChange={setWeak}
+          options={[
+            { value: null, label: t.common.any },
+            ...ELEMENTS.map((e) => ({ value: e, label: names.elements[e] })),
+          ]}
+        />
+        <SimpleSelect
+          id="list-pack"
+          label={t.common.dlc}
+          value={pack}
+          onChange={setPack}
+          options={[
+            { value: null, label: t.common.allContent },
+            ...packs.map((p) => ({ value: p, label: names.packs[p] })),
+          ]}
+        />
+        <SimpleSelect
+          id="list-sort"
+          label={t.common.sortBy}
+          value={sort}
+          onChange={setSort}
+          options={[
+            { value: "fg", label: t.common.number },
+            { value: "name", label: t.common.name },
+            { value: "total", label: t.common.total },
+            ...STATS.map((s) => ({ value: s, label: names.stats[s] })),
+          ]}
+        />
       </div>
 
-      <Card className="gap-4 px-4">
-        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
-          <Field className="sm:col-span-2 md:col-span-1">
-            <FieldLabel htmlFor="list-q">{t.list.searchLabel}</FieldLabel>
-            <InputGroup>
-              <InputGroupInput
-                id="list-q"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder={t.search.placeholder.replace(/ ou skill| or skills/, "")}
-                autoComplete="off"
-              />
-              <InputGroupAddon>
-                <SearchIcon />
-              </InputGroupAddon>
-            </InputGroup>
-          </Field>
-          <SimpleSelect
-            id="list-weak"
-            label={t.common.weakTo}
-            value={weak}
-            onChange={setWeak}
-            options={[{ value: null, label: t.common.any }, ...ELEMENTS.map((e) => ({ value: e, label: names.elements[e] }))]}
-          />
-          <SimpleSelect
-            id="list-pack"
-            label={t.common.dlc}
-            value={pack}
-            onChange={setPack}
-            options={[{ value: null, label: t.common.allContent }, ...packs.map((p) => ({ value: p, label: names.packs[p] }))]}
-          />
-          <SimpleSelect
-            id="list-sort"
-            label={t.common.sortBy}
-            value={sort}
-            onChange={setSort}
-            options={[
-              { value: "fg", label: t.common.number },
-              { value: "name", label: t.common.name },
-              { value: "total", label: t.common.total },
-              ...STATS.map((s) => ({ value: s, label: names.stats[s] })),
-            ]}
-          />
+      {/* The picked Digimon, at the bottom */}
+      {sel && (
+        <PanelSection
+          title={t.list.selected}
+          aside={`Nº ${String(sel.fg).padStart(3, "0")}`}
+          className="mt-auto"
+        >
+          <div className="flex items-center gap-3 px-1 pt-2.5 pb-1">
+            <span className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-brand/30 to-brand/5 ring-2 ring-brand ring-offset-2 ring-offset-card">
+              {sel.icon ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={portraitUrl(sel.slug, 96)}
+                  alt=""
+                  width={64}
+                  height={64}
+                  draggable={false}
+                  className="size-full object-cover select-none"
+                />
+              ) : (
+                <DigimonAvatar digimon={sel} size={56} />
+              )}
+            </span>
+            <span className="grid min-w-0 gap-1">
+              <span className="truncate font-heading text-2xl font-medium">
+                {sel.name}
+              </span>
+              <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <AttributeIcon attr={sel.attr} className="size-4" />
+                {`Digimon ${names.attributes[sel.attr]} / ${names.generations[sel.gen]}`}
+              </span>
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-1.5 px-1 py-2 text-sm tabular-nums">
+            {STATS.map((s, i) => (
+              <div key={s} className="grid gap-0.5">
+                <span className="flex justify-between">
+                  <span className="text-muted-foreground">
+                    {names.stats[s]}
+                  </span>
+                  <span>{nf.format(sel.base[i])}</span>
+                </span>
+                <Progress
+                  value={(sel.base[i] / max[i]) * 100}
+                  aria-label={names.stats[s]}
+                  className={cn(
+                    "**:data-[slot=progress-track]:h-1 **:data-[slot=progress-track]:rounded-none **:data-[slot=progress-track]:bg-muted",
+                    i === 0
+                      ? "**:data-[slot=progress-indicator]:bg-primary"
+                      : i === 1
+                        ? "**:data-[slot=progress-indicator]:bg-brand"
+                        : "**:data-[slot=progress-indicator]:bg-muted-foreground"
+                  )}
+                />
+              </div>
+            ))}
+            <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              {t.common.weakTo}
+              {ELEMENTS.filter((_, i) => sel.res[i] > 1).map((e) => (
+                <ElementIcon key={e} element={e} className="size-4" />
+              ))}
+            </span>
+          </div>
+          <Button
+            render={<Link href={href(sel)} />}
+            nativeButton={false}
+            size="lg"
+            className="w-full"
+          >
+            {fmt(t.list.openPage, { name: sel.name })}
+          </Button>
+        </PanelSection>
+      )}
+    </>
+  )
+
+  return (
+    <Screen title={t.screen.title} panel={panel} panelClassName="gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-2 pb-3">
+        <div className="grid gap-0.5">
+          <span className="text-xs text-muted-foreground">{t.list.hint}</span>
+          <span className="font-heading text-2xl font-medium tabular-nums">
+            {fmt(t.list.shown, { n: list.length, total: digimon.length })}
+          </span>
         </div>
-        <Field>
-          <FieldLabel>{t.common.generation}</FieldLabel>
-          <ToggleGroup multiple value={gens} onValueChange={setGens} variant="outline" size="sm" className="flex-wrap">
-            {MAIN_GENERATIONS.map((g) => (
-              <ToggleGroupItem key={g} value={String(g)}>
-                {names.generations[g]}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </Field>
-        <Field>
-          <FieldLabel>{t.common.attribute}</FieldLabel>
-          <ToggleGroup multiple value={attrs} onValueChange={setAttrs} variant="outline" size="sm" className="flex-wrap">
-            {ATTRIBUTES.map((a) => (
-              <ToggleGroupItem key={a} value={String(a)}>
-                <AttributeIcon attr={a} />
-                {names.attributes[a]}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </Field>
-      </Card>
+      </div>
 
       {list.length ? (
-        <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+        <div className="-mr-2 scroll-thin min-h-0 flex-1 overflow-y-auto pr-2">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(124px,1fr))] gap-2">
             {list.slice(0, shownCount).map((d) => (
-              <DigimonCard key={d.id} d={d} locale={locale} t={t} names={names} total={nf.format(sum(statsOf(d)))} />
+              <Tile
+                key={d.id}
+                d={d}
+                href={href(d)}
+                picked={d.id === sel?.id}
+                // A click picks it; a second one (or a double click) opens its page
+                onPick={() =>
+                  d.id === sel?.id ? router.push(href(d)) : setPicked(d.id)
+                }
+              />
             ))}
           </div>
           {hasMore && (
-            <div ref={sentinel} className="flex justify-center">
+            <div ref={sentinel} className="flex justify-center py-4">
               <Button variant="outline" onClick={showMore}>
                 {t.common.showMore}
               </Button>
             </div>
           )}
-        </>
+        </div>
       ) : (
         <Empty className="border">
           <EmptyHeader>
@@ -203,59 +358,62 @@ export function DigimonList({
           </EmptyContent>
         </Empty>
       )}
-    </div>
+    </Screen>
   )
 }
 
-const DigimonCard = React.memo(function DigimonCard({
+/** A Field Guide entry: number, attribute, sprite and name. A link, so it also opens in a new tab */
+const Tile = React.memo(function Tile({
   d,
-  locale,
-  t,
-  names,
-  total,
+  href,
+  picked,
+  onPick,
 }: {
   d: DigimonCardView
-  locale: Locale
-  t: Dictionary
-  names: LookupNames
-  total: string
+  href: string
+  picked: boolean
+  onPick: () => void
 }) {
-  const weak = ELEMENTS.filter((_, i) => d.res[i] > 1)
   return (
-    <Link href={`/${locale}/digimon/${d.slug}`} className="group/link rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
-    <Card className="relative h-full gap-3 pt-5 transition-colors group-hover/link:ring-ring/60">
-      <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: d.color }} />
-      <div className="flex items-center gap-3 px-4">
-        <DigimonAvatar digimon={d} size={44} />
-        <div className="grid min-w-0">
-          <span className="text-xs text-muted-foreground tabular-nums">#{d.fg}</span>
-          <span className="truncate text-sm font-medium">{d.name}</span>
-        </div>
-      </div>
-      <div className="flex flex-wrap gap-1 px-4">
-        <Badge variant="secondary">{names.generations[d.gen]}</Badge>
-        <AttributeBadge attr={d.attr} name={names.attributes[d.attr]} />
-      </div>
-      <div className="grid gap-1 px-4">
-        <span className="text-xs text-muted-foreground">{t.common.weakTo}</span>
-        <div className="flex flex-wrap gap-x-2 gap-y-1">
-          {weak.length ? (
-            weak.map((e) => (
-              <span key={e} className="inline-flex items-center gap-1 text-xs">
-                <ElementIcon element={e} />
-                {names.elements[e]}
-              </span>
-            ))
-          ) : (
-            <span className="text-xs text-muted-foreground">{t.common.none}</span>
-          )}
-        </div>
-      </div>
-      <div className="mt-auto flex justify-between px-4 text-sm">
-        <span className="text-muted-foreground">{t.common.total}</span>
-        <span className="font-semibold tabular-nums">{total}</span>
-      </div>
-    </Card>
+    <Link
+      href={href}
+      aria-current={picked ? "true" : undefined}
+      onClick={(e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return
+        e.preventDefault()
+        onPick()
+      }}
+      className={cn(
+        "relative grid justify-items-center gap-1.5 border bg-card px-1.5 pt-6 pb-2 transition-colors outline-none hover:border-brand focus-visible:ring-2 focus-visible:ring-ring",
+        picked
+          ? "border-highlight bg-muted ring-1 ring-highlight"
+          : "border-border"
+      )}
+    >
+      <span className="absolute top-1 left-1.5 font-heading text-xs text-muted-foreground tabular-nums">
+        {String(d.fg).padStart(3, "0")}
+      </span>
+      <AttributeIcon attr={d.attr} className="absolute top-1 right-1 size-4" />
+      <span className="grid size-16 place-items-center">
+        {/* The in-game profile portrait (96px file, light enough for the whole list); the sprite for the few without one */}
+        {d.icon ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={portraitUrl(d.slug, 96)}
+            alt=""
+            width={64}
+            height={64}
+            loading="lazy"
+            draggable={false}
+            className="size-16 rounded-full object-cover select-none"
+          />
+        ) : d.dot ? (
+          <DotSprite slug={d.slug} size={64} />
+        ) : (
+          <DigimonAvatar digimon={d} size={52} />
+        )}
+      </span>
+      <span className="w-full truncate text-center text-xs">{d.name}</span>
     </Link>
   )
 })
