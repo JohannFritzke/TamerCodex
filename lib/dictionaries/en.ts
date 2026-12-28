@@ -24,16 +24,6 @@ export const en: Dictionary = {
     loading: "Loading…",
   },
   language: "Language",
-  theme: {
-    title: "Color palette",
-    names: {
-      grafite: "Graphite",
-      nevoa: "Mist",
-      aco: "Steel",
-      pergaminho: "Parchment",
-      violeta: "Violet",
-    },
-  },
   footer:
     "Tamer Codex is a fan project, not affiliated with Bandai Namco. Digimon is a trademark of its owners.",
   common: {

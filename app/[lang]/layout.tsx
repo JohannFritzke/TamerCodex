@@ -3,7 +3,6 @@ import { Figtree, Geist_Mono } from "next/font/google"
 
 import "../globals.css"
 import { SiteFooter, SiteHeader } from "@/components/site/site-header"
-import { ThemeProvider } from "@/components/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { getDictionary, getLocale } from "@/lib/dictionaries"
 import { htmlLang, locales } from "@/lib/i18n"
@@ -23,7 +22,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: t.meta.title, template: `%s · ${t.meta.title}` },
     description: t.meta.description,
-    alternates: { languages: Object.fromEntries(locales.map((l) => [htmlLang[l], `/${l}`])) },
+    alternates: {
+      languages: Object.fromEntries(locales.map((l) => [htmlLang[l], `/${l}`])),
+    },
   }
 }
 
@@ -33,19 +34,22 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={htmlLang[locale]}
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", figtree.variable)}
+      className={cn(
+        "antialiased",
+        fontMono.variable,
+        "font-sans",
+        figtree.variable
+      )}
     >
       <body className="flex min-h-svh flex-col">
-        {/* Grafite by default; the header menu picks another palette and remembers it */}
-        <ThemeProvider>
-          <TooltipProvider>
-            <SiteHeader locale={locale} t={t} />
-            {/* A page whose root is .game-screen fills the whole width and height under the header */}
-            <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-10 md:py-8 has-[>.game-screen]:max-w-none has-[>.game-screen]:p-0">{children}</main>
-            <SiteFooter t={t} />
-          </TooltipProvider>
-        </ThemeProvider>
+        <TooltipProvider>
+          <SiteHeader locale={locale} t={t} />
+          {/* A page whose root is .game-screen fills the whole width and height under the header */}
+          <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 has-[>.game-screen]:max-w-none has-[>.game-screen]:p-0 sm:px-6 md:py-8 lg:px-10">
+            {children}
+          </main>
+          <SiteFooter t={t} />
+        </TooltipProvider>
       </body>
     </html>
   )
