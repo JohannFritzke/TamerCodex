@@ -11,6 +11,7 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { gameOfPath, type GameId } from "@/lib/games"
 import { locales, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -22,8 +23,15 @@ const ICONS = {
 }
 export type NavIcon = keyof typeof ICONS
 
+export interface NavItem {
+  href: string
+  label: string
+  icon: NavIcon
+}
+
 /**
- * Main navigation, each tab with its icon; highlights the section of the current page.
+ * Main navigation of the game being shown (read from the address), each tab with its icon;
+ * highlights the section of the current page.
  * "bar": inline in the header; "row": its own row under the header, the tabs sharing the width.
  */
 export function NavLinks({
@@ -34,20 +42,24 @@ export function NavLinks({
   className,
 }: {
   locale: Locale
-  items: { href: string; label: string; icon: NavIcon }[]
+  items: Record<GameId, NavItem[]>
   variant?: "bar" | "row"
   label: string
   className?: string
 }) {
   const pathname = usePathname()
   const row = variant === "row"
+  const tabs = items[gameOfPath(pathname)]
   return (
     <NavigationMenu
       aria-label={label}
       className={cn(row && "max-w-none", className)}
     >
-      <NavigationMenuList className={cn("gap-0.5", row && "grid grid-cols-4")}>
-        {items.map((item) => {
+      <NavigationMenuList
+        className={cn("gap-0.5", row && "grid")}
+        style={row ? { gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` } : undefined}
+      >
+        {tabs.map((item) => {
           const href = `/${locale}${item.href}`
           const active = pathname.startsWith(href)
           const Icon = ICONS[item.icon]

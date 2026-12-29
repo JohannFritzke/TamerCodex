@@ -2,24 +2,42 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { GamePicker } from "@/components/site/game-picker"
-import { LangSwitch, NavLinks, type NavIcon } from "@/components/site/nav"
+import { LangSwitch, NavLinks, type NavItem } from "@/components/site/nav"
 import { SearchCommand } from "@/components/site/search-command"
 import type { Dictionary } from "@/lib/dictionaries"
+import { getDw } from "@/lib/dwdd"
 import { getGame } from "@/lib/game"
+import type { GameId } from "@/lib/games"
 import { fmt, type Locale } from "@/lib/i18n"
 
 export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
-  const items: { href: string; label: string; icon: NavIcon }[] = [
-    { href: "/digimon", label: t.nav.digimon, icon: "digimon" },
-    { href: "/skills", label: t.nav.skills, icon: "skills" },
-    { href: "/team", label: t.nav.team, icon: "team" },
-    { href: "/ranking", label: t.nav.ranking, icon: "ranking" },
-  ]
+  // The tabs of each game; the header shows the ones of the game in the address
+  const items: Record<GameId, NavItem[]> = {
+    dsts: [
+      { href: "/digimon", label: t.nav.digimon, icon: "digimon" },
+      { href: "/skills", label: t.nav.skills, icon: "skills" },
+      { href: "/team", label: t.nav.team, icon: "team" },
+      { href: "/ranking", label: t.nav.ranking, icon: "ranking" },
+    ],
+    dwdd: [{ href: "/dawn-dusk", label: t.dw.nav.digimon, icon: "digimon" }],
+  }
   const game = getGame()
-  const counts = fmt(t.home.counts, {
-    digimon: game.digimon.length,
-    skills: game.skills.filter((s) => s.name).length,
-  })
+  const dw = getDw()
+  const games = {
+    dsts: {
+      short: t.game.short,
+      full: t.game.full,
+      counts: fmt(t.home.counts, {
+        digimon: game.digimon.length,
+        skills: game.skills.filter((s) => s.name).length,
+      }),
+    },
+    dwdd: {
+      short: t.dw.short,
+      full: t.dw.full,
+      counts: fmt(t.dw.counts, { digimon: dw.digimon.length, moves: dw.moves.filter((m) => m.name).length }),
+    },
+  }
   // Its height is --header-h (globals.css): two rows below xl, one row from xl
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
@@ -47,7 +65,17 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
             className="hidden h-6 w-auto sm:block"
           />
         </Link>
-        <GamePicker labels={{ ...t.game, counts, soon: t.home.pending }} />
+        <GamePicker
+          locale={locale}
+          labels={{
+            choose: t.game.choose,
+            label: t.game.label,
+            others: t.game.others,
+            othersNote: t.game.othersNote,
+            soon: t.home.pending,
+            games,
+          }}
+        />
         <NavLinks
           locale={locale}
           items={items}

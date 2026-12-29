@@ -1,0 +1,169 @@
+import { Badge } from "@/components/ui/badge"
+import type { Dictionary } from "@/lib/dictionaries"
+import {
+  DW_SPECIES_COLOR,
+  DW_STAGE_HEIGHT,
+  dwSpriteUrl,
+  type Body,
+  type DwStage,
+  type DwRequirement,
+} from "@/lib/dwdd-types"
+import { fmt, htmlLang, type Locale } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
+
+// Small pieces of the Dawn/Dusk screens. They work in Server and Client Components.
+
+/** The battle sprite still, pixel for pixel: whole-number scales stay sharp */
+export function DwSprite({
+  id,
+  w,
+  h,
+  scale = 1,
+  className,
+  style,
+}: {
+  id: number
+  w: number
+  h: number
+  scale?: number
+  className?: string
+  style?: React.CSSProperties
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- pixel art at its own size, nothing to optimize
+    <img
+      src={dwSpriteUrl(id)}
+      alt=""
+      aria-hidden
+      draggable={false}
+      loading="lazy"
+      width={w * scale}
+      height={h * scale}
+      style={{ width: w * scale, height: h * scale, ...style }}
+      className={cn("shrink-0 [image-rendering:pixelated] select-none", className)}
+    />
+  )
+}
+
+/**
+ * The sprite in a square box (list tiles, map cards), cut to its idle body, all about the same
+ * size
+ */
+export function DwSpriteBox({
+  id,
+  w,
+  h,
+  body,
+  box,
+  stage,
+  boost = 1,
+  className,
+}: {
+  id: number
+  w: number
+  h: number
+  body: Body
+  box: number
+  /** Manual size correction (data/manual/dwdd-sizes.json), as a factor */
+  boost?: number
+  /** Its stage sets how much of the box it fills: a baby small, a Mega big */
+  stage?: DwStage
+  className?: string
+}) {
+  const [x0, y0, x1, y1] = body
+  // As tall as its stage's share of the box. The scale is rounded to a whole number, so every sprite
+  // pixel stays the same size (a fraction like 1.4× stretches some pixel rows and not others), and
+  // only drops below 1× when the sprite is bigger than the box at its own size
+  const fill = Math.min(1, (stage ? DW_STAGE_HEIGHT[stage].box : 0.85) * boost)
+  const bw = x1 - x0
+  const bh = y1 - y0
+  let s = Math.max(1, Math.round((box * fill) / bh))
+  while (s > 1 && (s * bh > box || s * bw > box)) s--
+  const shrink = s * bh > box || s * bw > box
+  if (shrink) s = Math.min(box / bh, box / bw)
+  return (
+    <span
+      aria-hidden
+      className={cn("flex shrink-0 items-end justify-center overflow-hidden", className)}
+      style={{ width: box, height: box }}
+    >
+      <span className="relative overflow-hidden" style={{ width: bw * s, height: bh * s }}>
+        <DwSprite
+          id={id}
+          w={Math.round(w * s)}
+          h={Math.round(h * s)}
+          className={cn("absolute max-w-none", shrink && "[image-rendering:auto]")}
+          style={{ left: -x0 * s, top: -y0 * s }}
+        />
+      </span>
+    </span>
+  )
+}
+
+export function SpeciesDot({ species, className }: { species: string; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn("size-2 shrink-0 rounded-full", className)}
+      style={{ background: DW_SPECIES_COLOR[species] ?? DW_SPECIES_COLOR.unknown }}
+    />
+  )
+}
+
+const EXP = /^(.*)Exp$/
+
+/** An evolution or fusion condition as text: "Nv 37", "EXP Trevas 6.500", "Amizade 90%" */
+export function requirementText(
+  r: DwRequirement,
+  t: Dictionary,
+  locale: Locale,
+  nameOf: (id: number) => string
+) {
+  const n = new Intl.NumberFormat(htmlLang[locale]).format(r.value)
+  const w = t.dw
+  if (r.kind === "level") return fmt(w.req.level, { n })
+  if (r.kind === "friendship") return fmt(w.req.friendship, { n })
+  if (r.kind === "speciesExp") return fmt(w.req.speciesExp, { n })
+  if (r.kind === "partyDigimon") return fmt(w.req.partyDigimon, { name: nameOf(r.value) })
+  const exp = EXP.exec(r.kind)
+  if (exp) {
+    const species = w.speciesNames[exp[1] as keyof typeof w.speciesNames] ?? exp[1]
+    return fmt(w.req.exp, { species, n })
+  }
+  const stat = w.stats[r.kind as keyof typeof w.stats]
+  return stat ? fmt(w.req.stat, { stat, n }) : `${r.kind} ${n}`
+}
+
+/** "befriended" is not understood yet (it points at odd Digimon), so it is left out */
+export const shownRequirements = (rq: DwRequirement[]) => rq.filter((r) => r.kind !== "befriended")
+
+/** The conditions as small badges, or "No requirements" */
+export function Requirements({
+  rq,
+  egg,
+  t,
+  locale,
+  nameOf,
+  className,
+}: {
+  rq: DwRequirement[]
+  egg?: string
+  t: Dictionary
+  locale: Locale
+  nameOf: (id: number) => string
+  className?: string
+}) {
+  const list = shownRequirements(rq)
+  if (!list.length && !egg)
+    return <span className={cn("text-xs text-muted-foreground", className)}>{t.dw.req.none}</span>
+  return (
+    <span className={cn("flex flex-wrap gap-1", className)}>
+      {egg && <Badge variant="outline">{fmt(t.dw.req.egg, { item: egg })}</Badge>}
+      {list.map((r, i) => (
+        <Badge key={i} variant="secondary" className="tabular-nums">
+          {requirementText(r, t, locale, nameOf)}
+        </Badge>
+      ))}
+    </span>
+  )
+}

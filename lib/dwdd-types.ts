@@ -1,0 +1,179 @@
+// Digimon World Dawn/Dusk: the shapes of data/dist/dwdd (written by pipeline/dwdd/extract.py) and of
+// what the pages pass to the browser. No server code here, so client components can import it.
+
+export const DW_STAGES = ["inTraining", "rookie", "champion", "ultimate", "mega"] as const
+export type DwStage = (typeof DW_STAGES)[number]
+
+export const DW_SPECIES = ["dragon", "beast", "aquan", "bird", "insectPlant", "machine", "dark", "holy"] as const
+export type DwSpecies = (typeof DW_SPECIES)[number] | "unknown"
+
+/** The dot of each species, as in the prototype */
+export const DW_SPECIES_COLOR: Record<string, string> = {
+  dragon: "#e8743b",
+  beast: "#d9a441",
+  aquan: "#3fa9d6",
+  bird: "#7cc4e8",
+  insectPlant: "#6cbf5a",
+  machine: "#9aa6b8",
+  dark: "#9b6bd6",
+  holy: "#f0d77a",
+  unknown: "#6b7385",
+}
+
+export const DW_ROLES = ["balance", "attacker", "tank", "technical", "speed", "hp", "mp"] as const
+
+/** The six stats with bars, then the two shown as figures */
+export const DW_STATS = ["hp", "mp", "atk", "def", "spi", "spd"] as const
+export type DwStat = (typeof DW_STATS)[number] | "eva" | "apt"
+
+/** Elements in the order the page shows them */
+export const DW_ELEMENTS = ["fire", "water", "earth", "wind", "thunder", "steel", "light", "dark"] as const
+export type DwElement = (typeof DW_ELEMENTS)[number]
+/** The element icons are Time Stranger's; its thunder is "electric" */
+export const DW_ELEMENT_ICON: Record<DwElement, string> = {
+  fire: "fire",
+  water: "water",
+  earth: "earth",
+  wind: "wind",
+  thunder: "electric",
+  steel: "steel",
+  light: "light",
+  dark: "dark",
+}
+
+/** An evolution condition. "befriended" is not understood yet and is not shown */
+export interface DwRequirement {
+  kind: string
+  value: number
+}
+
+export interface DwDigimonData {
+  id: number
+  name: string
+  stage: DwStage
+  species: DwSpecies
+  role: (typeof DW_ROLES)[number]
+  stats: Record<DwStat, number>
+  resist: Record<DwElement, number>
+  traits: number[]
+  supportTrait: number
+  signature: number
+  moves: number[]
+  habitat: number
+  scannable: boolean
+  devolvesTo: number
+  evolvesTo: { id: number; requires: DwRequirement[] }[]
+}
+
+export interface DwMove {
+  id: number
+  name: string
+  mp: number
+  element: DwElement | null
+  power: number
+  hits: number
+  range: number
+  level: number
+}
+
+export interface DwArmor {
+  from: number
+  item: string
+  to: number
+  requires: DwRequirement[]
+}
+
+export interface DwFusion {
+  a: number
+  b: number
+  to: number
+  requires: DwRequirement[]
+}
+
+/** Size of a battle sprite (px) and which loops it has */
+export interface DwSpriteSize {
+  w: number
+  h: number
+  /** Manual size step (data/manual/dwdd-sizes.json); added by lib/dwdd, not in the extracted file */
+  step?: number
+  /** Where the body stands while idle inside that box: [x0, y0, x1, y1]. The box also holds the
+   * reach of the attack, so sizes and places go by this, not by the box */
+  body?: Body
+  anims?: string[]
+}
+export type Body = [number, number, number, number]
+
+/**
+ * How tall each stage stands, by its idle body: a baby small, a Mega big. On the page (px, large
+ * screen and phone) and in the small boxes (share of the box)
+ */
+export const DW_STAGE_HEIGHT: Record<DwStage, { lg: number; sm: number; box: number }> = {
+  inTraining: { lg: 150, sm: 95, box: 0.5 },
+  rookie: { lg: 230, sm: 145, box: 0.64 },
+  champion: { lg: 320, sm: 200, box: 0.76 },
+  ultimate: { lg: 380, sm: 235, box: 0.86 },
+  mega: { lg: 430, sm: 265, box: 0.95 },
+}
+
+/**
+ * How many times to enlarge a sprite so its idle body comes near `target` px tall (rather over than
+ * under): a whole number, so the pixels stay square, and never past what fits (maxH × maxW)
+ */
+export function dwScale(
+  body: Body,
+  target: number,
+  most: number,
+  maxH: number,
+  maxW: number,
+  /** Steps up or down from data/manual/dwdd-sizes.json, for the ones the rule gets wrong */
+  step = 0
+) {
+  const bw = body[2] - body[0]
+  const bh = body[3] - body[1]
+  // Rounded up from .35: rounding to the nearest left Greymon and Angemon at 2× and too small
+  let s = Math.min(most, Math.max(1, Math.floor(target / bh + 0.65) + step))
+  while (s > 1 && (s * bh > maxH || s * bw > maxW)) s--
+  return s
+}
+
+/** A Digimon in the evolution graph the map downloads (/api/dwdd-graph) */
+export interface DwGraphNode {
+  id: number
+  slug: string
+  name: string
+  stage: DwStage
+  species: DwSpecies
+  /** Sprite size in px, the idle body inside it, and how much bigger or smaller it shows */
+  w: number
+  h: number
+  body: Body
+  boost: number
+  /** Evolutions and Armor evolutions; egg is the Digi-Egg an Armor one needs */
+  to: { id: number; rq: DwRequirement[]; egg?: string }[]
+}
+export interface DwGraph {
+  nodes: DwGraphNode[]
+  dna: DwFusion[]
+}
+
+/** A Digimon of the list */
+export interface DwCard {
+  id: number
+  slug: string
+  name: string
+  stage: DwStage
+  species: DwSpecies
+  role: string
+  /** DW_STATS order */
+  stats: number[]
+  /** Elements it resists well (game value ≥ 800) */
+  strong: string[]
+  w: number
+  h: number
+  body: Body
+  boost: number
+}
+
+export const dwSpriteUrl = (id: number) => `/dwdd/sprite/${id}.png`
+export const dwAnimUrl = (id: number, anim: "idle" | "attack" | "hurt" = "idle") =>
+  `/dwdd/anim/${id}${anim === "idle" ? "" : `-${anim}`}.webp`

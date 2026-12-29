@@ -1,0 +1,11951 @@
+{
+ "armor": [
+  {
+   "from": 104,
+   "item": "Love DE",
+   "to": 334,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 21
+    },
+    {
+     "kind": "spd",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "from": 104,
+   "item": "Purity DE",
+   "to": 390,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 23
+    },
+    {
+     "kind": "darkExp",
+     "value": 2000
+    }
+   ]
+  },
+  {
+   "from": 104,
+   "item": "Kindness DE",
+   "to": 385,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 27
+    },
+    {
+     "kind": "atk",
+     "value": 135
+    }
+   ]
+  },
+  {
+   "from": 117,
+   "item": "Kindness DE",
+   "to": 346,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 20
+    },
+    {
+     "kind": "def",
+     "value": 105
+    }
+   ]
+  },
+  {
+   "from": 117,
+   "item": "Courage DE",
+   "to": 375,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 21
+    },
+    {
+     "kind": "atk",
+     "value": 110
+    }
+   ]
+  },
+  {
+   "from": 117,
+   "item": "Purity DE",
+   "to": 388,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 22
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 800
+    }
+   ]
+  },
+  {
+   "from": 116,
+   "item": "Love DE",
+   "to": 347,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 21
+    },
+    {
+     "kind": "spi",
+     "value": 110
+    }
+   ]
+  },
+  {
+   "from": 116,
+   "item": "Courage DE",
+   "to": 355,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "darkExp",
+     "value": 6000
+    }
+   ]
+  },
+  {
+   "from": 116,
+   "item": "Miracle DE",
+   "to": 386,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "atk",
+     "value": 190
+    }
+   ]
+  },
+  {
+   "from": 99,
+   "item": "Courage DE",
+   "to": 383,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 22
+    },
+    {
+     "kind": "dragonExp",
+     "value": 2500
+    }
+   ]
+  },
+  {
+   "from": 99,
+   "item": "Miracle DE",
+   "to": 384,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 40
+    },
+    {
+     "kind": "holyExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "from": 118,
+   "item": "FriendshipDE",
+   "to": 389,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "machineExp",
+     "value": 2300
+    }
+   ]
+  },
+  {
+   "from": 118,
+   "item": "Light DE",
+   "to": 387,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 27
+    },
+    {
+     "kind": "dragonExp",
+     "value": 2700
+    }
+   ]
+  },
+  {
+   "from": 188,
+   "item": "Honesty DE",
+   "to": 303,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 27
+    },
+    {
+     "kind": "aquanExp",
+     "value": 2200
+    }
+   ]
+  },
+  {
+   "from": 188,
+   "item": "Purity DE",
+   "to": 357,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 31
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 2000
+    }
+   ]
+  },
+  {
+   "from": 188,
+   "item": "Courage DE",
+   "to": 376,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "spd",
+     "value": 130
+    }
+   ]
+  }
+ ],
+ "dna": [
+  {
+   "a": 73,
+   "b": 73,
+   "to": 81,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 9
+    },
+    {
+     "kind": "darkExp",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "a": 81,
+   "b": 73,
+   "to": 73,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 85,
+   "b": 87,
+   "to": 120,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 7
+    },
+    {
+     "kind": "darkExp",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "a": 97,
+   "b": 136,
+   "to": 227,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 15
+    },
+    {
+     "kind": "friendship",
+     "value": 60
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 500
+    }
+   ]
+  },
+  {
+   "a": 97,
+   "b": 140,
+   "to": 208,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 22
+    },
+    {
+     "kind": "def",
+     "value": 160
+    },
+    {
+     "kind": "dragonExp",
+     "value": 1800
+    }
+   ]
+  },
+  {
+   "a": 98,
+   "b": 108,
+   "to": 265,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 15
+    },
+    {
+     "kind": "def",
+     "value": 110
+    },
+    {
+     "kind": "dragonExp",
+     "value": 150
+    }
+   ]
+  },
+  {
+   "a": 100,
+   "b": 140,
+   "to": 215,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 17
+    },
+    {
+     "kind": "atk",
+     "value": 130
+    },
+    {
+     "kind": "darkExp",
+     "value": 600
+    }
+   ]
+  },
+  {
+   "a": 100,
+   "b": 122,
+   "to": 221,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 16
+    },
+    {
+     "kind": "darkExp",
+     "value": 400
+    }
+   ]
+  },
+  {
+   "a": 101,
+   "b": 105,
+   "to": 202,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 16
+    },
+    {
+     "kind": "atk",
+     "value": 125
+    },
+    {
+     "kind": "birdExp",
+     "value": 500
+    }
+   ]
+  },
+  {
+   "a": 101,
+   "b": 132,
+   "to": 192,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 19
+    },
+    {
+     "kind": "spi",
+     "value": 155
+    },
+    {
+     "kind": "dragonExp",
+     "value": 1000
+    }
+   ]
+  },
+  {
+   "a": 103,
+   "b": 157,
+   "to": 229,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 15
+    },
+    {
+     "kind": "darkExp",
+     "value": 150
+    },
+    {
+     "kind": "beastExp",
+     "value": 150
+    }
+   ]
+  },
+  {
+   "a": 104,
+   "b": 105,
+   "to": 213,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 17
+    },
+    {
+     "kind": "spd",
+     "value": 110
+    },
+    {
+     "kind": "holyExp",
+     "value": 250
+    }
+   ]
+  },
+  {
+   "a": 104,
+   "b": 132,
+   "to": 172,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 17
+    },
+    {
+     "kind": "speciesExp",
+     "value": 2800
+    },
+    {
+     "kind": "befriended",
+     "value": 172
+    }
+   ]
+  },
+  {
+   "a": 107,
+   "b": 154,
+   "to": 184,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 16
+    },
+    {
+     "kind": "atk",
+     "value": 125
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 500
+    }
+   ]
+  },
+  {
+   "a": 107,
+   "b": 150,
+   "to": 261,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 18
+    },
+    {
+     "kind": "machineExp",
+     "value": 360
+    }
+   ]
+  },
+  {
+   "a": 108,
+   "b": 109,
+   "to": 237,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 18
+    },
+    {
+     "kind": "def",
+     "value": 130
+    },
+    {
+     "kind": "aquanExp",
+     "value": 400
+    }
+   ]
+  },
+  {
+   "a": 108,
+   "b": 118,
+   "to": 237,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 18
+    },
+    {
+     "kind": "def",
+     "value": 130
+    },
+    {
+     "kind": "aquanExp",
+     "value": 400
+    }
+   ]
+  },
+  {
+   "a": 109,
+   "b": 113,
+   "to": 228,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 15
+    },
+    {
+     "kind": "machineExp",
+     "value": 450
+    },
+    {
+     "kind": "aquanExp",
+     "value": 550
+    }
+   ]
+  },
+  {
+   "a": 109,
+   "b": 118,
+   "to": 237,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 18
+    },
+    {
+     "kind": "def",
+     "value": 130
+    },
+    {
+     "kind": "aquanExp",
+     "value": 400
+    }
+   ]
+  },
+  {
+   "a": 110,
+   "b": 137,
+   "to": 231,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 15
+    },
+    {
+     "kind": "atk",
+     "value": 120
+    },
+    {
+     "kind": "beastExp",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "a": 111,
+   "b": 135,
+   "to": 246,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 21
+    },
+    {
+     "kind": "def",
+     "value": 140
+    },
+    {
+     "kind": "aquanExp",
+     "value": 400
+    }
+   ]
+  },
+  {
+   "a": 111,
+   "b": 126,
+   "to": 209,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 21
+    },
+    {
+     "kind": "spd",
+     "value": 160
+    },
+    {
+     "kind": "beastExp",
+     "value": 500
+    }
+   ]
+  },
+  {
+   "a": 111,
+   "b": 119,
+   "to": 209,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 21
+    },
+    {
+     "kind": "spd",
+     "value": 160
+    },
+    {
+     "kind": "beastExp",
+     "value": 500
+    }
+   ]
+  },
+  {
+   "a": 112,
+   "b": 133,
+   "to": 270,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 18
+    },
+    {
+     "kind": "dragonExp",
+     "value": 250
+    },
+    {
+     "kind": "darkExp",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "a": 113,
+   "b": 140,
+   "to": 210,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 20
+    },
+    {
+     "kind": "friendship",
+     "value": 60
+    },
+    {
+     "kind": "spi",
+     "value": 140
+    }
+   ]
+  },
+  {
+   "a": 113,
+   "b": 154,
+   "to": 168,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 15
+    },
+    {
+     "kind": "speciesExp",
+     "value": 300
+    }
+   ]
+  },
+  {
+   "a": 114,
+   "b": 126,
+   "to": 174,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 15
+    },
+    {
+     "kind": "apt",
+     "value": 20
+    },
+    {
+     "kind": "speciesExp",
+     "value": 1000
+    }
+   ]
+  },
+  {
+   "a": 114,
+   "b": 119,
+   "to": 269,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 16
+    },
+    {
+     "kind": "atk",
+     "value": 125
+    },
+    {
+     "kind": "spd",
+     "value": 130
+    }
+   ]
+  },
+  {
+   "a": 114,
+   "b": 144,
+   "to": 210,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 20
+    },
+    {
+     "kind": "friendship",
+     "value": 60
+    },
+    {
+     "kind": "spi",
+     "value": 140
+    }
+   ]
+  },
+  {
+   "a": 115,
+   "b": 125,
+   "to": 243,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 16
+    },
+    {
+     "kind": "friendship",
+     "value": 60
+    },
+    {
+     "kind": "aquanExp",
+     "value": 600
+    }
+   ]
+  },
+  {
+   "a": 115,
+   "b": 143,
+   "to": 200,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 19
+    },
+    {
+     "kind": "def",
+     "value": 140
+    },
+    {
+     "kind": "holyExp",
+     "value": 600
+    }
+   ]
+  },
+  {
+   "a": 117,
+   "b": 136,
+   "to": 257,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 17
+    },
+    {
+     "kind": "friendship",
+     "value": 60
+    },
+    {
+     "kind": "spd",
+     "value": 120
+    }
+   ]
+  },
+  {
+   "a": 117,
+   "b": 128,
+   "to": 204,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 20
+    },
+    {
+     "kind": "atk",
+     "value": 130
+    },
+    {
+     "kind": "dragonExp",
+     "value": 700
+    }
+   ]
+  },
+  {
+   "a": 117,
+   "b": 149,
+   "to": 204,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 20
+    },
+    {
+     "kind": "atk",
+     "value": 130
+    },
+    {
+     "kind": "dragonExp",
+     "value": 700
+    }
+   ]
+  },
+  {
+   "a": 119,
+   "b": 154,
+   "to": 269,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 16
+    },
+    {
+     "kind": "atk",
+     "value": 125
+    },
+    {
+     "kind": "spd",
+     "value": 130
+    }
+   ]
+  },
+  {
+   "a": 119,
+   "b": 126,
+   "to": 209,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 21
+    },
+    {
+     "kind": "spd",
+     "value": 160
+    },
+    {
+     "kind": "beastExp",
+     "value": 500
+    }
+   ]
+  },
+  {
+   "a": 120,
+   "b": 85,
+   "to": 85,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 120,
+   "b": 87,
+   "to": 87,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    },
+    {
+     "kind": "befriended",
+     "value": 87
+    }
+   ]
+  },
+  {
+   "a": 122,
+   "b": 152,
+   "to": 263,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 15
+    },
+    {
+     "kind": "friendship",
+     "value": 60
+    },
+    {
+     "kind": "apt",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 122,
+   "b": 151,
+   "to": 211,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 22
+    },
+    {
+     "kind": "friendship",
+     "value": 60
+    },
+    {
+     "kind": "machineExp",
+     "value": 660
+    }
+   ]
+  },
+  {
+   "a": 124,
+   "b": 128,
+   "to": 258,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 17
+    },
+    {
+     "kind": "atk",
+     "value": 130
+    },
+    {
+     "kind": "spd",
+     "value": 110
+    }
+   ]
+  },
+  {
+   "a": 128,
+   "b": 129,
+   "to": 273,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 22
+    },
+    {
+     "kind": "atk",
+     "value": 160
+    },
+    {
+     "kind": "darkExp",
+     "value": 1000
+    }
+   ]
+  },
+  {
+   "a": 128,
+   "b": 149,
+   "to": 204,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 20
+    },
+    {
+     "kind": "atk",
+     "value": 130
+    },
+    {
+     "kind": "dragonExp",
+     "value": 700
+    }
+   ]
+  },
+  {
+   "a": 129,
+   "b": 130,
+   "to": 220,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 15
+    },
+    {
+     "kind": "def",
+     "value": 110
+    },
+    {
+     "kind": "aquanExp",
+     "value": 370
+    }
+   ]
+  },
+  {
+   "a": 130,
+   "b": 141,
+   "to": 247,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 21
+    },
+    {
+     "kind": "darkExp",
+     "value": 300
+    },
+    {
+     "kind": "aquanExp",
+     "value": 300
+    }
+   ]
+  },
+  {
+   "a": 131,
+   "b": 149,
+   "to": 238,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 22
+    },
+    {
+     "kind": "def",
+     "value": 155
+    },
+    {
+     "kind": "dragonExp",
+     "value": 800
+    }
+   ]
+  },
+  {
+   "a": 135,
+   "b": 155,
+   "to": 251,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 14
+    },
+    {
+     "kind": "atk",
+     "value": 100
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 500
+    }
+   ]
+  },
+  {
+   "a": 137,
+   "b": 141,
+   "to": 234,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 25
+    },
+    {
+     "kind": "darkExp",
+     "value": 1000
+    },
+    {
+     "kind": "befriended",
+     "value": 234
+    }
+   ]
+  },
+  {
+   "a": 139,
+   "b": 151,
+   "to": 236,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 16
+    },
+    {
+     "kind": "friendship",
+     "value": 60
+    },
+    {
+     "kind": "befriended",
+     "value": 236
+    }
+   ]
+  },
+  {
+   "a": 142,
+   "b": 148,
+   "to": 191,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 15
+    },
+    {
+     "kind": "def",
+     "value": 130
+    }
+   ]
+  },
+  {
+   "a": 144,
+   "b": 152,
+   "to": 225,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "def",
+     "value": 180
+    },
+    {
+     "kind": "machineExp",
+     "value": 2000
+    }
+   ]
+  },
+  {
+   "a": 144,
+   "b": 153,
+   "to": 249,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 16
+    },
+    {
+     "kind": "spd",
+     "value": 120
+    },
+    {
+     "kind": "birdExp",
+     "value": 1000
+    }
+   ]
+  },
+  {
+   "a": 145,
+   "b": 156,
+   "to": 214,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 20
+    },
+    {
+     "kind": "friendship",
+     "value": 60
+    },
+    {
+     "kind": "holyExp",
+     "value": 400
+    }
+   ]
+  },
+  {
+   "a": 149,
+   "b": 152,
+   "to": 222,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 16
+    },
+    {
+     "kind": "dragonExp",
+     "value": 400
+    }
+   ]
+  },
+  {
+   "a": 168,
+   "b": 170,
+   "to": 364,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "machineExp",
+     "value": 4000
+    }
+   ]
+  },
+  {
+   "a": 168,
+   "b": 262,
+   "to": 364,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "machineExp",
+     "value": 4000
+    }
+   ]
+  },
+  {
+   "a": 168,
+   "b": 264,
+   "to": 366,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "machineExp",
+     "value": 5500
+    },
+    {
+     "kind": "befriended",
+     "value": 345
+    }
+   ]
+  },
+  {
+   "a": 168,
+   "b": 154,
+   "to": 154,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 168,
+   "b": 113,
+   "to": 113,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 169,
+   "b": 270,
+   "to": 291,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 37
+    },
+    {
+     "kind": "darkExp",
+     "value": 6500
+    },
+    {
+     "kind": "befriended",
+     "value": 291
+    }
+   ]
+  },
+  {
+   "a": 169,
+   "b": 176,
+   "to": 335,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 34
+    },
+    {
+     "kind": "dragonExp",
+     "value": 4500
+    },
+    {
+     "kind": "machineExp",
+     "value": 2500
+    }
+   ]
+  },
+  {
+   "a": 170,
+   "b": 262,
+   "to": 364,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "machineExp",
+     "value": 4000
+    }
+   ]
+  },
+  {
+   "a": 170,
+   "b": 172,
+   "to": 371,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "atk",
+     "value": 220
+    },
+    {
+     "kind": "dragonExp",
+     "value": 3700
+    }
+   ]
+  },
+  {
+   "a": 170,
+   "b": 185,
+   "to": 367,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "darkExp",
+     "value": 3700
+    }
+   ]
+  },
+  {
+   "a": 171,
+   "b": 175,
+   "to": 337,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 40
+    },
+    {
+     "kind": "speciesExp",
+     "value": 19000
+    },
+    {
+     "kind": "befriended",
+     "value": 291
+    }
+   ]
+  },
+  {
+   "a": 171,
+   "b": 177,
+   "to": 360,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 40
+    },
+    {
+     "kind": "apt",
+     "value": 50
+    },
+    {
+     "kind": "speciesExp",
+     "value": 12000
+    }
+   ]
+  },
+  {
+   "a": 171,
+   "b": 256,
+   "to": 391,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 43
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 15000
+    },
+    {
+     "kind": "befriended",
+     "value": 199
+    }
+   ]
+  },
+  {
+   "a": 172,
+   "b": 238,
+   "to": 305,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "atk",
+     "value": 185
+    },
+    {
+     "kind": "aquanExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 172,
+   "b": 69,
+   "to": 104,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 172,
+   "b": 132,
+   "to": 132,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 173,
+   "b": 174,
+   "to": 374,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 34
+    },
+    {
+     "kind": "aquanExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 173,
+   "b": 244,
+   "to": 374,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 34
+    },
+    {
+     "kind": "aquanExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 173,
+   "b": 241,
+   "to": 344,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 27
+    },
+    {
+     "kind": "spi",
+     "value": 180
+    },
+    {
+     "kind": "aquanExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 174,
+   "b": 244,
+   "to": 374,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 34
+    },
+    {
+     "kind": "aquanExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 174,
+   "b": 210,
+   "to": 290,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 28
+    },
+    {
+     "kind": "friendship",
+     "value": 70
+    },
+    {
+     "kind": "holyExp",
+     "value": 3500
+    }
+   ]
+  },
+  {
+   "a": 174,
+   "b": 203,
+   "to": 359,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "atk",
+     "value": 195
+    },
+    {
+     "kind": "machineExp",
+     "value": 4000
+    }
+   ]
+  },
+  {
+   "a": 174,
+   "b": 217,
+   "to": 359,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "atk",
+     "value": 195
+    },
+    {
+     "kind": "machineExp",
+     "value": 4000
+    }
+   ]
+  },
+  {
+   "a": 174,
+   "b": 67,
+   "to": 126,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 174,
+   "b": 72,
+   "to": 114,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 176,
+   "b": 258,
+   "to": 331,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 27
+    },
+    {
+     "kind": "spi",
+     "value": 175
+    },
+    {
+     "kind": "spd",
+     "value": 155
+    }
+   ]
+  },
+  {
+   "a": 176,
+   "b": 276,
+   "to": 331,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 27
+    },
+    {
+     "kind": "spi",
+     "value": 175
+    },
+    {
+     "kind": "spd",
+     "value": 155
+    }
+   ]
+  },
+  {
+   "a": 176,
+   "b": 183,
+   "to": 298,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "atk",
+     "value": 200
+    },
+    {
+     "kind": "def",
+     "value": 210
+    }
+   ]
+  },
+  {
+   "a": 177,
+   "b": 195,
+   "to": 392,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "def",
+     "value": 255
+    },
+    {
+     "kind": "machineExp",
+     "value": 4500
+    }
+   ]
+  },
+  {
+   "a": 178,
+   "b": 256,
+   "to": 354,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "spd",
+     "value": 160
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 4500
+    }
+   ]
+  },
+  {
+   "a": 178,
+   "b": 227,
+   "to": 345,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 28
+    },
+    {
+     "kind": "atk",
+     "value": 170
+    },
+    {
+     "kind": "spd",
+     "value": 160
+    }
+   ]
+  },
+  {
+   "a": 178,
+   "b": 255,
+   "to": 366,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "machineExp",
+     "value": 5500
+    },
+    {
+     "kind": "befriended",
+     "value": 345
+    }
+   ]
+  },
+  {
+   "a": 179,
+   "b": 183,
+   "to": 343,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 28
+    },
+    {
+     "kind": "atk",
+     "value": 190
+    },
+    {
+     "kind": "aquanExp",
+     "value": 3600
+    }
+   ]
+  },
+  {
+   "a": 179,
+   "b": 208,
+   "to": 316,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "atk",
+     "value": 205
+    },
+    {
+     "kind": "machineExp",
+     "value": 3500
+    }
+   ]
+  },
+  {
+   "a": 180,
+   "b": 229,
+   "to": 309,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 37
+    },
+    {
+     "kind": "spi",
+     "value": 225
+    },
+    {
+     "kind": "darkExp",
+     "value": 9000
+    }
+   ]
+  },
+  {
+   "a": 180,
+   "b": 205,
+   "to": 322,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 31
+    },
+    {
+     "kind": "spi",
+     "value": 210
+    },
+    {
+     "kind": "darkExp",
+     "value": 4100
+    }
+   ]
+  },
+  {
+   "a": 180,
+   "b": 235,
+   "to": 322,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 31
+    },
+    {
+     "kind": "spi",
+     "value": 210
+    },
+    {
+     "kind": "darkExp",
+     "value": 4100
+    }
+   ]
+  },
+  {
+   "a": 181,
+   "b": 244,
+   "to": 294,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "spi",
+     "value": 155
+    },
+    {
+     "kind": "beastExp",
+     "value": 3200
+    }
+   ]
+  },
+  {
+   "a": 181,
+   "b": 267,
+   "to": 294,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "spi",
+     "value": 155
+    },
+    {
+     "kind": "beastExp",
+     "value": 3200
+    }
+   ]
+  },
+  {
+   "a": 182,
+   "b": 216,
+   "to": 333,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 34
+    },
+    {
+     "kind": "birdExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 182,
+   "b": 270,
+   "to": 310,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 35
+    },
+    {
+     "kind": "atk",
+     "value": 215
+    },
+    {
+     "kind": "darkExp",
+     "value": 6000
+    }
+   ]
+  },
+  {
+   "a": 182,
+   "b": 277,
+   "to": 310,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 35
+    },
+    {
+     "kind": "atk",
+     "value": 215
+    },
+    {
+     "kind": "darkExp",
+     "value": 6000
+    }
+   ]
+  },
+  {
+   "a": 184,
+   "b": 258,
+   "to": 362,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 33
+    },
+    {
+     "kind": "atk",
+     "value": 200
+    },
+    {
+     "kind": "machineExp",
+     "value": 3800
+    }
+   ]
+  },
+  {
+   "a": 184,
+   "b": 107,
+   "to": 107,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 184,
+   "b": 154,
+   "to": 154,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 187,
+   "b": 267,
+   "to": 288,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 31
+    },
+    {
+     "kind": "atk",
+     "value": 200
+    },
+    {
+     "kind": "darkExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 187,
+   "b": 203,
+   "to": 288,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 31
+    },
+    {
+     "kind": "atk",
+     "value": 200
+    },
+    {
+     "kind": "darkExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 188,
+   "b": 202,
+   "to": 340,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 35
+    },
+    {
+     "kind": "birdExp",
+     "value": 7000
+    },
+    {
+     "kind": "spd",
+     "value": 190
+    }
+   ]
+  },
+  {
+   "a": 189,
+   "b": 214,
+   "to": 320,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "friendship",
+     "value": 70
+    },
+    {
+     "kind": "spi",
+     "value": 230
+    }
+   ]
+  },
+  {
+   "a": 189,
+   "b": 205,
+   "to": 379,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "atk",
+     "value": 200
+    },
+    {
+     "kind": "machineExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 191,
+   "b": 206,
+   "to": 351,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 28
+    },
+    {
+     "kind": "spd",
+     "value": 200
+    },
+    {
+     "kind": "machineExp",
+     "value": 2300
+    }
+   ]
+  },
+  {
+   "a": 191,
+   "b": 224,
+   "to": 324,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 28
+    },
+    {
+     "kind": "spd",
+     "value": 175
+    },
+    {
+     "kind": "machineExp",
+     "value": 2500
+    }
+   ]
+  },
+  {
+   "a": 191,
+   "b": 74,
+   "to": 148,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 191,
+   "b": 72,
+   "to": 142,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 192,
+   "b": 193,
+   "to": 318,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "friendship",
+     "value": 80
+    },
+    {
+     "kind": "atk",
+     "value": 230
+    }
+   ]
+  },
+  {
+   "a": 192,
+   "b": 76,
+   "to": 101,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 192,
+   "b": 132,
+   "to": 132,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 193,
+   "b": 231,
+   "to": 314,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "def",
+     "value": 200
+    },
+    {
+     "kind": "spi",
+     "value": 190
+    }
+   ]
+  },
+  {
+   "a": 193,
+   "b": 274,
+   "to": 314,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "def",
+     "value": 200
+    },
+    {
+     "kind": "spi",
+     "value": 190
+    }
+   ]
+  },
+  {
+   "a": 193,
+   "b": 192,
+   "to": 319,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 35
+    },
+    {
+     "kind": "friendship",
+     "value": 80
+    },
+    {
+     "kind": "spd",
+     "value": 220
+    }
+   ]
+  },
+  {
+   "a": 194,
+   "b": 213,
+   "to": 326,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "holyExp",
+     "value": 1600
+    },
+    {
+     "kind": "birdExp",
+     "value": 2600
+    }
+   ]
+  },
+  {
+   "a": 195,
+   "b": 223,
+   "to": 368,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 33
+    },
+    {
+     "kind": "def",
+     "value": 225
+    },
+    {
+     "kind": "dragonExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 195,
+   "b": 232,
+   "to": 368,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 33
+    },
+    {
+     "kind": "def",
+     "value": 225
+    },
+    {
+     "kind": "dragonExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 195,
+   "b": 219,
+   "to": 338,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 28
+    },
+    {
+     "kind": "def",
+     "value": 195
+    },
+    {
+     "kind": "dragonExp",
+     "value": 2500
+    }
+   ]
+  },
+  {
+   "a": 200,
+   "b": 243,
+   "to": 290,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 28
+    },
+    {
+     "kind": "friendship",
+     "value": 70
+    },
+    {
+     "kind": "holyExp",
+     "value": 3500
+    }
+   ]
+  },
+  {
+   "a": 200,
+   "b": 213,
+   "to": 353,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 38
+    },
+    {
+     "kind": "holyExp",
+     "value": 5500
+    },
+    {
+     "kind": "befriended",
+     "value": 145
+    }
+   ]
+  },
+  {
+   "a": 200,
+   "b": 74,
+   "to": 115,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 200,
+   "b": 83,
+   "to": 143,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 201,
+   "b": 240,
+   "to": 330,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 31
+    },
+    {
+     "kind": "darkExp",
+     "value": 1700
+    },
+    {
+     "kind": "aquanExp",
+     "value": 2000
+    }
+   ]
+  },
+  {
+   "a": 201,
+   "b": 235,
+   "to": 356,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "spd",
+     "value": 195
+    },
+    {
+     "kind": "darkExp",
+     "value": 3100
+    }
+   ]
+  },
+  {
+   "a": 202,
+   "b": 249,
+   "to": 311,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 27
+    },
+    {
+     "kind": "spd",
+     "value": 160
+    },
+    {
+     "kind": "birdExp",
+     "value": 2400
+    }
+   ]
+  },
+  {
+   "a": 202,
+   "b": 105,
+   "to": 105,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 202,
+   "b": 76,
+   "to": 101,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 203,
+   "b": 267,
+   "to": 288,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 31
+    },
+    {
+     "kind": "atk",
+     "value": 200
+    },
+    {
+     "kind": "darkExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 203,
+   "b": 217,
+   "to": 359,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "atk",
+     "value": 195
+    },
+    {
+     "kind": "machineExp",
+     "value": 4000
+    }
+   ]
+  },
+  {
+   "a": 204,
+   "b": 269,
+   "to": 370,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "def",
+     "value": 190
+    },
+    {
+     "kind": "darkExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 204,
+   "b": 219,
+   "to": 370,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "def",
+     "value": 190
+    },
+    {
+     "kind": "darkExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 204,
+   "b": 274,
+   "to": 373,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 35
+    },
+    {
+     "kind": "def",
+     "value": 220
+    },
+    {
+     "kind": "holyExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 204,
+   "b": 259,
+   "to": 373,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 35
+    },
+    {
+     "kind": "def",
+     "value": 220
+    },
+    {
+     "kind": "holyExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 204,
+   "b": 117,
+   "to": 117,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 204,
+   "b": 72,
+   "to": 128,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 204,
+   "b": 66,
+   "to": 149,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    },
+    {
+     "kind": "befriended",
+     "value": 149
+    }
+   ]
+  },
+  {
+   "a": 205,
+   "b": 242,
+   "to": 301,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 27
+    },
+    {
+     "kind": "friendship",
+     "value": 60
+    },
+    {
+     "kind": "machineExp",
+     "value": 2500
+    }
+   ]
+  },
+  {
+   "a": 205,
+   "b": 235,
+   "to": 322,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 31
+    },
+    {
+     "kind": "spi",
+     "value": 210
+    },
+    {
+     "kind": "darkExp",
+     "value": 4100
+    }
+   ]
+  },
+  {
+   "a": 208,
+   "b": 262,
+   "to": 289,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "atk",
+     "value": 220
+    },
+    {
+     "kind": "dragonExp",
+     "value": 2000
+    }
+   ]
+  },
+  {
+   "a": 208,
+   "b": 215,
+   "to": 342,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 35
+    },
+    {
+     "kind": "darkExp",
+     "value": 3000
+    },
+    {
+     "kind": "machineExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 208,
+   "b": 75,
+   "to": 97,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 208,
+   "b": 140,
+   "to": 140,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 209,
+   "b": 247,
+   "to": 377,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "spi",
+     "value": 180
+    },
+    {
+     "kind": "aquanExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 209,
+   "b": 214,
+   "to": 377,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "spi",
+     "value": 180
+    },
+    {
+     "kind": "aquanExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 209,
+   "b": 111,
+   "to": 111,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 209,
+   "b": 67,
+   "to": 126,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 209,
+   "b": 79,
+   "to": 119,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 210,
+   "b": 260,
+   "to": 317,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "spi",
+     "value": 190
+    },
+    {
+     "kind": "holyExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 210,
+   "b": 243,
+   "to": 290,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 28
+    },
+    {
+     "kind": "friendship",
+     "value": 70
+    },
+    {
+     "kind": "holyExp",
+     "value": 3500
+    }
+   ]
+  },
+  {
+   "a": 210,
+   "b": 69,
+   "to": 144,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    },
+    {
+     "kind": "befriended",
+     "value": 144
+    }
+   ]
+  },
+  {
+   "a": 210,
+   "b": 72,
+   "to": 114,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 210,
+   "b": 113,
+   "to": 113,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 210,
+   "b": 140,
+   "to": 140,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 211,
+   "b": 261,
+   "to": 315,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "machineExp",
+     "value": 3300
+    }
+   ]
+  },
+  {
+   "a": 211,
+   "b": 84,
+   "to": 151,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 211,
+   "b": 71,
+   "to": 122,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 212,
+   "b": 239,
+   "to": 312,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "atk",
+     "value": 170
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 213,
+   "b": 69,
+   "to": 104,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 213,
+   "b": 105,
+   "to": 105,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 214,
+   "b": 247,
+   "to": 377,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "spi",
+     "value": 180
+    },
+    {
+     "kind": "aquanExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 214,
+   "b": 253,
+   "to": 296,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 28
+    },
+    {
+     "kind": "spi",
+     "value": 170
+    },
+    {
+     "kind": "holyExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 214,
+   "b": 74,
+   "to": 145,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    },
+    {
+     "kind": "befriended",
+     "value": 145
+    }
+   ]
+  },
+  {
+   "a": 214,
+   "b": 86,
+   "to": 156,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 215,
+   "b": 78,
+   "to": 100,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    },
+    {
+     "kind": "befriended",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "a": 215,
+   "b": 140,
+   "to": 140,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 217,
+   "b": 264,
+   "to": 348,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "def",
+     "value": 240
+    },
+    {
+     "kind": "spd",
+     "value": 205
+    }
+   ]
+  },
+  {
+   "a": 217,
+   "b": 257,
+   "to": 292,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "atk",
+     "value": 195
+    },
+    {
+     "kind": "machineExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 219,
+   "b": 269,
+   "to": 370,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "def",
+     "value": 190
+    },
+    {
+     "kind": "darkExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 219,
+   "b": 235,
+   "to": 372,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 34
+    },
+    {
+     "kind": "spd",
+     "value": 225
+    },
+    {
+     "kind": "machineExp",
+     "value": 4800
+    }
+   ]
+  },
+  {
+   "a": 220,
+   "b": 231,
+   "to": 298,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "atk",
+     "value": 200
+    },
+    {
+     "kind": "def",
+     "value": 210
+    }
+   ]
+  },
+  {
+   "a": 220,
+   "b": 76,
+   "to": 129,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 220,
+   "b": 130,
+   "to": 130,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 221,
+   "b": 254,
+   "to": 349,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "atk",
+     "value": 210
+    },
+    {
+     "kind": "machineExp",
+     "value": 4000
+    }
+   ]
+  },
+  {
+   "a": 221,
+   "b": 222,
+   "to": 323,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 31
+    },
+    {
+     "kind": "dragonExp",
+     "value": 2700
+    },
+    {
+     "kind": "machineExp",
+     "value": 2700
+    }
+   ]
+  },
+  {
+   "a": 221,
+   "b": 78,
+   "to": 100,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    },
+    {
+     "kind": "befriended",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "a": 221,
+   "b": 71,
+   "to": 122,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 222,
+   "b": 268,
+   "to": 350,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "dragonExp",
+     "value": 2000
+    },
+    {
+     "kind": "machineExp",
+     "value": 2000
+    }
+   ]
+  },
+  {
+   "a": 222,
+   "b": 253,
+   "to": 295,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "dragonExp",
+     "value": 2000
+    },
+    {
+     "kind": "machineExp",
+     "value": 2500
+    }
+   ]
+  },
+  {
+   "a": 222,
+   "b": 66,
+   "to": 149,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    },
+    {
+     "kind": "befriended",
+     "value": 149
+    }
+   ]
+  },
+  {
+   "a": 222,
+   "b": 152,
+   "to": 152,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 223,
+   "b": 238,
+   "to": 305,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "atk",
+     "value": 185
+    },
+    {
+     "kind": "aquanExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 223,
+   "b": 232,
+   "to": 368,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 33
+    },
+    {
+     "kind": "def",
+     "value": 225
+    },
+    {
+     "kind": "dragonExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 225,
+   "b": 250,
+   "to": 339,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 31
+    },
+    {
+     "kind": "birdExp",
+     "value": 2000
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 2000
+    }
+   ]
+  },
+  {
+   "a": 225,
+   "b": 152,
+   "to": 152,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 225,
+   "b": 69,
+   "to": 144,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    },
+    {
+     "kind": "befriended",
+     "value": 144
+    }
+   ]
+  },
+  {
+   "a": 226,
+   "b": 251,
+   "to": 332,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "spd",
+     "value": 210
+    },
+    {
+     "kind": "beastExp",
+     "value": 3500
+    }
+   ]
+  },
+  {
+   "a": 227,
+   "b": 70,
+   "to": 136,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 227,
+   "b": 75,
+   "to": 97,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 228,
+   "b": 245,
+   "to": 336,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "machineExp",
+     "value": 2600
+    }
+   ]
+  },
+  {
+   "a": 228,
+   "b": 109,
+   "to": 109,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 228,
+   "b": 113,
+   "to": 113,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 229,
+   "b": 267,
+   "to": 307,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 37
+    },
+    {
+     "kind": "spd",
+     "value": 230
+    },
+    {
+     "kind": "darkExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 229,
+   "b": 67,
+   "to": 103,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 229,
+   "b": 87,
+   "to": 157,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 231,
+   "b": 274,
+   "to": 314,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "def",
+     "value": 200
+    },
+    {
+     "kind": "spi",
+     "value": 190
+    }
+   ]
+  },
+  {
+   "a": 231,
+   "b": 232,
+   "to": 335,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 34
+    },
+    {
+     "kind": "dragonExp",
+     "value": 4500
+    },
+    {
+     "kind": "machineExp",
+     "value": 2500
+    }
+   ]
+  },
+  {
+   "a": 231,
+   "b": 68,
+   "to": 110,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 231,
+   "b": 137,
+   "to": 137,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 232,
+   "b": 252,
+   "to": 299,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "def",
+     "value": 170
+    },
+    {
+     "kind": "spi",
+     "value": 160
+    }
+   ]
+  },
+  {
+   "a": 232,
+   "b": 237,
+   "to": 299,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "def",
+     "value": 170
+    },
+    {
+     "kind": "spi",
+     "value": 160
+    }
+   ]
+  },
+  {
+   "a": 233,
+   "b": 263,
+   "to": 297,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 33
+    },
+    {
+     "kind": "holyExp",
+     "value": 2000
+    },
+    {
+     "kind": "befriended",
+     "value": 111
+    }
+   ]
+  },
+  {
+   "a": 233,
+   "b": 265,
+   "to": 338,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 28
+    },
+    {
+     "kind": "def",
+     "value": 195
+    },
+    {
+     "kind": "dragonExp",
+     "value": 2500
+    }
+   ]
+  },
+  {
+   "a": 234,
+   "b": 252,
+   "to": 321,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 35
+    },
+    {
+     "kind": "spi",
+     "value": 250
+    },
+    {
+     "kind": "darkExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 234,
+   "b": 137,
+   "to": 137,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 234,
+   "b": 141,
+   "to": 141,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 236,
+   "b": 243,
+   "to": 329,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 31
+    },
+    {
+     "kind": "def",
+     "value": 225
+    },
+    {
+     "kind": "beastExp",
+     "value": 6000
+    }
+   ]
+  },
+  {
+   "a": 236,
+   "b": 261,
+   "to": 365,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "atk",
+     "value": 195
+    },
+    {
+     "kind": "machineExp",
+     "value": 3100
+    }
+   ]
+  },
+  {
+   "a": 236,
+   "b": 70,
+   "to": 139,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 236,
+   "b": 84,
+   "to": 151,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 237,
+   "b": 252,
+   "to": 299,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "def",
+     "value": 170
+    },
+    {
+     "kind": "spi",
+     "value": 160
+    }
+   ]
+  },
+  {
+   "a": 237,
+   "b": 109,
+   "to": 109,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 237,
+   "b": 108,
+   "to": 108,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 237,
+   "b": 76,
+   "to": 118,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 238,
+   "b": 242,
+   "to": 361,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "def",
+     "value": 200
+    },
+    {
+     "kind": "dragonExp",
+     "value": 3100
+    }
+   ]
+  },
+  {
+   "a": 238,
+   "b": 265,
+   "to": 361,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "def",
+     "value": 200
+    },
+    {
+     "kind": "dragonExp",
+     "value": 3100
+    }
+   ]
+  },
+  {
+   "a": 238,
+   "b": 131,
+   "to": 131,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 238,
+   "b": 66,
+   "to": 149,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    },
+    {
+     "kind": "befriended",
+     "value": 149
+    }
+   ]
+  },
+  {
+   "a": 239,
+   "b": 240,
+   "to": 306,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 33
+    },
+    {
+     "kind": "spi",
+     "value": 200
+    },
+    {
+     "kind": "darkExp",
+     "value": 3800
+    }
+   ]
+  },
+  {
+   "a": 242,
+   "b": 245,
+   "to": 343,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 28
+    },
+    {
+     "kind": "atk",
+     "value": 190
+    },
+    {
+     "kind": "aquanExp",
+     "value": 3600
+    }
+   ]
+  },
+  {
+   "a": 242,
+   "b": 265,
+   "to": 361,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 32
+    },
+    {
+     "kind": "def",
+     "value": 200
+    },
+    {
+     "kind": "dragonExp",
+     "value": 3100
+    }
+   ]
+  },
+  {
+   "a": 243,
+   "b": 74,
+   "to": 115,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 243,
+   "b": 125,
+   "to": 125,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 244,
+   "b": 267,
+   "to": 294,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 29
+    },
+    {
+     "kind": "spi",
+     "value": 155
+    },
+    {
+     "kind": "beastExp",
+     "value": 3200
+    }
+   ]
+  },
+  {
+   "a": 245,
+   "b": 266,
+   "to": 308,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "spd",
+     "value": 210
+    },
+    {
+     "kind": "beastExp",
+     "value": 4000
+    }
+   ]
+  },
+  {
+   "a": 246,
+   "b": 111,
+   "to": 111,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 246,
+   "b": 68,
+   "to": 135,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 247,
+   "b": 141,
+   "to": 141,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 247,
+   "b": 130,
+   "to": 130,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 249,
+   "b": 85,
+   "to": 153,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 249,
+   "b": 69,
+   "to": 144,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    },
+    {
+     "kind": "befriended",
+     "value": 144
+    }
+   ]
+  },
+  {
+   "a": 251,
+   "b": 254,
+   "to": 304,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 26
+    },
+    {
+     "kind": "spi",
+     "value": 150
+    },
+    {
+     "kind": "aquanExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 251,
+   "b": 260,
+   "to": 369,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "atk",
+     "value": 210
+    },
+    {
+     "kind": "darkExp",
+     "value": 3800
+    }
+   ]
+  },
+  {
+   "a": 251,
+   "b": 84,
+   "to": 155,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 251,
+   "b": 68,
+   "to": 135,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 253,
+   "b": 254,
+   "to": 300,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "def",
+     "value": 170
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 3500
+    }
+   ]
+  },
+  {
+   "a": 253,
+   "b": 273,
+   "to": 300,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "def",
+     "value": 170
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 3500
+    }
+   ]
+  },
+  {
+   "a": 254,
+   "b": 273,
+   "to": 300,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 30
+    },
+    {
+     "kind": "def",
+     "value": 170
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 3500
+    }
+   ]
+  },
+  {
+   "a": 255,
+   "b": 263,
+   "to": 363,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "machineExp",
+     "value": 3000
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 4000
+    }
+   ]
+  },
+  {
+   "a": 255,
+   "b": 264,
+   "to": 366,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "machineExp",
+     "value": 5500
+    },
+    {
+     "kind": "befriended",
+     "value": 345
+    }
+   ]
+  },
+  {
+   "a": 257,
+   "b": 258,
+   "to": 358,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 35
+    },
+    {
+     "kind": "atk",
+     "value": 220
+    },
+    {
+     "kind": "spi",
+     "value": 230
+    }
+   ]
+  },
+  {
+   "a": 257,
+   "b": 268,
+   "to": 341,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "atk",
+     "value": 230
+    },
+    {
+     "kind": "holyExp",
+     "value": 7200
+    }
+   ]
+  },
+  {
+   "a": 257,
+   "b": 117,
+   "to": 117,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 257,
+   "b": 70,
+   "to": 136,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 258,
+   "b": 276,
+   "to": 331,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 27
+    },
+    {
+     "kind": "spi",
+     "value": 175
+    },
+    {
+     "kind": "spd",
+     "value": 155
+    }
+   ]
+  },
+  {
+   "a": 258,
+   "b": 69,
+   "to": 124,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 258,
+   "b": 72,
+   "to": 128,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 259,
+   "b": 274,
+   "to": 373,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 35
+    },
+    {
+     "kind": "def",
+     "value": 220
+    },
+    {
+     "kind": "holyExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 261,
+   "b": 107,
+   "to": 107,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 261,
+   "b": 82,
+   "to": 150,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 263,
+   "b": 71,
+   "to": 122,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 263,
+   "b": 152,
+   "to": 152,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 265,
+   "b": 270,
+   "to": 291,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 37
+    },
+    {
+     "kind": "darkExp",
+     "value": 6500
+    },
+    {
+     "kind": "befriended",
+     "value": 291
+    }
+   ]
+  },
+  {
+   "a": 265,
+   "b": 108,
+   "to": 108,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 265,
+   "b": 66,
+   "to": 98,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 269,
+   "b": 79,
+   "to": 119,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 269,
+   "b": 72,
+   "to": 114,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 269,
+   "b": 154,
+   "to": 154,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 270,
+   "b": 277,
+   "to": 310,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 35
+    },
+    {
+     "kind": "atk",
+     "value": 215
+    },
+    {
+     "kind": "darkExp",
+     "value": 6000
+    }
+   ]
+  },
+  {
+   "a": 270,
+   "b": 85,
+   "to": 133,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 270,
+   "b": 71,
+   "to": 112,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 273,
+   "b": 76,
+   "to": 129,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 273,
+   "b": 72,
+   "to": 128,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 288,
+   "b": 365,
+   "to": 438,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 41
+    },
+    {
+     "kind": "atk",
+     "value": 260
+    },
+    {
+     "kind": "machineExp",
+     "value": 9100
+    }
+   ]
+  },
+  {
+   "a": 288,
+   "b": 321,
+   "to": 456,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 51
+    },
+    {
+     "kind": "darkExp",
+     "value": 12000
+    },
+    {
+     "kind": "beastExp",
+     "value": 8500
+    }
+   ]
+  },
+  {
+   "a": 288,
+   "b": 103,
+   "to": 267,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 288,
+   "b": 155,
+   "to": 203,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 288,
+   "b": 109,
+   "to": 187,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 289,
+   "b": 361,
+   "to": 453,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "darkExp",
+     "value": 10000
+    },
+    {
+     "kind": "machineExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 289,
+   "b": 364,
+   "to": 453,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "darkExp",
+     "value": 10000
+    },
+    {
+     "kind": "machineExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 289,
+   "b": 97,
+   "to": 208,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 289,
+   "b": 113,
+   "to": 262,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 290,
+   "b": 341,
+   "to": 405,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "holyExp",
+     "value": 7000
+    },
+    {
+     "kind": "aquanExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 290,
+   "b": 385,
+   "to": 424,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 58
+    },
+    {
+     "kind": "spi",
+     "value": 400
+    },
+    {
+     "kind": "holyExp",
+     "value": 25000
+    }
+   ]
+  },
+  {
+   "a": 290,
+   "b": 297,
+   "to": 420,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "def",
+     "value": 260
+    },
+    {
+     "kind": "spi",
+     "value": 250
+    }
+   ]
+  },
+  {
+   "a": 290,
+   "b": 329,
+   "to": 420,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "def",
+     "value": 260
+    },
+    {
+     "kind": "spi",
+     "value": 250
+    }
+   ]
+  },
+  {
+   "a": 290,
+   "b": 145,
+   "to": 210,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 290,
+   "b": 130,
+   "to": 243,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 290,
+   "b": 111,
+   "to": 200,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 290,
+   "b": 174,
+   "to": 174,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 291,
+   "b": 375,
+   "to": 466,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 53
+    },
+    {
+     "kind": "spi",
+     "value": 320
+    },
+    {
+     "kind": "darkExp",
+     "value": 18000
+    }
+   ]
+  },
+  {
+   "a": 291,
+   "b": 299,
+   "to": 467,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "darkExp",
+     "value": 5000
+    },
+    {
+     "kind": "beastExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 291,
+   "b": 309,
+   "to": 467,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "darkExp",
+     "value": 5000
+    },
+    {
+     "kind": "beastExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 291,
+   "b": 141,
+   "to": 270,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 291,
+   "b": 98,
+   "to": 169,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 291,
+   "b": 133,
+   "to": 265,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 292,
+   "b": 298,
+   "to": 413,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 47
+    },
+    {
+     "kind": "spd",
+     "value": 300
+    },
+    {
+     "kind": "beastExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 292,
+   "b": 359,
+   "to": 455,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "atk",
+     "value": 270
+    },
+    {
+     "kind": "machineExp",
+     "value": 9000
+    }
+   ]
+  },
+  {
+   "a": 292,
+   "b": 348,
+   "to": 455,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "atk",
+     "value": 270
+    },
+    {
+     "kind": "machineExp",
+     "value": 9000
+    }
+   ]
+  },
+  {
+   "a": 292,
+   "b": 136,
+   "to": 257,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 292,
+   "b": 128,
+   "to": 217,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 293,
+   "b": 341,
+   "to": 464,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "spi",
+     "value": 280
+    },
+    {
+     "kind": "machineExp",
+     "value": 14500
+    }
+   ]
+  },
+  {
+   "a": 294,
+   "b": 390,
+   "to": 459,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "atk",
+     "value": 250
+    },
+    {
+     "kind": "darkExp",
+     "value": 8500
+    }
+   ]
+  },
+  {
+   "a": 294,
+   "b": 109,
+   "to": 244,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "befriended",
+     "value": 244
+    }
+   ]
+  },
+  {
+   "a": 294,
+   "b": 152,
+   "to": 181,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 294,
+   "b": 103,
+   "to": 267,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 295,
+   "b": 342,
+   "to": 466,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 53
+    },
+    {
+     "kind": "spi",
+     "value": 320
+    },
+    {
+     "kind": "darkExp",
+     "value": 18000
+    }
+   ]
+  },
+  {
+   "a": 295,
+   "b": 364,
+   "to": 414,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "atk",
+     "value": 300
+    },
+    {
+     "kind": "befriended",
+     "value": 462
+    }
+   ]
+  },
+  {
+   "a": 295,
+   "b": 349,
+   "to": 414,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "atk",
+     "value": 300
+    },
+    {
+     "kind": "befriended",
+     "value": 462
+    }
+   ]
+  },
+  {
+   "a": 295,
+   "b": 150,
+   "to": 253,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 295,
+   "b": 85,
+   "to": 222,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 296,
+   "b": 362,
+   "to": 448,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 41
+    },
+    {
+     "kind": "atk",
+     "value": 290
+    },
+    {
+     "kind": "machineExp",
+     "value": 8000
+    }
+   ]
+  },
+  {
+   "a": 296,
+   "b": 332,
+   "to": 448,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 41
+    },
+    {
+     "kind": "atk",
+     "value": 290
+    },
+    {
+     "kind": "machineExp",
+     "value": 8000
+    }
+   ]
+  },
+  {
+   "a": 296,
+   "b": 363,
+   "to": 444,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "spi",
+     "value": 240
+    },
+    {
+     "kind": "holyExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 296,
+   "b": 354,
+   "to": 444,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "spi",
+     "value": 240
+    },
+    {
+     "kind": "holyExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 296,
+   "b": 121,
+   "to": 214,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 296,
+   "b": 150,
+   "to": 253,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 297,
+   "b": 329,
+   "to": 420,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "def",
+     "value": 260
+    },
+    {
+     "kind": "spi",
+     "value": 250
+    }
+   ]
+  },
+  {
+   "a": 297,
+   "b": 126,
+   "to": 263,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 297,
+   "b": 106,
+   "to": 233,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 298,
+   "b": 373,
+   "to": 476,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 61
+    },
+    {
+     "kind": "holyExp",
+     "value": 41000
+    },
+    {
+     "kind": "befriended",
+     "value": 476
+    }
+   ]
+  },
+  {
+   "a": 298,
+   "b": 101,
+   "to": 231,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 298,
+   "b": 108,
+   "to": 220,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 298,
+   "b": 103,
+   "to": 176,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 298,
+   "b": 143,
+   "to": 183,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 299,
+   "b": 309,
+   "to": 467,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "darkExp",
+     "value": 5000
+    },
+    {
+     "kind": "beastExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 299,
+   "b": 383,
+   "to": 450,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 49
+    },
+    {
+     "kind": "atk",
+     "value": 305
+    },
+    {
+     "kind": "speciesExp",
+     "value": 47000
+    }
+   ]
+  },
+  {
+   "a": 299,
+   "b": 150,
+   "to": 252,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 299,
+   "b": 146,
+   "to": 237,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 299,
+   "b": 76,
+   "to": 232,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 300,
+   "b": 314,
+   "to": 402,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 61
+    },
+    {
+     "kind": "def",
+     "value": 330
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 32000
+    }
+   ]
+  },
+  {
+   "a": 300,
+   "b": 150,
+   "to": 253,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 300,
+   "b": 107,
+   "to": 254,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 300,
+   "b": 112,
+   "to": 273,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 301,
+   "b": 348,
+   "to": 404,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 41
+    },
+    {
+     "kind": "def",
+     "value": 240
+    },
+    {
+     "kind": "beastExp",
+     "value": 8000
+    }
+   ]
+  },
+  {
+   "a": 301,
+   "b": 345,
+   "to": 482,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 45
+    },
+    {
+     "kind": "apt",
+     "value": 50
+    },
+    {
+     "kind": "machineExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 301,
+   "b": 131,
+   "to": 242,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 301,
+   "b": 114,
+   "to": 205,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 302,
+   "b": 339,
+   "to": 463,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "spd",
+     "value": 280
+    },
+    {
+     "kind": "holyExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 302,
+   "b": 347,
+   "to": 463,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "spd",
+     "value": 280
+    },
+    {
+     "kind": "holyExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 302,
+   "b": 354,
+   "to": 472,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 60
+    },
+    {
+     "kind": "holyExp",
+     "value": 22000
+    },
+    {
+     "kind": "dragonExp",
+     "value": 11000
+    }
+   ]
+  },
+  {
+   "a": 302,
+   "b": 313,
+   "to": 472,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 60
+    },
+    {
+     "kind": "holyExp",
+     "value": 22000
+    },
+    {
+     "kind": "dragonExp",
+     "value": 11000
+    }
+   ]
+  },
+  {
+   "a": 303,
+   "b": 371,
+   "to": 434,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "spi",
+     "value": 240
+    },
+    {
+     "kind": "aquanExp",
+     "value": 14000
+    }
+   ]
+  },
+  {
+   "a": 303,
+   "b": 343,
+   "to": 434,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "spi",
+     "value": 240
+    },
+    {
+     "kind": "aquanExp",
+     "value": 14000
+    }
+   ]
+  },
+  {
+   "a": 303,
+   "b": 389,
+   "to": 406,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 53
+    },
+    {
+     "kind": "machineExp",
+     "value": 17000
+    },
+    {
+     "kind": "aquanExp",
+     "value": 17000
+    }
+   ]
+  },
+  {
+   "a": 304,
+   "b": 330,
+   "to": 462,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "machineExp",
+     "value": 8000
+    },
+    {
+     "kind": "aquanExp",
+     "value": 6000
+    }
+   ]
+  },
+  {
+   "a": 304,
+   "b": 364,
+   "to": 462,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "machineExp",
+     "value": 8000
+    },
+    {
+     "kind": "aquanExp",
+     "value": 6000
+    }
+   ]
+  },
+  {
+   "a": 304,
+   "b": 334,
+   "to": 423,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "atk",
+     "value": 270
+    },
+    {
+     "kind": "darkExp",
+     "value": 13000
+    }
+   ]
+  },
+  {
+   "a": 304,
+   "b": 319,
+   "to": 468,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "atk",
+     "value": 280
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 13000
+    }
+   ]
+  },
+  {
+   "a": 304,
+   "b": 116,
+   "to": 251,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 304,
+   "b": 107,
+   "to": 254,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 305,
+   "b": 313,
+   "to": 405,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "holyExp",
+     "value": 7000
+    },
+    {
+     "kind": "aquanExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 305,
+   "b": 135,
+   "to": 238,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 305,
+   "b": 98,
+   "to": 223,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 305,
+   "b": 97,
+   "to": 172,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "befriended",
+     "value": 172
+    }
+   ]
+  },
+  {
+   "a": 306,
+   "b": 334,
+   "to": 415,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 60
+    },
+    {
+     "kind": "darkExp",
+     "value": 33333
+    },
+    {
+     "kind": "beastExp",
+     "value": 33333
+    }
+   ]
+  },
+  {
+   "a": 306,
+   "b": 239,
+   "to": 239,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 306,
+   "b": 102,
+   "to": 240,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 307,
+   "b": 373,
+   "to": 498,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 60
+    },
+    {
+     "kind": "atk",
+     "value": 400
+    },
+    {
+     "kind": "spd",
+     "value": 400
+    }
+   ]
+  },
+  {
+   "a": 307,
+   "b": 147,
+   "to": 229,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 307,
+   "b": 103,
+   "to": 267,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 308,
+   "b": 344,
+   "to": 465,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 45
+    },
+    {
+     "kind": "def",
+     "value": 250
+    },
+    {
+     "kind": "spi",
+     "value": 250
+    }
+   ]
+  },
+  {
+   "a": 308,
+   "b": 127,
+   "to": 266,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 308,
+   "b": 130,
+   "to": 245,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 309,
+   "b": 310,
+   "to": 408,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 63
+    },
+    {
+     "kind": "darkExp",
+     "value": 44000
+    },
+    {
+     "kind": "befriended",
+     "value": 408
+    }
+   ]
+  },
+  {
+   "a": 309,
+   "b": 355,
+   "to": 436,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 68
+    },
+    {
+     "kind": "spi",
+     "value": 470
+    },
+    {
+     "kind": "partyDigimon",
+     "value": 321
+    }
+   ]
+  },
+  {
+   "a": 309,
+   "b": 141,
+   "to": 180,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 309,
+   "b": 147,
+   "to": 229,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 310,
+   "b": 312,
+   "to": 492,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 52
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 22000
+    },
+    {
+     "kind": "befriended",
+     "value": 411
+    }
+   ]
+  },
+  {
+   "a": 310,
+   "b": 141,
+   "to": 270,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 310,
+   "b": 125,
+   "to": 182,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 310,
+   "b": 157,
+   "to": 277,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 311,
+   "b": 333,
+   "to": 409,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "holyExp",
+     "value": 8000
+    },
+    {
+     "kind": "birdExp",
+     "value": 8000
+    }
+   ]
+  },
+  {
+   "a": 311,
+   "b": 312,
+   "to": 445,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 52
+    },
+    {
+     "kind": "spi",
+     "value": 290
+    },
+    {
+     "kind": "holyExp",
+     "value": 15000
+    }
+   ]
+  },
+  {
+   "a": 311,
+   "b": 105,
+   "to": 249,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 311,
+   "b": 117,
+   "to": 202,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 312,
+   "b": 330,
+   "to": 484,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 59
+    },
+    {
+     "kind": "spi",
+     "value": 330
+    },
+    {
+     "kind": "darkExp",
+     "value": 30000
+    }
+   ]
+  },
+  {
+   "a": 312,
+   "b": 239,
+   "to": 239,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 312,
+   "b": 125,
+   "to": 212,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 313,
+   "b": 356,
+   "to": 411,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "atk",
+     "value": 240
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 14000
+    }
+   ]
+  },
+  {
+   "a": 313,
+   "b": 354,
+   "to": 472,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 60
+    },
+    {
+     "kind": "holyExp",
+     "value": 22000
+    },
+    {
+     "kind": "dragonExp",
+     "value": 11000
+    }
+   ]
+  },
+  {
+   "a": 314,
+   "b": 373,
+   "to": 426,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 54
+    },
+    {
+     "kind": "holyExp",
+     "value": 14500
+    },
+    {
+     "kind": "befriended",
+     "value": 475
+    }
+   ]
+  },
+  {
+   "a": 314,
+   "b": 101,
+   "to": 231,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 314,
+   "b": 148,
+   "to": 274,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 314,
+   "b": 116,
+   "to": 193,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 315,
+   "b": 386,
+   "to": 469,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 45
+    },
+    {
+     "kind": "holyExp",
+     "value": 7500
+    },
+    {
+     "kind": "darkExp",
+     "value": 7500
+    }
+   ]
+  },
+  {
+   "a": 315,
+   "b": 142,
+   "to": 211,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 315,
+   "b": 154,
+   "to": 261,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 316,
+   "b": 317,
+   "to": 457,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 58
+    },
+    {
+     "kind": "holyExp",
+     "value": 55000
+    },
+    {
+     "kind": "befriended",
+     "value": 172
+    }
+   ]
+  },
+  {
+   "a": 316,
+   "b": 382,
+   "to": 481,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 45
+    },
+    {
+     "kind": "spi",
+     "value": 220
+    },
+    {
+     "kind": "machineExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 316,
+   "b": 320,
+   "to": 481,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 45
+    },
+    {
+     "kind": "spi",
+     "value": 220
+    },
+    {
+     "kind": "machineExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 316,
+   "b": 97,
+   "to": 208,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 316,
+   "b": 126,
+   "to": 179,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 317,
+   "b": 335,
+   "to": 471,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 61
+    },
+    {
+     "kind": "spi",
+     "value": 400
+    },
+    {
+     "kind": "holyExp",
+     "value": 45000
+    }
+   ]
+  },
+  {
+   "a": 317,
+   "b": 384,
+   "to": 471,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 61
+    },
+    {
+     "kind": "spi",
+     "value": 400
+    },
+    {
+     "kind": "holyExp",
+     "value": 45000
+    }
+   ]
+  },
+  {
+   "a": 317,
+   "b": 145,
+   "to": 210,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 317,
+   "b": 152,
+   "to": 260,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 318,
+   "b": 99,
+   "to": 192,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 318,
+   "b": 116,
+   "to": 193,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 319,
+   "b": 357,
+   "to": 441,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "spd",
+     "value": 270
+    },
+    {
+     "kind": "darkExp",
+     "value": 11000
+    }
+   ]
+  },
+  {
+   "a": 319,
+   "b": 99,
+   "to": 192,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 319,
+   "b": 116,
+   "to": 193,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 320,
+   "b": 382,
+   "to": 481,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 45
+    },
+    {
+     "kind": "spi",
+     "value": 220
+    },
+    {
+     "kind": "machineExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 320,
+   "b": 121,
+   "to": 214,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 320,
+   "b": 122,
+   "to": 189,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 321,
+   "b": 367,
+   "to": 446,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 43
+    },
+    {
+     "kind": "darkExp",
+     "value": 6500
+    },
+    {
+     "kind": "machineExp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "a": 321,
+   "b": 369,
+   "to": 407,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "befriended",
+     "value": 407
+    },
+    {
+     "kind": "befriended",
+     "value": 410
+    }
+   ]
+  },
+  {
+   "a": 321,
+   "b": 327,
+   "to": 407,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "befriended",
+     "value": 407
+    },
+    {
+     "kind": "befriended",
+     "value": 410
+    }
+   ]
+  },
+  {
+   "a": 321,
+   "b": 150,
+   "to": 252,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 321,
+   "b": 120,
+   "to": 234,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 322,
+   "b": 356,
+   "to": 451,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 62
+    },
+    {
+     "kind": "atk",
+     "value": 370
+    },
+    {
+     "kind": "befriended",
+     "value": 122
+    }
+   ]
+  },
+  {
+   "a": 322,
+   "b": 141,
+   "to": 180,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 322,
+   "b": 114,
+   "to": 205,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 322,
+   "b": 129,
+   "to": 235,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 323,
+   "b": 85,
+   "to": 222,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 323,
+   "b": 153,
+   "to": 221,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 324,
+   "b": 328,
+   "to": 421,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 61
+    },
+    {
+     "kind": "holyExp",
+     "value": 50000
+    },
+    {
+     "kind": "befriended",
+     "value": 421
+    }
+   ]
+  },
+  {
+   "a": 324,
+   "b": 143,
+   "to": 224,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 324,
+   "b": 114,
+   "to": 191,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 325,
+   "b": 376,
+   "to": 469,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 45
+    },
+    {
+     "kind": "holyExp",
+     "value": 7500
+    },
+    {
+     "kind": "darkExp",
+     "value": 7500
+    }
+   ]
+  },
+  {
+   "a": 325,
+   "b": 331,
+   "to": 460,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 43
+    },
+    {
+     "kind": "spi",
+     "value": 270
+    },
+    {
+     "kind": "holyExp",
+     "value": 7700
+    }
+   ]
+  },
+  {
+   "a": 325,
+   "b": 340,
+   "to": 440,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 59
+    },
+    {
+     "kind": "spi",
+     "value": 400
+    },
+    {
+     "kind": "befriended",
+     "value": 302
+    }
+   ]
+  },
+  {
+   "a": 326,
+   "b": 392,
+   "to": 421,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 61
+    },
+    {
+     "kind": "holyExp",
+     "value": 50000
+    },
+    {
+     "kind": "befriended",
+     "value": 421
+    }
+   ]
+  },
+  {
+   "a": 326,
+   "b": 105,
+   "to": 194,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 326,
+   "b": 213,
+   "to": 213,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 327,
+   "b": 369,
+   "to": 407,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "befriended",
+     "value": 407
+    },
+    {
+     "kind": "befriended",
+     "value": 410
+    }
+   ]
+  },
+  {
+   "a": 327,
+   "b": 430,
+   "to": 435,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 81
+    },
+    {
+     "kind": "def",
+     "value": 480
+    },
+    {
+     "kind": "partyDigimon",
+     "value": 73
+    }
+   ]
+  },
+  {
+   "a": 329,
+   "b": 372,
+   "to": 452,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 64
+    },
+    {
+     "kind": "atk",
+     "value": 420
+    },
+    {
+     "kind": "beastExp",
+     "value": 50000
+    }
+   ]
+  },
+  {
+   "a": 329,
+   "b": 358,
+   "to": 443,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "atk",
+     "value": 240
+    },
+    {
+     "kind": "holyExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 329,
+   "b": 130,
+   "to": 243,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 329,
+   "b": 108,
+   "to": 236,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "befriended",
+     "value": 236
+    }
+   ]
+  },
+  {
+   "a": 330,
+   "b": 364,
+   "to": 462,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "machineExp",
+     "value": 8000
+    },
+    {
+     "kind": "aquanExp",
+     "value": 6000
+    }
+   ]
+  },
+  {
+   "a": 330,
+   "b": 102,
+   "to": 240,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 330,
+   "b": 122,
+   "to": 201,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 331,
+   "b": 388,
+   "to": 480,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "machineExp",
+     "value": 9000
+    },
+    {
+     "kind": "befriended",
+     "value": 124
+    }
+   ]
+  },
+  {
+   "a": 331,
+   "b": 378,
+   "to": 445,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 52
+    },
+    {
+     "kind": "spi",
+     "value": 290
+    },
+    {
+     "kind": "holyExp",
+     "value": 15000
+    }
+   ]
+  },
+  {
+   "a": 331,
+   "b": 151,
+   "to": 258,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 331,
+   "b": 103,
+   "to": 176,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 331,
+   "b": 156,
+   "to": 276,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 332,
+   "b": 362,
+   "to": 448,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 41
+    },
+    {
+     "kind": "atk",
+     "value": 290
+    },
+    {
+     "kind": "machineExp",
+     "value": 8000
+    }
+   ]
+  },
+  {
+   "a": 332,
+   "b": 357,
+   "to": 429,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 47
+    },
+    {
+     "kind": "holyExp",
+     "value": 14000
+    },
+    {
+     "kind": "befriended",
+     "value": 460
+    }
+   ]
+  },
+  {
+   "a": 332,
+   "b": 145,
+   "to": 226,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 332,
+   "b": 116,
+   "to": 251,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 333,
+   "b": 340,
+   "to": 485,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 63
+    },
+    {
+     "kind": "holyExp",
+     "value": 18000
+    },
+    {
+     "kind": "birdExp",
+     "value": 24000
+    }
+   ]
+  },
+  {
+   "a": 333,
+   "b": 125,
+   "to": 182,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 333,
+   "b": 134,
+   "to": 216,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 335,
+   "b": 346,
+   "to": 433,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 41
+    },
+    {
+     "kind": "atk",
+     "value": 250
+    },
+    {
+     "kind": "beastExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 335,
+   "b": 384,
+   "to": 471,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 61
+    },
+    {
+     "kind": "spi",
+     "value": 400
+    },
+    {
+     "kind": "holyExp",
+     "value": 45000
+    }
+   ]
+  },
+  {
+   "a": 335,
+   "b": 101,
+   "to": 231,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 335,
+   "b": 76,
+   "to": 232,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 335,
+   "b": 98,
+   "to": 169,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 335,
+   "b": 103,
+   "to": 176,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 336,
+   "b": 392,
+   "to": 465,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 45
+    },
+    {
+     "kind": "def",
+     "value": 250
+    },
+    {
+     "kind": "spi",
+     "value": 250
+    }
+   ]
+  },
+  {
+   "a": 336,
+   "b": 390,
+   "to": 432,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 40
+    },
+    {
+     "kind": "atk",
+     "value": 220
+    },
+    {
+     "kind": "aquanExp",
+     "value": 8400
+    }
+   ]
+  },
+  {
+   "a": 336,
+   "b": 377,
+   "to": 431,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 58
+    },
+    {
+     "kind": "spi",
+     "value": 390
+    },
+    {
+     "kind": "aquanExp",
+     "value": 41000
+    }
+   ]
+  },
+  {
+   "a": 336,
+   "b": 146,
+   "to": 228,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 336,
+   "b": 130,
+   "to": 245,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 337,
+   "b": 414,
+   "to": 473,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 55
+    },
+    {
+     "kind": "atk",
+     "value": 320
+    },
+    {
+     "kind": "darkExp",
+     "value": 27000
+    }
+   ]
+  },
+  {
+   "a": 337,
+   "b": 107,
+   "to": 175,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 337,
+   "b": 112,
+   "to": 171,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 338,
+   "b": 368,
+   "to": 437,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 55
+    },
+    {
+     "kind": "dragonExp",
+     "value": 16000
+    },
+    {
+     "kind": "befriended",
+     "value": 437
+    }
+   ]
+  },
+  {
+   "a": 338,
+   "b": 126,
+   "to": 219,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 338,
+   "b": 118,
+   "to": 195,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 338,
+   "b": 106,
+   "to": 233,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 338,
+   "b": 133,
+   "to": 265,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 339,
+   "b": 347,
+   "to": 463,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "spd",
+     "value": 280
+    },
+    {
+     "kind": "holyExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 339,
+   "b": 134,
+   "to": 225,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 339,
+   "b": 139,
+   "to": 250,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 340,
+   "b": 115,
+   "to": 188,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 340,
+   "b": 117,
+   "to": 202,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 341,
+   "b": 384,
+   "to": 470,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 73
+    },
+    {
+     "kind": "spi",
+     "value": 460
+    },
+    {
+     "kind": "speciesExp",
+     "value": 88888
+    }
+   ]
+  },
+  {
+   "a": 341,
+   "b": 136,
+   "to": 257,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 341,
+   "b": 113,
+   "to": 268,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 342,
+   "b": 430,
+   "to": 461,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 61
+    },
+    {
+     "kind": "atk",
+     "value": 360
+    },
+    {
+     "kind": "darkExp",
+     "value": 25000
+    }
+   ]
+  },
+  {
+   "a": 342,
+   "b": 355,
+   "to": 475,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "darkExp",
+     "value": 6000
+    },
+    {
+     "kind": "befriended",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "a": 342,
+   "b": 97,
+   "to": 208,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 342,
+   "b": 133,
+   "to": 215,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 343,
+   "b": 371,
+   "to": 434,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "spi",
+     "value": 240
+    },
+    {
+     "kind": "aquanExp",
+     "value": 14000
+    }
+   ]
+  },
+  {
+   "a": 343,
+   "b": 376,
+   "to": 403,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 52
+    },
+    {
+     "kind": "atk",
+     "value": 320
+    },
+    {
+     "kind": "beastExp",
+     "value": 16000
+    }
+   ]
+  },
+  {
+   "a": 343,
+   "b": 130,
+   "to": 245,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 343,
+   "b": 131,
+   "to": 242,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 343,
+   "b": 126,
+   "to": 179,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 343,
+   "b": 143,
+   "to": 183,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 344,
+   "b": 349,
+   "to": 406,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 53
+    },
+    {
+     "kind": "machineExp",
+     "value": 17000
+    },
+    {
+     "kind": "aquanExp",
+     "value": 17000
+    }
+   ]
+  },
+  {
+   "a": 344,
+   "b": 132,
+   "to": 173,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 344,
+   "b": 131,
+   "to": 241,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 345,
+   "b": 348,
+   "to": 401,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 43
+    },
+    {
+     "kind": "def",
+     "value": 250
+    },
+    {
+     "kind": "holyExp",
+     "value": 9800
+    }
+   ]
+  },
+  {
+   "a": 345,
+   "b": 362,
+   "to": 439,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 41
+    },
+    {
+     "kind": "spi",
+     "value": 250
+    },
+    {
+     "kind": "machineExp",
+     "value": 8100
+    }
+   ]
+  },
+  {
+   "a": 345,
+   "b": 136,
+   "to": 178,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 345,
+   "b": 138,
+   "to": 227,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 346,
+   "b": 367,
+   "to": 423,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "atk",
+     "value": 270
+    },
+    {
+     "kind": "darkExp",
+     "value": 13000
+    }
+   ]
+  },
+  {
+   "a": 347,
+   "b": 389,
+   "to": 449,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "def",
+     "value": 300
+    },
+    {
+     "kind": "holyExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 347,
+   "b": 392,
+   "to": 449,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "def",
+     "value": 300
+    },
+    {
+     "kind": "holyExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 348,
+   "b": 359,
+   "to": 455,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "atk",
+     "value": 270
+    },
+    {
+     "kind": "machineExp",
+     "value": 9000
+    }
+   ]
+  },
+  {
+   "a": 348,
+   "b": 108,
+   "to": 264,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 348,
+   "b": 128,
+   "to": 217,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 349,
+   "b": 364,
+   "to": 414,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "atk",
+     "value": 300
+    },
+    {
+     "kind": "befriended",
+     "value": 462
+    }
+   ]
+  },
+  {
+   "a": 349,
+   "b": 474,
+   "to": 458,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 77
+    },
+    {
+     "kind": "atk",
+     "value": 450
+    },
+    {
+     "kind": "darkExp",
+     "value": 70000
+    }
+   ]
+  },
+  {
+   "a": 349,
+   "b": 153,
+   "to": 221,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 349,
+   "b": 107,
+   "to": 254,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 350,
+   "b": 375,
+   "to": 417,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 52
+    },
+    {
+     "kind": "dragonExp",
+     "value": 19000
+    },
+    {
+     "kind": "befriended",
+     "value": 417
+    }
+   ]
+  },
+  {
+   "a": 350,
+   "b": 85,
+   "to": 222,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 350,
+   "b": 113,
+   "to": 268,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 351,
+   "b": 127,
+   "to": 206,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 351,
+   "b": 114,
+   "to": 191,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 353,
+   "b": 213,
+   "to": 213,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 353,
+   "b": 111,
+   "to": 200,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 354,
+   "b": 363,
+   "to": 444,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 44
+    },
+    {
+     "kind": "spi",
+     "value": 240
+    },
+    {
+     "kind": "holyExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 354,
+   "b": 139,
+   "to": 256,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 354,
+   "b": 136,
+   "to": 178,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 356,
+   "b": 129,
+   "to": 235,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 356,
+   "b": 122,
+   "to": 201,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 357,
+   "b": 365,
+   "to": 441,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "spd",
+     "value": 270
+    },
+    {
+     "kind": "darkExp",
+     "value": 11000
+    }
+   ]
+  },
+  {
+   "a": 358,
+   "b": 359,
+   "to": 410,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "machineExp",
+     "value": 17500
+    },
+    {
+     "kind": "befriended",
+     "value": 414
+    }
+   ]
+  },
+  {
+   "a": 358,
+   "b": 388,
+   "to": 410,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "machineExp",
+     "value": 17500
+    },
+    {
+     "kind": "befriended",
+     "value": 414
+    }
+   ]
+  },
+  {
+   "a": 358,
+   "b": 136,
+   "to": 257,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 358,
+   "b": 151,
+   "to": 258,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 359,
+   "b": 388,
+   "to": 410,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 50
+    },
+    {
+     "kind": "machineExp",
+     "value": 17500
+    },
+    {
+     "kind": "befriended",
+     "value": 414
+    }
+   ]
+  },
+  {
+   "a": 359,
+   "b": 155,
+   "to": 203,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 359,
+   "b": 174,
+   "to": 174,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 359,
+   "b": 128,
+   "to": 217,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 360,
+   "b": 104,
+   "to": 177,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 360,
+   "b": 112,
+   "to": 171,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 361,
+   "b": 383,
+   "to": 412,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 47
+    },
+    {
+     "kind": "atk",
+     "value": 300
+    },
+    {
+     "kind": "dragonExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 361,
+   "b": 374,
+   "to": 447,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "atk",
+     "value": 295
+    },
+    {
+     "kind": "machineExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 361,
+   "b": 368,
+   "to": 447,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 42
+    },
+    {
+     "kind": "atk",
+     "value": 295
+    },
+    {
+     "kind": "machineExp",
+     "value": 10000
+    }
+   ]
+  },
+  {
+   "a": 361,
+   "b": 364,
+   "to": 453,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "darkExp",
+     "value": 10000
+    },
+    {
+     "kind": "machineExp",
+     "value": 5000
+    }
+   ]
+  },
+  {
+   "a": 361,
+   "b": 135,
+   "to": 238,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 361,
+   "b": 131,
+   "to": 242,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 361,
+   "b": 133,
+   "to": 265,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 362,
+   "b": 380,
+   "to": 422,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 45
+    },
+    {
+     "kind": "spi",
+     "value": 290
+    },
+    {
+     "kind": "machineExp",
+     "value": 12000
+    }
+   ]
+  },
+  {
+   "a": 362,
+   "b": 151,
+   "to": 258,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 362,
+   "b": 155,
+   "to": 184,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 363,
+   "b": 138,
+   "to": 255,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 363,
+   "b": 126,
+   "to": 263,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 364,
+   "b": 100,
+   "to": 170,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 364,
+   "b": 113,
+   "to": 262,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 364,
+   "b": 140,
+   "to": 168,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 365,
+   "b": 108,
+   "to": 236,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "befriended",
+     "value": 236
+    }
+   ]
+  },
+  {
+   "a": 365,
+   "b": 154,
+   "to": 261,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 366,
+   "b": 387,
+   "to": 479,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "atk",
+     "value": 300
+    },
+    {
+     "kind": "machineExp",
+     "value": 9000
+    }
+   ]
+  },
+  {
+   "a": 366,
+   "b": 385,
+   "to": 428,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 45
+    },
+    {
+     "kind": "holyExp",
+     "value": 7000
+    },
+    {
+     "kind": "machineExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 366,
+   "b": 136,
+   "to": 178,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 366,
+   "b": 138,
+   "to": 255,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 366,
+   "b": 108,
+   "to": 264,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 366,
+   "b": 140,
+   "to": 168,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 367,
+   "b": 137,
+   "to": 185,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 367,
+   "b": 100,
+   "to": 170,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 368,
+   "b": 98,
+   "to": 223,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 368,
+   "b": 118,
+   "to": 195,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 368,
+   "b": 76,
+   "to": 232,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "a": 369,
+   "b": 116,
+   "to": 251,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 369,
+   "b": 152,
+   "to": 260,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 370,
+   "b": 120,
+   "to": 269,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 370,
+   "b": 97,
+   "to": 204,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 370,
+   "b": 126,
+   "to": 219,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 371,
+   "b": 97,
+   "to": 172,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "befriended",
+     "value": 172
+    }
+   ]
+  },
+  {
+   "a": 371,
+   "b": 100,
+   "to": 170,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 372,
+   "b": 448,
+   "to": 499,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 72
+    },
+    {
+     "kind": "spd",
+     "value": 445
+    },
+    {
+     "kind": "holyExp",
+     "value": 60000
+    }
+   ]
+  },
+  {
+   "a": 372,
+   "b": 129,
+   "to": 235,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 372,
+   "b": 126,
+   "to": 219,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 373,
+   "b": 97,
+   "to": 204,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 373,
+   "b": 148,
+   "to": 274,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 373,
+   "b": 128,
+   "to": 259,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 374,
+   "b": 174,
+   "to": 174,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 374,
+   "b": 109,
+   "to": 244,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "befriended",
+     "value": 244
+    }
+   ]
+  },
+  {
+   "a": 374,
+   "b": 132,
+   "to": 173,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 377,
+   "b": 137,
+   "to": 247,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 377,
+   "b": 129,
+   "to": 209,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "befriended",
+     "value": 209
+    }
+   ]
+  },
+  {
+   "a": 377,
+   "b": 121,
+   "to": 214,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 378,
+   "b": 386,
+   "to": 470,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 73
+    },
+    {
+     "kind": "spi",
+     "value": 460
+    },
+    {
+     "kind": "speciesExp",
+     "value": 88888
+    }
+   ]
+  },
+  {
+   "a": 379,
+   "b": 380,
+   "to": 442,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 45
+    },
+    {
+     "kind": "darkExp",
+     "value": 7000
+    },
+    {
+     "kind": "beastExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 379,
+   "b": 122,
+   "to": 189,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 379,
+   "b": 114,
+   "to": 205,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 381,
+   "b": 387,
+   "to": 457,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 58
+    },
+    {
+     "kind": "holyExp",
+     "value": 55000
+    },
+    {
+     "kind": "befriended",
+     "value": 172
+    }
+   ]
+  },
+  {
+   "a": 389,
+   "b": 392,
+   "to": 449,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 46
+    },
+    {
+     "kind": "def",
+     "value": 300
+    },
+    {
+     "kind": "holyExp",
+     "value": 7000
+    }
+   ]
+  },
+  {
+   "a": 391,
+   "b": 139,
+   "to": 256,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 391,
+   "b": 112,
+   "to": 171,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 392,
+   "b": 104,
+   "to": 177,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 392,
+   "b": 118,
+   "to": 195,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "a": 401,
+   "b": 261,
+   "to": 345,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 401,
+   "b": 220,
+   "to": 348,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 402,
+   "b": 175,
+   "to": 314,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 402,
+   "b": 184,
+   "to": 300,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 403,
+   "b": 218,
+   "to": 343,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 403,
+   "b": 188,
+   "to": 376,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "unknown20",
+     "value": 295
+    }
+   ]
+  },
+  {
+   "a": 404,
+   "b": 187,
+   "to": 301,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 404,
+   "b": 220,
+   "to": 348,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 405,
+   "b": 206,
+   "to": 290,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 405,
+   "b": 210,
+   "to": 341,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 405,
+   "b": 190,
+   "to": 313,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 405,
+   "b": 173,
+   "to": 305,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 406,
+   "b": 344,
+   "to": 344,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 406,
+   "b": 270,
+   "to": 349,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 406,
+   "b": 188,
+   "to": 303,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "unknown20",
+     "value": 292
+    }
+   ]
+  },
+  {
+   "a": 406,
+   "b": 118,
+   "to": 389,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 296
+    }
+   ]
+  },
+  {
+   "a": 407,
+   "b": 414,
+   "to": 454,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 70
+    },
+    {
+     "kind": "darkExp",
+     "value": 44444
+    },
+    {
+     "kind": "befriended",
+     "value": 407
+    }
+   ]
+  },
+  {
+   "a": 407,
+   "b": 180,
+   "to": 369,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 407,
+   "b": 199,
+   "to": 327,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 407,
+   "b": 271,
+   "to": 321,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 408,
+   "b": 171,
+   "to": 309,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 408,
+   "b": 201,
+   "to": 310,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 409,
+   "b": 225,
+   "to": 333,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 333
+    }
+   ]
+  },
+  {
+   "a": 409,
+   "b": 194,
+   "to": 311,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 410,
+   "b": 462,
+   "to": 454,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 70
+    },
+    {
+     "kind": "darkExp",
+     "value": 44444
+    },
+    {
+     "kind": "befriended",
+     "value": 407
+    }
+   ]
+  },
+  {
+   "a": 410,
+   "b": 181,
+   "to": 359,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 410,
+   "b": 250,
+   "to": 358,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 410,
+   "b": 117,
+   "to": 388,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 291
+    }
+   ]
+  },
+  {
+   "a": 411,
+   "b": 440,
+   "to": 496,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 64
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 41000
+    }
+   ]
+  },
+  {
+   "a": 411,
+   "b": 444,
+   "to": 496,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 64
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "insectPlantExp",
+     "value": 41000
+    }
+   ]
+  },
+  {
+   "a": 411,
+   "b": 190,
+   "to": 313,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 411,
+   "b": 229,
+   "to": 356,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 412,
+   "b": 413,
+   "to": 416,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 65
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "spd",
+     "value": 415
+    }
+   ]
+  },
+  {
+   "a": 412,
+   "b": 268,
+   "to": 361,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 412,
+   "b": 99,
+   "to": 383,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 295
+    }
+   ]
+  },
+  {
+   "a": 413,
+   "b": 266,
+   "to": 298,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 413,
+   "b": 262,
+   "to": 292,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 414,
+   "b": 215,
+   "to": 364,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 414,
+   "b": 172,
+   "to": 295,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 414,
+   "b": 270,
+   "to": 349,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 415,
+   "b": 239,
+   "to": 306,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 306
+    }
+   ]
+  },
+  {
+   "a": 415,
+   "b": 104,
+   "to": 334,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 289
+    }
+   ]
+  },
+  {
+   "a": 416,
+   "b": 418,
+   "to": 419,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 68
+    },
+    {
+     "kind": "atk",
+     "value": 440
+    },
+    {
+     "kind": "holyExp",
+     "value": 50000
+    }
+   ]
+  },
+  {
+   "a": 416,
+   "b": 289,
+   "to": 412,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 412
+    }
+   ]
+  },
+  {
+   "a": 416,
+   "b": 308,
+   "to": 413,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 413
+    }
+   ]
+  },
+  {
+   "a": 417,
+   "b": 117,
+   "to": 375,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 295
+    }
+   ]
+  },
+  {
+   "a": 417,
+   "b": 223,
+   "to": 350,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 418,
+   "b": 477,
+   "to": 488,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 68
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "befriended",
+     "value": 489
+    }
+   ]
+  },
+  {
+   "a": 419,
+   "b": 412,
+   "to": 416,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 416
+    }
+   ]
+  },
+  {
+   "a": 419,
+   "b": 318,
+   "to": 418,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 418
+    }
+   ]
+  },
+  {
+   "a": 420,
+   "b": 246,
+   "to": 297,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 297
+    }
+   ]
+  },
+  {
+   "a": 420,
+   "b": 206,
+   "to": 290,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 420,
+   "b": 127,
+   "to": 329,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "befriended",
+     "value": 329
+    }
+   ]
+  },
+  {
+   "a": 421,
+   "b": 426,
+   "to": 427,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 68
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "spi",
+     "value": 440
+    }
+   ]
+  },
+  {
+   "a": 421,
+   "b": 269,
+   "to": 328,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 421,
+   "b": 196,
+   "to": 324,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 421,
+   "b": 177,
+   "to": 392,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 392
+    }
+   ]
+  },
+  {
+   "a": 421,
+   "b": 216,
+   "to": 326,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 422,
+   "b": 211,
+   "to": 362,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 422,
+   "b": 275,
+   "to": 380,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 423,
+   "b": 241,
+   "to": 304,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 423,
+   "b": 104,
+   "to": 334,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 289
+    }
+   ]
+  },
+  {
+   "a": 423,
+   "b": 168,
+   "to": 367,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 423,
+   "b": 117,
+   "to": 346,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 294
+    }
+   ]
+  },
+  {
+   "a": 424,
+   "b": 206,
+   "to": 290,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 424,
+   "b": 104,
+   "to": 385,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 294
+    }
+   ]
+  },
+  {
+   "a": 426,
+   "b": 477,
+   "to": 488,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 68
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "befriended",
+     "value": 489
+    }
+   ]
+  },
+  {
+   "a": 426,
+   "b": 260,
+   "to": 373,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 426,
+   "b": 175,
+   "to": 314,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 427,
+   "b": 323,
+   "to": 426,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 426
+    }
+   ]
+  },
+  {
+   "a": 427,
+   "b": 317,
+   "to": 421,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 428,
+   "b": 104,
+   "to": 385,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 294
+    }
+   ]
+  },
+  {
+   "a": 428,
+   "b": 168,
+   "to": 366,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 366
+    }
+   ]
+  },
+  {
+   "a": 429,
+   "b": 209,
+   "to": 332,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 429,
+   "b": 188,
+   "to": 357,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "unknown20",
+     "value": 291
+    }
+   ]
+  },
+  {
+   "a": 431,
+   "b": 228,
+   "to": 377,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 431,
+   "b": 248,
+   "to": 336,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 336
+    }
+   ]
+  },
+  {
+   "a": 432,
+   "b": 248,
+   "to": 336,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 336
+    }
+   ]
+  },
+  {
+   "a": 432,
+   "b": 104,
+   "to": 390,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 291
+    }
+   ]
+  },
+  {
+   "a": 433,
+   "b": 207,
+   "to": 335,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 433,
+   "b": 117,
+   "to": 346,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 294
+    }
+   ]
+  },
+  {
+   "a": 434,
+   "b": 188,
+   "to": 303,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "unknown20",
+     "value": 292
+    }
+   ]
+  },
+  {
+   "a": 434,
+   "b": 272,
+   "to": 371,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 434,
+   "b": 218,
+   "to": 343,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 435,
+   "b": 327,
+   "to": 430,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 430
+    }
+   ]
+  },
+  {
+   "a": 435,
+   "b": 199,
+   "to": 327,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 436,
+   "b": 171,
+   "to": 309,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 436,
+   "b": 116,
+   "to": 355,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 295
+    }
+   ]
+  },
+  {
+   "a": 437,
+   "b": 265,
+   "to": 368,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 437,
+   "b": 170,
+   "to": 338,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 438,
+   "b": 221,
+   "to": 288,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 438,
+   "b": 259,
+   "to": 365,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 439,
+   "b": 478,
+   "to": 490,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 67
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "beastExp",
+     "value": 40000
+    }
+   ]
+  },
+  {
+   "a": 439,
+   "b": 261,
+   "to": 345,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 439,
+   "b": 211,
+   "to": 362,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 440,
+   "b": 198,
+   "to": 325,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 440,
+   "b": 202,
+   "to": 340,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 340
+    }
+   ]
+  },
+  {
+   "a": 441,
+   "b": 188,
+   "to": 357,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "unknown20",
+     "value": 291
+    }
+   ]
+  },
+  {
+   "a": 441,
+   "b": 259,
+   "to": 365,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 441,
+   "b": 252,
+   "to": 319,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 319
+    }
+   ]
+  },
+  {
+   "a": 442,
+   "b": 275,
+   "to": 380,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 442,
+   "b": 274,
+   "to": 379,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 443,
+   "b": 250,
+   "to": 358,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 443,
+   "b": 127,
+   "to": 329,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "befriended",
+     "value": 329
+    }
+   ]
+  },
+  {
+   "a": 444,
+   "b": 213,
+   "to": 296,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 444,
+   "b": 255,
+   "to": 363,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 363
+    }
+   ]
+  },
+  {
+   "a": 444,
+   "b": 227,
+   "to": 354,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 445,
+   "b": 194,
+   "to": 311,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 445,
+   "b": 256,
+   "to": 312,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 445,
+   "b": 230,
+   "to": 378,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 445,
+   "b": 249,
+   "to": 331,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 446,
+   "b": 271,
+   "to": 321,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 446,
+   "b": 168,
+   "to": 367,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 447,
+   "b": 268,
+   "to": 361,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 447,
+   "b": 237,
+   "to": 374,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 374
+    }
+   ]
+  },
+  {
+   "a": 447,
+   "b": 265,
+   "to": 309,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 448,
+   "b": 211,
+   "to": 362,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 448,
+   "b": 209,
+   "to": 332,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 448,
+   "b": 213,
+   "to": 296,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 449,
+   "b": 116,
+   "to": 347,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 289
+    }
+   ]
+  },
+  {
+   "a": 449,
+   "b": 118,
+   "to": 389,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 296
+    }
+   ]
+  },
+  {
+   "a": 449,
+   "b": 177,
+   "to": 392,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 392
+    }
+   ]
+  },
+  {
+   "a": 450,
+   "b": 175,
+   "to": 299,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 450,
+   "b": 99,
+   "to": 383,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 295
+    }
+   ]
+  },
+  {
+   "a": 451,
+   "b": 452,
+   "to": 495,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 68
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "spi",
+     "value": 410
+    }
+   ]
+  },
+  {
+   "a": 451,
+   "b": 189,
+   "to": 322,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 451,
+   "b": 229,
+   "to": 356,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 452,
+   "b": 453,
+   "to": 500,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 67
+    },
+    {
+     "kind": "atk",
+     "value": 420
+    },
+    {
+     "kind": "speciesExp",
+     "value": 70000
+    }
+   ]
+  },
+  {
+   "a": 452,
+   "b": 485,
+   "to": 500,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 67
+    },
+    {
+     "kind": "atk",
+     "value": 420
+    },
+    {
+     "kind": "speciesExp",
+     "value": 70000
+    }
+   ]
+  },
+  {
+   "a": 452,
+   "b": 183,
+   "to": 372,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 452,
+   "b": 127,
+   "to": 329,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "befriended",
+     "value": 329
+    }
+   ]
+  },
+  {
+   "a": 453,
+   "b": 477,
+   "to": 489,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 59
+    },
+    {
+     "kind": "atk",
+     "value": 335
+    },
+    {
+     "kind": "darkExp",
+     "value": 24000
+    }
+   ]
+  },
+  {
+   "a": 453,
+   "b": 485,
+   "to": 500,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 67
+    },
+    {
+     "kind": "atk",
+     "value": 420
+    },
+    {
+     "kind": "speciesExp",
+     "value": 70000
+    }
+   ]
+  },
+  {
+   "a": 453,
+   "b": 169,
+   "to": 289,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 453,
+   "b": 268,
+   "to": 361,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 453,
+   "b": 215,
+   "to": 364,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 454,
+   "b": 356,
+   "to": 407,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 407
+    }
+   ]
+  },
+  {
+   "a": 454,
+   "b": 291,
+   "to": 414,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 414
+    }
+   ]
+  },
+  {
+   "a": 454,
+   "b": 305,
+   "to": 462,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 454,
+   "b": 365,
+   "to": 410,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 410
+    }
+   ]
+  },
+  {
+   "a": 455,
+   "b": 181,
+   "to": 359,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 455,
+   "b": 220,
+   "to": 348,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 455,
+   "b": 262,
+   "to": 292,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 456,
+   "b": 271,
+   "to": 321,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 456,
+   "b": 221,
+   "to": 288,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 457,
+   "b": 177,
+   "to": 317,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 457,
+   "b": 204,
+   "to": 316,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 457,
+   "b": 276,
+   "to": 381,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 457,
+   "b": 118,
+   "to": 387,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 293
+    }
+   ]
+  },
+  {
+   "a": 458,
+   "b": 337,
+   "to": 474,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 474
+    }
+   ]
+  },
+  {
+   "a": 458,
+   "b": 270,
+   "to": 349,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 459,
+   "b": 219,
+   "to": 294,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 459,
+   "b": 104,
+   "to": 390,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 291
+    }
+   ]
+  },
+  {
+   "a": 460,
+   "b": 198,
+   "to": 325,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 460,
+   "b": 249,
+   "to": 331,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 461,
+   "b": 197,
+   "to": 342,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 461,
+   "b": 327,
+   "to": 430,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 430
+    }
+   ]
+  },
+  {
+   "a": 462,
+   "b": 241,
+   "to": 304,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 462,
+   "b": 247,
+   "to": 330,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 462,
+   "b": 215,
+   "to": 364,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 463,
+   "b": 480,
+   "to": 491,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 66
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "birdExp",
+     "value": 40000
+    }
+   ]
+  },
+  {
+   "a": 463,
+   "b": 188,
+   "to": 302,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 463,
+   "b": 212,
+   "to": 339,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 463,
+   "b": 116,
+   "to": 347,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 289
+    }
+   ]
+  },
+  {
+   "a": 464,
+   "b": 210,
+   "to": 341,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 464,
+   "b": 191,
+   "to": 293,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 465,
+   "b": 478,
+   "to": 490,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 67
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "beastExp",
+     "value": 40000
+    }
+   ]
+  },
+  {
+   "a": 465,
+   "b": 344,
+   "to": 344,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 465,
+   "b": 176,
+   "to": 308,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 465,
+   "b": 248,
+   "to": 336,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 336
+    }
+   ]
+  },
+  {
+   "a": 465,
+   "b": 177,
+   "to": 392,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 392
+    }
+   ]
+  },
+  {
+   "a": 466,
+   "b": 197,
+   "to": 342,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 466,
+   "b": 172,
+   "to": 295,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 466,
+   "b": 117,
+   "to": 375,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 295
+    }
+   ]
+  },
+  {
+   "a": 466,
+   "b": 215,
+   "to": 291,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 291
+    }
+   ]
+  },
+  {
+   "a": 467,
+   "b": 175,
+   "to": 299,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 467,
+   "b": 171,
+   "to": 309,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 467,
+   "b": 215,
+   "to": 291,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 291
+    }
+   ]
+  },
+  {
+   "a": 468,
+   "b": 252,
+   "to": 319,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 319
+    }
+   ]
+  },
+  {
+   "a": 468,
+   "b": 241,
+   "to": 304,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 469,
+   "b": 185,
+   "to": 315,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 469,
+   "b": 116,
+   "to": 386,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 290
+    }
+   ]
+  },
+  {
+   "a": 469,
+   "b": 198,
+   "to": 325,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 469,
+   "b": 188,
+   "to": 376,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "unknown20",
+     "value": 295
+    }
+   ]
+  },
+  {
+   "a": 470,
+   "b": 485,
+   "to": 483,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 83
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "befriended",
+     "value": 65
+    }
+   ]
+  },
+  {
+   "a": 470,
+   "b": 210,
+   "to": 341,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 470,
+   "b": 99,
+   "to": 384,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 290
+    }
+   ]
+  },
+  {
+   "a": 470,
+   "b": 230,
+   "to": 378,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 470,
+   "b": 116,
+   "to": 386,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 290
+    }
+   ]
+  },
+  {
+   "a": 471,
+   "b": 177,
+   "to": 317,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 471,
+   "b": 207,
+   "to": 335,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 471,
+   "b": 99,
+   "to": 384,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 290
+    }
+   ]
+  },
+  {
+   "a": 472,
+   "b": 188,
+   "to": 302,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 472,
+   "b": 190,
+   "to": 313,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 472,
+   "b": 227,
+   "to": 354,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 473,
+   "b": 270,
+   "to": 337,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 337
+    }
+   ]
+  },
+  {
+   "a": 473,
+   "b": 291,
+   "to": 414,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 414
+    }
+   ]
+  },
+  {
+   "a": 475,
+   "b": 197,
+   "to": 342,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 475,
+   "b": 116,
+   "to": 355,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 295
+    }
+   ]
+  },
+  {
+   "a": 476,
+   "b": 266,
+   "to": 298,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 476,
+   "b": 260,
+   "to": 373,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 479,
+   "b": 118,
+   "to": 387,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 293
+    }
+   ]
+  },
+  {
+   "a": 479,
+   "b": 168,
+   "to": 366,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 366
+    }
+   ]
+  },
+  {
+   "a": 480,
+   "b": 485,
+   "to": 491,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 66
+    },
+    {
+     "kind": "friendship",
+     "value": 100
+    },
+    {
+     "kind": "birdExp",
+     "value": 40000
+    }
+   ]
+  },
+  {
+   "a": 480,
+   "b": 249,
+   "to": 331,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 480,
+   "b": 117,
+   "to": 388,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 12
+    },
+    {
+     "kind": "unknown20",
+     "value": 291
+    }
+   ]
+  },
+  {
+   "a": 481,
+   "b": 277,
+   "to": 382,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 481,
+   "b": 234,
+   "to": 320,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 481,
+   "b": 204,
+   "to": 316,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 482,
+   "b": 187,
+   "to": 301,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 482,
+   "b": 261,
+   "to": 345,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 483,
+   "b": 333,
+   "to": 485,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 483,
+   "b": 384,
+   "to": 470,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 484,
+   "b": 256,
+   "to": 312,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 484,
+   "b": 247,
+   "to": 330,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 485,
+   "b": 225,
+   "to": 333,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 333
+    }
+   ]
+  },
+  {
+   "a": 485,
+   "b": 202,
+   "to": 340,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    },
+    {
+     "kind": "befriended",
+     "value": 340
+    }
+   ]
+  },
+  {
+   "a": 488,
+   "b": 350,
+   "to": 477,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 488,
+   "b": 323,
+   "to": 426,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 426
+    }
+   ]
+  },
+  {
+   "a": 488,
+   "b": 318,
+   "to": 418,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 418
+    }
+   ]
+  },
+  {
+   "a": 489,
+   "b": 350,
+   "to": 477,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 489,
+   "b": 295,
+   "to": 453,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 490,
+   "b": 343,
+   "to": 465,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 490,
+   "b": 351,
+   "to": 478,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 490,
+   "b": 292,
+   "to": 439,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 491,
+   "b": 378,
+   "to": 480,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 491,
+   "b": 340,
+   "to": 463,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 491,
+   "b": 333,
+   "to": 485,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 492,
+   "b": 256,
+   "to": 312,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 492,
+   "b": 201,
+   "to": 310,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 495,
+   "b": 322,
+   "to": 451,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 451
+    }
+   ]
+  },
+  {
+   "a": 495,
+   "b": 372,
+   "to": 452,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 452
+    }
+   ]
+  },
+  {
+   "a": 496,
+   "b": 354,
+   "to": 411,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 496,
+   "b": 302,
+   "to": 440,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 440
+    }
+   ]
+  },
+  {
+   "a": 496,
+   "b": 290,
+   "to": 444,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 498,
+   "b": 260,
+   "to": 373,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 498,
+   "b": 179,
+   "to": 307,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 499,
+   "b": 317,
+   "to": 448,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 499,
+   "b": 183,
+   "to": 372,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "a": 500,
+   "b": 295,
+   "to": 453,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "a": 500,
+   "b": 372,
+   "to": 452,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    },
+    {
+     "kind": "befriended",
+     "value": 452
+    }
+   ]
+  },
+  {
+   "a": 500,
+   "b": 333,
+   "to": 485,
+   "requires": [
+    {
+     "kind": "level",
+     "value": 36
+    }
+   ]
+  }
+ ]
+}

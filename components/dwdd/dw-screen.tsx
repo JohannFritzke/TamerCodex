@@ -1,0 +1,267 @@
+"use client"
+
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { useEffect } from "react"
+
+import { Badge } from "@/components/ui/badge"
+import { Progress } from "@/components/ui/progress"
+import { ElementIcon } from "@/components/game/bits"
+import { StageScene } from "@/components/game/stage"
+import { SpeciesDot } from "@/components/dwdd/bits"
+import { DwEvolutionMap } from "@/components/dwdd/dw-evo-map"
+import type { Dictionary } from "@/lib/dictionaries"
+import {
+  DW_ELEMENT_ICON,
+  DW_ELEMENTS,
+  DW_STATS,
+  dwAnimUrl,
+  dwScale,
+  DW_STAGE_HEIGHT,
+  type Body,
+  type DwDigimonData,
+  type DwMove,
+} from "@/lib/dwdd-types"
+import { fmt, htmlLang, type Locale } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
+
+// The Dawn/Dusk Digimon page, in the same look as Time Stranger's: the data column on the left, the
+// battle sprite on its stage on the right (first on the phone).
+
+export interface DwScreenData {
+  d: DwDigimonData
+  slug: string
+  /** step: manual size step (data/manual/dwdd-sizes.json) */
+  sprite: { w: number; h: number; body: Body; step: number; anims: string[] }
+  traits: string[]
+  support: string | null
+  signature: DwMove | null
+  moves: DwMove[]
+  /** The highest value of each DW_STATS stat in the game, to scale the bars */
+  statMax: number[]
+  prev: string | null
+  next: string | null
+}
+
+export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Locale; t: Dictionary }) {
+  const { d, sprite } = data
+  const w = t.dw
+  const router = useRouter()
+  const nf = new Intl.NumberFormat(htmlLang[locale])
+  const href = (slug: string) => `/${locale}/dawn-dusk/${slug}`
+
+  // Keyboard like the game: arrows browse the Field Guide, X goes back to it
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      if ((e.target as HTMLElement).closest("input, textarea, [role=dialog], [contenteditable=true]")) return
+      const key = e.key.toLowerCase()
+      if (key === "arrowleft" && data.prev) router.push(href(data.prev))
+      else if (key === "arrowright" && data.next) router.push(href(data.next))
+      else if (key === "x") router.push(`/${locale}/dawn-dusk`)
+      else return
+      e.preventDefault()
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+    // href only depends on locale
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.prev, data.next, locale, router])
+
+  // Sized by its idle body (the file's box also holds the reach of the attack), to the height of its
+  // stage: a baby small, a Mega big. Whole-number scales only, so the pixels stay square
+  const [x0, y0, x1, y1] = sprite.body
+  const tall = DW_STAGE_HEIGHT[d.stage]
+  const lg = dwScale(sprite.body, tall.lg, 8, 500, 720, sprite.step)
+  const sm = dwScale(sprite.body, tall.sm, 6, 290, 340, sprite.step)
+
+  return (
+    <div className="game-screen grid w-full gap-6 px-4 pt-4 pb-10 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6 lg:pb-6">
+      <div className="relative grid gap-3 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:order-2 lg:h-[calc(100svh-var(--header-h)-3rem)] lg:min-h-[560px] lg:self-start">
+        <StageScene aria-label={d.name} className="h-[340px] sm:h-[420px] lg:h-full">
+          <div className="pointer-events-none absolute inset-x-0 top-16 bottom-8 flex items-end justify-center select-none lg:bottom-16">
+            {/* The idle body stands on the floor, in the middle */}
+            <span
+              className="relative block h-[calc(var(--bh)*var(--s)*1px)] w-[calc(var(--bw)*var(--s)*1px)] [--s:var(--s-sm)] lg:[--s:var(--s-lg)]"
+              style={
+                {
+                  "--bw": x1 - x0,
+                  "--bh": y1 - y0,
+                  "--x0": x0,
+                  "--y0": y0,
+                  "--w": sprite.w,
+                  "--h": sprite.h,
+                  "--s-sm": sm,
+                  "--s-lg": lg,
+                } as React.CSSProperties
+              }
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- an animated WebP, shown pixel for pixel */}
+              <img
+                src={dwAnimUrl(d.id, "idle")}
+                alt={d.name}
+                draggable={false}
+                fetchPriority="high"
+                width={sprite.w * lg}
+                height={sprite.h * lg}
+                className="absolute top-[calc(var(--y0)*var(--s)*-1px)] left-[calc(var(--x0)*var(--s)*-1px)] h-[calc(var(--h)*var(--s)*1px)] w-[calc(var(--w)*var(--s)*1px)] max-w-none drop-shadow-[0_20px_30px_rgba(0,0,0,0.6)] [image-rendering:pixelated]"
+              />
+            </span>
+          </div>
+        </StageScene>
+        <div className="grid *:h-11 lg:absolute lg:top-4 lg:right-4 lg:z-10 lg:flex lg:*:h-[38px]">
+          <DwEvolutionMap rootId={d.id} locale={locale} t={t} />
+        </div>
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-[22px] lg:order-1">
+        <header className="grid gap-2">
+          <h1 className="text-[34px] leading-[1.05] font-bold tracking-[-0.025em] sm:text-[46px]">{d.name}</h1>
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <Pill>
+              <SpeciesDot species={d.species} />
+              {w.speciesNames[d.species]}
+            </Pill>
+            <Pill>{w.stages[d.stage]}</Pill>
+            <Pill>{w.roles[d.role]}</Pill>
+          </div>
+        </header>
+
+        <section className="grid gap-2.5">
+          <SectionTitle title={w.status} />
+          <div className="grid grid-cols-2 gap-x-[18px] text-sm tabular-nums">
+            <div className="grid content-start gap-2.5">
+              {(["hp", "mp"] as const).map((k) => (
+                <div key={k} className="grid gap-[5px]">
+                  <div className="flex items-baseline justify-between">
+                    <span className="text-muted-foreground">{w.stats[k]}</span>
+                    <span className="font-semibold">{nf.format(d.stats[k])}</span>
+                  </div>
+                  <Progress
+                    value={(d.stats[k] / data.statMax[DW_STATS.indexOf(k)]) * 100}
+                    aria-label={w.stats[k]}
+                    className={cn(
+                      "**:data-[slot=progress-track]:h-1.5 **:data-[slot=progress-track]:rounded-[3px] **:data-[slot=progress-track]:bg-track",
+                      k === "hp" ? "**:data-[slot=progress-indicator]:bg-hp" : "**:data-[slot=progress-indicator]:bg-sp"
+                    )}
+                  />
+                </div>
+              ))}
+              <div className="flex gap-4 text-[13px] text-muted-foreground">
+                <span>
+                  {w.stats.apt} <b className="font-semibold text-foreground">{nf.format(d.stats.apt)}</b>
+                </span>
+                <span>
+                  {w.stats.eva} <b className="font-semibold text-foreground">{nf.format(d.stats.eva)}</b>
+                </span>
+              </div>
+            </div>
+            <div className="grid content-start border-l border-track pl-2.5">
+              {(["atk", "def", "spi", "spd"] as const).map((k) => (
+                <div key={k} className="grid h-7 grid-cols-[32px_minmax(0,1fr)_34px] items-center gap-2 px-2">
+                  <span className="font-medium text-muted-foreground">{w.stats[k]}</span>
+                  <Progress
+                    value={Math.min(100, (d.stats[k] / data.statMax[DW_STATS.indexOf(k)]) * 100)}
+                    aria-label={w.stats[k]}
+                    className="**:data-[slot=progress-indicator]:bg-foreground/75 **:data-[slot=progress-track]:h-1.5 **:data-[slot=progress-track]:rounded-[3px] **:data-[slot=progress-track]:bg-track"
+                  />
+                  <span className="text-right font-semibold">{nf.format(d.stats[k])}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="grid gap-2">
+          <SectionTitle title={w.resist} aside={w.resistAside} />
+          <div className="grid grid-cols-8 gap-1">
+            {DW_ELEMENTS.map((e) => {
+              const v = d.resist[e]
+              return (
+                <span
+                  key={e}
+                  title={`${w.elements[e]}: ${v}`}
+                  className="grid justify-items-center gap-1 rounded-md bg-[#1f2430] py-1.5 text-xs font-semibold tabular-nums"
+                >
+                  <ElementIcon element={DW_ELEMENT_ICON[e]} className="size-[18px]" />
+                  <span className={cn(v >= 800 ? "text-hp" : v <= 300 ? "text-rose-300" : "text-[#dfe4ee]")}>
+                    {Math.round(v / 10)}
+                  </span>
+                  <span className="sr-only">{w.elements[e]}</span>
+                </span>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="grid gap-2">
+          <SectionTitle title={w.traits} />
+          <div className="flex flex-wrap gap-1.5">
+            {data.traits.map((x, i) => (
+              <Badge key={i} variant="secondary" className="h-6 text-[13px] font-normal">
+                {x}
+              </Badge>
+            ))}
+            {data.support && (
+              <Badge variant="outline" className="h-6 gap-1.5 text-[13px] font-normal">
+                <span className="text-highlight">{w.support}</span>
+                {data.support}
+              </Badge>
+            )}
+          </div>
+        </section>
+
+        <section className="grid gap-1">
+          <SectionTitle title={w.moves} aside={w.stats.mp} />
+          {data.signature && <MoveRow move={data.signature} tag={w.signature} t={t} />}
+          {data.moves.map((m) => (
+            <MoveRow key={m.id} move={m} tag={fmt(w.level, { n: m.level })} t={t} />
+          ))}
+        </section>
+
+        <nav className="flex justify-between text-sm text-muted-foreground lg:hidden">
+          {data.prev ? <Link href={href(data.prev)}>←</Link> : <span />}
+          {data.next && <Link href={href(data.next)}>→</Link>}
+        </nav>
+      </div>
+    </div>
+  )
+}
+
+function SectionTitle({ title, aside }: { title: string; aside?: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-2">
+      <h2 className="text-[15px] font-semibold">{title}</h2>
+      {aside && <span className="text-[13px] text-muted-foreground">{aside}</span>}
+    </div>
+  )
+}
+
+function Pill({ children }: { children: React.ReactNode }) {
+  return (
+    <Badge
+      variant="secondary"
+      className="h-auto gap-1.5 rounded-full bg-accent px-2.5 py-0.5 text-sm font-normal text-[#dfe4ee]"
+    >
+      {children}
+    </Badge>
+  )
+}
+
+function MoveRow({ move, tag, t }: { move: DwMove; tag: string; t: Dictionary }) {
+  const w = t.dw
+  return (
+    <div className="grid h-[30px] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 rounded-md px-2 text-sm hover:bg-accent max-sm:h-11">
+      <span className="flex min-w-0 items-center gap-2">
+        <ElementIcon element={move.element ? DW_ELEMENT_ICON[move.element] : null} className={move.element ? "size-4" : "mx-1 size-2"} />
+        <span className="truncate">{move.name}</span>
+        {move.hits > 1 && <span className="shrink-0 text-xs text-muted-foreground">{fmt(w.hits, { n: move.hits })}</span>}
+        <span className={cn("shrink-0 text-xs", tag === w.signature ? "text-highlight" : "text-muted-foreground")}>{tag}</span>
+      </span>
+      <span className="text-xs text-muted-foreground tabular-nums">
+        {move.power > 0 && `${w.power} ${move.power}`}
+      </span>
+      <span className="w-8 text-right font-semibold tabular-nums">{move.mp}</span>
+    </div>
+  )
+}
