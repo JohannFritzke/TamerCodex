@@ -244,7 +244,7 @@ export function DigimonList({
   return (
     <div className="game-screen grid w-full gap-6 px-4 pt-4 pb-[230px] lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6 lg:pb-6">
       {/* The left column: title, search and filters, and the picked Digimon at the bottom */}
-      <aside className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-[calc(3.5rem+1px+1.5rem)] lg:scroll-thin lg:h-[calc(100svh-3.5rem-1px-3rem)] lg:self-start lg:overflow-y-auto">
+      <aside className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:scroll-thin lg:h-[calc(100svh-var(--header-h)-3rem)] lg:self-start lg:overflow-y-auto">
         <h1 className="text-[30px] leading-[1.05] font-bold tracking-[-0.025em] lg:text-[40px]">
           {t.screen.title}
         </h1>

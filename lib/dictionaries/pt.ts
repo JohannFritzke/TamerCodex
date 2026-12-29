@@ -9,6 +9,8 @@ export const pt = {
   tagline: "Banco de dados e ferramentas de Digimon Story: Time Stranger",
   nav: {
     home: "Início",
+    homeLabel: "Tamer Codex, início",
+    label: "Principal",
     digimon: "Digimon",
     skills: "Skills",
     team: "Montador",
@@ -23,6 +25,14 @@ export const pt = {
     loading: "Carregando…",
   },
   language: "Idioma",
+  game: {
+    choose: "Escolher jogo",
+    label: "Jogo",
+    short: "Time Stranger",
+    full: "Digimon Story: Time Stranger",
+    others: "Outros jogos",
+    othersNote: "Entram aqui quando tiverem dados",
+  },
   footer:
     "Tamer Codex é um projeto de fãs, sem vínculo com a Bandai Namco. Digimon é marca registrada de seus donos.",
   common: {

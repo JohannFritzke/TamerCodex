@@ -212,7 +212,7 @@ export function SkillsTable({
     ))
 
   return (
-    <div className="game-screen flex w-full flex-col gap-5 px-4 pt-4 pb-10 lg:h-[calc(100svh-3.5rem-1px)] lg:px-8 lg:pt-6 lg:pb-6">
+    <div className="game-screen flex w-full flex-col gap-5 px-4 pt-4 pb-10 lg:h-[calc(100svh-var(--header-h))] lg:px-8 lg:pt-6 lg:pb-6">
       {sel ? (
         <>
           <StageScene aria-label={sel.name} className={STAGE}>

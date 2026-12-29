@@ -80,12 +80,12 @@ export function SearchCommand({
       <Button
         variant="outline"
         size="sm"
-        className="justify-start text-muted-foreground md:w-64 xl:w-80 2xl:w-140"
+        aria-label={labels.short}
+        className="justify-start text-muted-foreground max-md:size-11 max-md:justify-center max-md:border-0 max-md:bg-transparent max-md:px-0 max-md:text-foreground md:w-64 xl:w-80 2xl:w-140 max-md:[&_svg]:size-5"
         onClick={() => setOpen(true)}
       >
         <SearchIcon data-icon="inline-start" />
         <span className="hidden md:inline">{labels.placeholder}</span>
-        <span className="md:hidden">{labels.short}</span>
         <Kbd className="ml-auto hidden md:inline-flex">Ctrl K</Kbd>
       </Button>
       <CommandDialog
@@ -108,7 +108,13 @@ export function SearchCommand({
                       onSelect={() => go(`/${locale}/digimon/${d.slug}`)}
                     >
                       <DigimonAvatar
-                        digimon={{ name: d.n[locale], color: d.color, slug: d.slug, art: d.art, icon: d.icon }}
+                        digimon={{
+                          name: d.n[locale],
+                          color: d.color,
+                          slug: d.slug,
+                          art: d.art,
+                          icon: d.icon,
+                        }}
                         size={20}
                       />
                       <span className="flex-1">{d.n[locale]}</span>

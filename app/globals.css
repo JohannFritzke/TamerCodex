@@ -216,3 +216,13 @@
         scrollbar-color: color-mix(in oklab, var(--muted-foreground) 35%, transparent) transparent;
     }
 }
+
+/* Height of the sticky site header: two rows (bar + tabs) below xl, one row from xl */
+:root {
+    --header-h: 110px;
+}
+@media (min-width: 80rem) {
+    :root {
+        --header-h: 57px;
+    }
+}

@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { BookOpenIcon, TrophyIcon, UsersIcon, ZapIcon } from "lucide-react"
 import { usePathname } from "next/navigation"
 
 import {
@@ -11,23 +12,56 @@ import {
 } from "@/components/ui/navigation-menu"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { locales, type Locale } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
 
-/** Main navigation; highlights the section of the current page */
-export function NavLinks({ locale, items }: { locale: Locale; items: { href: string; label: string }[] }) {
+const ICONS = {
+  digimon: BookOpenIcon,
+  skills: ZapIcon,
+  team: UsersIcon,
+  ranking: TrophyIcon,
+}
+export type NavIcon = keyof typeof ICONS
+
+/**
+ * Main navigation, each tab with its icon; highlights the section of the current page.
+ * "bar": inline in the header; "row": its own row under the header, the tabs sharing the width.
+ */
+export function NavLinks({
+  locale,
+  items,
+  variant = "bar",
+  label,
+  className,
+}: {
+  locale: Locale
+  items: { href: string; label: string; icon: NavIcon }[]
+  variant?: "bar" | "row"
+  label: string
+  className?: string
+}) {
   const pathname = usePathname()
+  const row = variant === "row"
   return (
-    <NavigationMenu>
-      <NavigationMenuList>
+    <NavigationMenu
+      aria-label={label}
+      className={cn(row && "max-w-none", className)}
+    >
+      <NavigationMenuList className={cn("gap-0.5", row && "grid grid-cols-4")}>
         {items.map((item) => {
           const href = `/${locale}${item.href}`
-          const active = item.href === "" ? pathname === href : pathname.startsWith(href)
+          const active = pathname.startsWith(href)
+          const Icon = ICONS[item.icon]
           return (
             <NavigationMenuItem key={item.href}>
               <NavigationMenuLink
                 active={active}
                 render={<Link href={href} />}
-                className="font-medium"
+                className={cn(
+                  "group/tab h-9 gap-2 px-3 text-sm font-medium text-muted-foreground hover:text-foreground data-active:bg-[#232834] data-active:text-white data-active:hover:bg-[#232834]",
+                  row && "h-10 justify-center px-0"
+                )}
               >
+                <Icon className="size-[15px] group-data-active/tab:text-primary" />
                 {item.label}
               </NavigationMenuLink>
             </NavigationMenuItem>
@@ -39,11 +73,24 @@ export function NavLinks({ locale, items }: { locale: Locale; items: { href: str
 }
 
 /** PT/EN switch: same page in the other language */
-export function LangSwitch({ locale, label }: { locale: Locale; label: string }) {
+export function LangSwitch({
+  locale,
+  label,
+}: {
+  locale: Locale
+  label: string
+}) {
   const pathname = usePathname()
-  const hrefFor = (l: Locale) => `/${l}${pathname.replace(/^\/(pt|en)(?=\/|$)/, "")}`
+  const hrefFor = (l: Locale) =>
+    `/${l}${pathname.replace(/^\/(pt|en)(?=\/|$)/, "")}`
   return (
-    <ToggleGroup value={[locale]} aria-label={label} variant="outline" size="sm" spacing={0}>
+    <ToggleGroup
+      value={[locale]}
+      aria-label={label}
+      variant="outline"
+      size="sm"
+      spacing={0}
+    >
       {locales.map((l) => (
         <ToggleGroupItem
           key={l}

@@ -141,7 +141,7 @@ export function GameScreen({
   return (
     <div className="game-screen grid w-full gap-6 px-4 pt-4 pb-10 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6 lg:pb-6">
       {/* The stage: first on the phone, on the right (and kept in view) on a large screen */}
-      <div className="relative grid gap-3 lg:sticky lg:top-[calc(3.5rem+1.5rem)] lg:order-2 lg:h-[calc(100svh-3.5rem-1px-3rem)] lg:min-h-[560px] lg:self-start">
+      <div className="relative grid gap-3 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:order-2 lg:h-[calc(100svh-var(--header-h)-3rem)] lg:min-h-[560px] lg:self-start">
         <StageScene
           aria-label={d.name}
           className="h-[340px] sm:h-[420px] lg:h-full"

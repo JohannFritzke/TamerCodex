@@ -89,7 +89,7 @@ export default async function HomePage() {
   })
 
   return (
-    <div className="game-screen grid w-full gap-x-7 gap-y-6 px-4 pt-4 pb-8 lg:min-h-[calc(100svh-3.5rem-1px)] lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:px-8 lg:pt-6">
+    <div className="game-screen grid w-full gap-x-7 gap-y-6 px-4 pt-4 pb-8 lg:min-h-[calc(100svh-var(--header-h))] lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:px-8 lg:pt-6">
       <header className="grid gap-2">
         <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.02em] lg:text-[40px] lg:leading-[1.05] lg:tracking-[-0.025em]">
           {t.meta.title}

@@ -404,7 +404,7 @@ export function TeamBuilder({
   )
 
   return (
-    <div className="game-screen grid w-full gap-4 px-4 pt-4 pb-6 lg:min-h-[calc(100svh-3.5rem-1px)] lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6">
+    <div className="game-screen grid w-full gap-4 px-4 pt-4 pb-6 lg:min-h-[calc(100svh-var(--header-h))] lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6">
       <section className="flex min-w-0 flex-col gap-4">
         <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.02em] lg:text-[40px] lg:leading-[1.05] lg:tracking-[-0.025em]">
           {t.team.title}
