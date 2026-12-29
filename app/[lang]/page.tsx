@@ -8,13 +8,13 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { AttributeIcon, DotSprite } from "@/components/game/bits"
-import { BigNumber, PanelSection, Screen } from "@/components/game/screen"
-import { DigimonFigure, StageFloor } from "@/components/game/stage"
+import { AttributeIcon, ElementIcon, Portrait } from "@/components/game/bits"
+import { DigimonFigure, StageScene } from "@/components/game/stage"
 import { animOf } from "@/lib/anims"
-import { MAIN_GENERATIONS } from "@/lib/constants"
+import { ELEMENTS, MAIN_GENERATIONS } from "@/lib/constants"
 import { getDictionary, getLocale } from "@/lib/dictionaries"
-import { getGame, loc, slugOf } from "@/lib/game"
+import { getGame, loc, resistArray, slugOf } from "@/lib/game"
+import { fmt } from "@/lib/i18n"
 import { lookupNames, miniOf } from "@/lib/views"
 import { cn } from "@/lib/utils"
 
@@ -26,6 +26,17 @@ function dayNumber() {
   return Math.floor(new Date().getTime() / 864e5)
 }
 
+/** The face on each generation chip: the Agumon line, where the game has it */
+const GEN_FACES: Record<number, string> = {
+  1: "kuramon",
+  2: "koromon",
+  3: "agumon",
+  4: "greymon",
+  5: "metalgreymon",
+  6: "millenniummon",
+  7: "chaosmon",
+}
+
 export default async function HomePage() {
   const locale = await getLocale()
   const t = await getDictionary()
@@ -33,10 +44,11 @@ export default async function HomePage() {
   const game = getGame()
   const { digimon, packs } = game
   const names = lookupNames(locale)
-  // Spread over the Field Guide rather than walking it one by one
-  const index = (dayNumber() * 7919) % digimon.length
-  const featured = digimon[index]
+  // Spread over the Digimon list rather than walking it one by one
+  const featured = digimon[(dayNumber() * 7919) % digimon.length]
   const mini = miniOf(featured, locale)
+  const res = resistArray(featured)
+  const weak = ELEMENTS.filter((_, i) => res[i] > 1)
   const skillCount = game.skills.filter((s) => s.name).length
 
   const menu = [
@@ -68,146 +80,165 @@ export default async function HomePage() {
     },
   ]
 
-  const panel = (
-    <>
-      <div className="grid gap-1.5">
-        <h2 className="font-heading text-3xl font-medium">{h.welcome}</h2>
-        <p className="text-sm/relaxed text-muted-foreground">
-          {t.tagline}. {h.contentNote}
-        </p>
-      </div>
-
-      <PanelSection title={h.menu}>
-        <nav className="grid gap-0.5 pt-1">
-          {menu.map((m, i) => (
-            <Link
-              key={m.href}
-              href={`/${locale}${m.href}`}
-              className={cn(
-                "group flex items-center gap-3.5 border-l-[3px] border-transparent px-3 py-2.5 transition-colors outline-none hover:border-highlight hover:bg-muted focus-visible:border-highlight focus-visible:bg-muted",
-                i === 0 && "border-highlight bg-muted"
-              )}
-            >
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-muted group-hover:bg-background">
-                <m.icon className="size-[18px] text-highlight" />
-              </span>
-              <span className="grid min-w-0 flex-1 gap-0.5">
-                <span className="font-medium">{m.label}</span>
-                <span className="truncate text-xs text-muted-foreground">
-                  {m.note}
-                </span>
-              </span>
-              {m.count != null ? (
-                <span className="font-heading text-xl text-highlight tabular-nums">
-                  {m.count}
-                </span>
-              ) : (
-                <ChevronRightIcon className="size-4 text-muted-foreground" />
-              )}
-            </Link>
-          ))}
-        </nav>
-      </PanelSection>
-
-      <PanelSection title={h.browseByGen}>
-        <div className="flex flex-wrap gap-1.5 py-2">
-          {MAIN_GENERATIONS.map((g) => (
-            <Button
-              key={g}
-              variant="secondary"
-              size="sm"
-              className="rounded-full"
-              render={<Link href={`/${locale}/digimon?gen=${g}`} />}
-              nativeButton={false}
-            >
-              {names.generations[g]}
-            </Button>
-          ))}
-        </div>
-      </PanelSection>
-
-      <PanelSection title={h.content} className="mt-auto">
-        <div className="grid gap-1 px-2 py-1.5 text-sm">
-          {Object.entries(packs)
-            .filter(([, p]) => p.digimonCount > 0 || p.source === "pending")
-            .map(([id, p]) => (
-              <span
-                key={id}
-                className={cn(
-                  "flex justify-between gap-3",
-                  p.source === "pending" && "text-muted-foreground"
-                )}
-              >
-                <span className="truncate">
-                  {loc(p.name, locale)}
-                  {p.digimonCount > 0 && (
-                    <span className="text-muted-foreground">
-                      {" "}
-                      · {p.digimonCount}
-                    </span>
-                  )}
-                </span>
-                <span
-                  className={cn(
-                    "shrink-0",
-                    p.source !== "pending" && "text-highlight"
-                  )}
-                >
-                  {p.source === "pending" ? h.pending : h.extracted}
-                </span>
-              </span>
-            ))}
-        </div>
-      </PanelSection>
-    </>
-  )
+  const gens = MAIN_GENERATIONS.map((g) => {
+    const of = digimon.filter((d) => d.generation === g)
+    const face =
+      of.find((d) => slugOf(d.key) === GEN_FACES[g]) ??
+      of.find((d) => game.images.icon.has(d.id))
+    return { g, count: of.length, face: face && slugOf(face.key) }
+  })
 
   return (
-    <Screen title={h.title} panel={panel} glow={mini.color}>
-      {/* "Featured Digimon", outlined like the count on the other side */}
-      <BigNumber
-        value={h.featured}
-        side="left"
-        className="text-5xl 2xl:text-7xl"
-      />
-      <BigNumber value={String(digimon.length)} caption={h.countCaption} />
+    <div className="game-screen grid w-full gap-x-7 gap-y-6 px-4 pt-4 pb-8 lg:min-h-[calc(100svh-3.5rem-1px)] lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:px-8 lg:pt-6">
+      <header className="grid gap-2">
+        <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.02em] lg:text-[40px] lg:leading-[1.05] lg:tracking-[-0.025em]">
+          {t.meta.title}
+        </h1>
+        <p className="text-[15px]/normal text-muted-foreground">
+          {t.tagline}. {h.contentNote}
+        </p>
+      </header>
 
-      {/* Stage */}
-      <div className="relative min-h-0 flex-1">
-        <StageFloor className="absolute bottom-20 left-1/2 h-20 w-[min(460px,90%)] -translate-x-1/2" />
+      {/* The Digimon of the day; on the phone it comes right after the title */}
+      <StageScene className="h-[460px] shrink-0 sm:h-[480px] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:h-auto lg:min-h-[600px]">
+        <div className="absolute inset-x-3.5 top-3 z-10 flex justify-between gap-3 text-xs text-muted-foreground lg:inset-x-[18px] lg:top-4 lg:text-sm">
+          <span>{h.featured}</span>
+          <span className="tabular-nums">
+            {fmt(h.counts, { digimon: digimon.length, skills: skillCount })}
+          </span>
+        </div>
         <DigimonFigure
           d={mini}
           anim={animOf(slugOf(featured.key), featured.generation)}
           dot={game.images.dot.has(featured.id)}
           dotSize={200}
-          className="absolute inset-x-0 top-24 bottom-28"
+          className="absolute inset-x-[8%] top-10 bottom-44 lg:inset-x-[22%] lg:top-[60px] lg:bottom-[120px]"
         />
-      </div>
+        <div className="absolute inset-x-4 bottom-4 z-10 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 lg:inset-x-6 lg:bottom-6">
+          <div className="grid min-w-0 gap-2">
+            <span className="text-[30px] leading-none font-bold tracking-[-0.025em] lg:text-[40px]">
+              {mini.name}
+            </span>
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+              <AttributeIcon attr={featured.attribute} className="size-4" />
+              {names.attributes[featured.attribute]}
+              <span aria-hidden>·</span>
+              {names.generations[featured.generation]}
+              {weak.length > 0 && (
+                <>
+                  <span aria-hidden>·</span>
+                  {t.common.weakTo}
+                  {weak.map((e) => (
+                    <ElementIcon key={e} element={e} className="size-4" />
+                  ))}
+                </>
+              )}
+            </span>
+          </div>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              className="h-10 px-4"
+              render={<Link href={`/${locale}/digimon/${mini.slug}`} />}
+              nativeButton={false}
+            >
+              {h.openFeatured}
+            </Button>
+            <Button
+              className="h-10 px-4"
+              render={<Link href={`/${locale}/team`} />}
+              nativeButton={false}
+            >
+              {h.buildTeam}
+            </Button>
+          </div>
+        </div>
+      </StageScene>
 
-      <div className="absolute bottom-0 left-0 z-10 grid gap-1">
-        <span className="font-heading text-3xl font-medium">{mini.name}</span>
-        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <AttributeIcon attr={featured.attribute} className="size-4" />
-          {`Digimon ${names.attributes[featured.attribute]} / ${names.generations[featured.generation]}`}
-        </span>
+      <nav aria-label={h.menu} className="grid gap-2 lg:col-start-1">
+        {menu.map((m, i) => (
+          <Link
+            key={m.href}
+            href={`/${locale}${m.href}`}
+            className={cn(
+              "grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border py-3 pr-4 pl-3 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              i === 0
+                ? "border-primary/50 bg-primary/14"
+                : "border-border bg-card hover:bg-[#1f2430]"
+            )}
+          >
+            <span className="grid size-10 place-items-center rounded-[10px] bg-[#232834] text-primary">
+              <m.icon className="size-[19px]" />
+            </span>
+            <span className="grid min-w-0 gap-0.5">
+              <span className="font-semibold">{m.label}</span>
+              <span className="truncate text-[13px] text-muted-foreground">
+                {m.note}
+              </span>
+            </span>
+            {m.count != null ? (
+              <span className="text-xl font-bold text-primary tabular-nums">
+                {m.count}
+              </span>
+            ) : (
+              <ChevronRightIcon className="size-[18px] text-muted-foreground" />
+            )}
+          </Link>
+        ))}
+      </nav>
+
+      <div className="flex flex-col gap-6 lg:col-start-1">
+        <section className="grid gap-2">
+          <h2 className="text-[15px] font-semibold">{h.browseByGen}</h2>
+          <div className="flex flex-wrap gap-1.5">
+            {gens.map(({ g, count, face }) => (
+              <Button
+                key={g}
+                variant="outline"
+                className="h-8 gap-1.5 rounded-lg border-[#333a48] bg-transparent pr-2.5 pl-1.5 text-[13px] font-medium text-[#c6cdda] hover:bg-[#1f2430] max-lg:h-10"
+                render={<Link href={`/${locale}/digimon?gen=${g}`} />}
+                nativeButton={false}
+              >
+                {face && <Portrait slug={face} size={20} radius={5} />}
+                {names.generations[g]}
+                <span className="text-muted-foreground tabular-nums">
+                  {count}
+                </span>
+              </Button>
+            ))}
+          </div>
+        </section>
+
+        <section className="grid gap-2 lg:mt-auto">
+          <h2 className="text-[15px] font-semibold">{h.content}</h2>
+          <div className="grid gap-1.5 text-[13px]">
+            {Object.entries(packs)
+              .filter(([, p]) => p.digimonCount > 0 || p.source === "pending")
+              .map(([id, p]) => {
+                const pending = p.source === "pending"
+                return (
+                  <div
+                    key={id}
+                    className={cn(
+                      "flex justify-between gap-3",
+                      pending && "text-muted-foreground"
+                    )}
+                  >
+                    <span className="truncate">
+                      {loc(p.name, locale)}
+                      {p.digimonCount > 0 && ` · ${p.digimonCount}`}
+                    </span>
+                    <span
+                      className={cn("shrink-0", !pending && "text-primary")}
+                    >
+                      {pending ? h.pending : h.extracted}
+                    </span>
+                  </div>
+                )
+              })}
+          </div>
+        </section>
       </div>
-      <div className="absolute right-0 bottom-0 z-10 flex flex-wrap justify-end gap-2">
-        <Button
-          variant="outline"
-          size="lg"
-          render={<Link href={`/${locale}/digimon/${mini.slug}`} />}
-          nativeButton={false}
-        >
-          {h.openFeatured}
-        </Button>
-        <Button
-          size="lg"
-          render={<Link href={`/${locale}/team`} />}
-          nativeButton={false}
-        >
-          {h.buildTeam}
-        </Button>
-      </div>
-    </Screen>
+    </div>
   )
 }

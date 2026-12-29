@@ -111,8 +111,6 @@ export function GameScreen({
 }) {
   const s = t.screen
   const router = useRouter()
-  // The stat picked in the list (ATQ by default), only highlighted
-  const [picked, setPicked] = useState(2)
   const stats = d.stats
   // "[Physical]", "[Magic ×2–4]": the kind, and the hits when there are several
   const skillKind = (x: SkillCardView) =>
@@ -141,7 +139,7 @@ export function GameScreen({
   }, [prev, next, locale, router])
 
   return (
-    <div className="game-screen grid w-full gap-6 px-4 pt-4 pb-10 lg:pb-6 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6">
+    <div className="game-screen grid w-full gap-6 px-4 pt-4 pb-10 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6 lg:pb-6">
       {/* The stage: first on the phone, on the right (and kept in view) on a large screen */}
       <div className="relative grid gap-3 lg:sticky lg:top-[calc(3.5rem+1.5rem)] lg:order-2 lg:h-[calc(100svh-3.5rem-1px-3rem)] lg:min-h-[560px] lg:self-start">
         <StageScene
@@ -270,44 +268,21 @@ export function GameScreen({
               <PoolBar label={statNames[1]} value={stats[1]} tone="sp" />
             </div>
             <div className="grid content-start border-l border-track pl-2.5">
-              {statNames.slice(2).map((n, i) => {
-                const on = picked === i + 2
-                return (
-                  <Button
-                    key={n}
-                    variant="ghost"
-                    aria-pressed={on}
-                    onClick={() => setPicked(i + 2)}
-                    className={cn(
-                      "grid h-7 grid-cols-[12px_32px_minmax(0,1fr)_34px] items-center gap-2 rounded-md px-2 text-left text-sm font-normal max-sm:h-10",
-                      on && "bg-primary/14 hover:bg-primary/18"
-                    )}
-                  >
-                    <Caret on={on} />
-                    <span
-                      className={cn(
-                        "font-medium",
-                        on ? "text-white" : "text-muted-foreground"
-                      )}
-                    >
-                      {n}
-                    </span>
-                    <StatTrack
-                      value={(stats[i + 2] / statMax[i + 2]) * 100}
-                      label={n}
-                      on={on}
-                    />
-                    <span
-                      className={cn(
-                        "text-right font-semibold",
-                        on && "text-primary"
-                      )}
-                    >
-                      {stats[i + 2].toLocaleString(locale)}
-                    </span>
-                  </Button>
-                )
-              })}
+              {statNames.slice(2).map((n, i) => (
+                <div
+                  key={n}
+                  className="grid h-7 grid-cols-[32px_minmax(0,1fr)_34px] items-center gap-2 px-2"
+                >
+                  <span className="font-medium text-muted-foreground">{n}</span>
+                  <StatTrack
+                    value={(stats[i + 2] / statMax[i + 2]) * 100}
+                    label={n}
+                  />
+                  <span className="text-right font-semibold">
+                    {stats[i + 2].toLocaleString(locale)}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -397,41 +372,14 @@ function Pill({ children }: { children: React.ReactNode }) {
   )
 }
 
-/** The small gold caret of the selected row */
-function Caret({ on }: { on: boolean }) {
-  return (
-    <svg
-      aria-hidden
-      width="10"
-      height="10"
-      viewBox="0 0 12 12"
-      className={cn(!on && "invisible")}
-    >
-      <path d="M3 1.5 9 6l-6 4.5z" className="fill-primary" />
-    </svg>
-  )
-}
-
 /** A smooth bar (DESIGN.md): 6px tall, rounded, on the track colour */
-function StatTrack({
-  value,
-  label,
-  on,
-}: {
-  value: number
-  label: string
-  /** Gold when its row is picked */
-  on: boolean
-}) {
+function StatTrack({ value, label }: { value: number; label: string }) {
   return (
     <Progress
       value={Math.min(100, value)}
       aria-label={label}
       className={cn(
-        "**:data-[slot=progress-track]:h-1.5 **:data-[slot=progress-track]:rounded-[3px] **:data-[slot=progress-track]:bg-track",
-        on
-          ? "**:data-[slot=progress-indicator]:bg-primary"
-          : "**:data-[slot=progress-indicator]:bg-foreground/75"
+        "**:data-[slot=progress-indicator]:bg-foreground/75 **:data-[slot=progress-track]:h-1.5 **:data-[slot=progress-track]:rounded-[3px] **:data-[slot=progress-track]:bg-track"
       )}
     />
   )
