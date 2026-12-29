@@ -426,7 +426,7 @@ export function SkillsTable({
 
 /** The stage's size, also kept when no skill is found */
 const STAGE =
-  "-mx-4 -mt-4 h-[320px] shrink-0 rounded-none sm:mx-0 sm:mt-0 sm:rounded-[14px] lg:h-[440px]"
+  "-mx-4 -mt-4 h-[280px] shrink-0 rounded-none sm:mx-0 sm:mt-0 sm:rounded-[14px] lg:h-[370px]"
 
 /** A learner's portrait in its frame; its sprite or avatar when it has none */
 function LearnerPortrait({
