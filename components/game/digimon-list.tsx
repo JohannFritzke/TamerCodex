@@ -186,7 +186,8 @@ export function DigimonList({
         </ToggleGroup>
       </FilterGroup>
 
-      <div className="grid grid-cols-3 gap-2.5">
+      {/* On the phone, DLC ("All content", the longest value) takes its own row at the end */}
+      <div className="grid grid-cols-3 gap-2.5 max-sm:grid-cols-2 max-sm:[&>:nth-child(2)]:order-last max-sm:[&>:nth-child(2)]:col-span-2">
         <SimpleSelect
           id={`${id}-weak`}
           label={t.common.weakTo}

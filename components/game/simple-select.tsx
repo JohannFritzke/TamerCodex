@@ -8,7 +8,7 @@ export interface Option {
   label: string
 }
 
-/** Labeled single select. A `null` option works as "any / all". */
+/** Labeled single select. A `null` option works as "any / all". 44px tall to the touch below lg. */
 export function SimpleSelect({
   id,
   label,
@@ -26,13 +26,13 @@ export function SimpleSelect({
     <Field>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Select items={options} value={value} onValueChange={(v) => onChange((v as string | null) ?? null)}>
-        <SelectTrigger id={id} className="w-full">
+        <SelectTrigger id={id} className="w-full max-lg:data-[size=default]:h-11">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
             {options.map((o) => (
-              <SelectItem key={o.value ?? "__all"} value={o.value}>
+              <SelectItem key={o.value ?? "__all"} value={o.value} className="max-lg:min-h-10 max-lg:text-sm">
                 {o.label}
               </SelectItem>
             ))}
