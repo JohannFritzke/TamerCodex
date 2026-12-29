@@ -67,6 +67,37 @@ export function DigimonAvatar({
 }
 
 /**
+ * The in-game profile portrait in its frame (DESIGN.md): the game's art is cropped at the square's
+ * edge, so it sits in a rounded tile instead of floating on the page.
+ */
+export function Portrait({
+  slug,
+  size,
+  radius,
+  className,
+}: {
+  slug: string
+  size: number
+  /** Corner radius in px; about a fifth of the size by default */
+  radius?: number
+  className?: string
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- static file, already sized
+    <img
+      src={portraitUrl(slug, size > 96 ? 512 : 96)}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      draggable={false}
+      className={cn("portrait-frame shrink-0 object-cover select-none", className)}
+      style={{ width: size, height: size, borderRadius: radius ?? Math.round(size / 4.5) }}
+    />
+  )
+}
+
+/**
  * The game's pixel sprite (2x2 frames of 16px), alternating the two idle frames
  * like a virtual pet. Scaled with pixelated rendering; still when the user prefers less motion.
  */

@@ -42,6 +42,9 @@
     --color-brand: var(--brand);
     --color-brand-foreground: var(--brand-foreground);
     --color-highlight: var(--highlight);
+    --color-hp: var(--hp);
+    --color-sp: var(--sp);
+    --color-track: var(--track);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -78,6 +81,9 @@
     --brand: #6f9bff;
     --brand-foreground: #0f1420;
     --highlight: #f2c94c;
+    --hp: #5fd38d;
+    --sp: #6f9bff;
+    --track: #2a303c;
     --chart-1: #f2c94c;
     --chart-2: #6f9bff;
     --chart-3: #f43f5e;
@@ -114,6 +120,33 @@
     cursor: pointer;
   }
 }
+/* The stage (DESIGN.md, "The Stage Rule"): a soft glow, a field of dots and a checkered floor in
+   perspective, faded at the edges. The Digimon stands at the bottom, on the floor. */
+.stage-scene {
+  background: radial-gradient(ellipse at 50% 42%, #232a3a, var(--background) 72%);
+}
+.stage-dots {
+  background: radial-gradient(circle, rgba(150, 166, 200, 0.55) 1.2px, transparent 1.7px) 0 0 / 14px 14px;
+  -webkit-mask: radial-gradient(closest-side, #000, transparent);
+  mask: radial-gradient(closest-side, #000, transparent);
+}
+.stage-floorwrap {
+  perspective: 420px;
+  perspective-origin: 50% -30%;
+  -webkit-mask: radial-gradient(ellipse 55% 100% at 50% 70%, #000 30%, transparent);
+  mask: radial-gradient(ellipse 55% 100% at 50% 70%, #000 30%, transparent);
+}
+.stage-floor {
+  transform: rotateX(62deg);
+  background:
+    linear-gradient(#8ea2d6 1px, transparent 1px) 50% 0 / 46px 46px,
+    linear-gradient(90deg, #8ea2d6 1px, transparent 1px) 50% 0 / 46px 46px;
+}
+/* The frame of a game portrait: the art is cropped at the square's edge, so it sits in a rounded tile */
+.portrait-frame {
+  background: radial-gradient(circle at 50% 30%, #3b4762, #262d3d);
+}
+
 /* Digimon showcase (Digimon page v2) */
 @keyframes dot-idle {
   0% { background-position: 0 0; }

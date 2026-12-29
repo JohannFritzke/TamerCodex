@@ -8,6 +8,41 @@ import { cn } from "@/lib/utils"
 
 // The stage of the game screens: the floor rings and the Digimon standing on them.
 
+/**
+ * The stage (DESIGN.md): a rounded scene with a soft glow, a field of dots and a checkered floor in
+ * perspective. `className` sets its size; the children go over it.
+ */
+export function StageScene({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"section">) {
+  return (
+    <section
+      className={cn(
+        "stage-scene relative isolate overflow-hidden rounded-[14px]",
+        className
+      )}
+      {...props}
+    >
+      <div
+        aria-hidden
+        className="stage-dots pointer-events-none absolute inset-0 -z-10"
+      />
+      <div
+        aria-hidden
+        className="stage-floorwrap pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[42%]"
+      >
+        <div
+          className="stage-floor absolute opacity-55"
+          style={{ inset: "-40% -40% -10%" }}
+        />
+      </div>
+      {children}
+    </section>
+  )
+}
+
 /** The rings on the floor under a Digimon; `className` sets its size and place */
 export function StageFloor({
   className,

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Figtree, Geist_Mono } from "next/font/google"
+import { Geist, Geist_Mono } from "next/font/google"
 
 import "../globals.css"
 import { SiteFooter, SiteHeader } from "@/components/site/site-header"
@@ -8,7 +8,7 @@ import { getDictionary, getLocale } from "@/lib/dictionaries"
 import { htmlLang, locales } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" })
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 // Root layout for every page. It sits under app/[lang], so /pt and /en each get their own
@@ -38,7 +38,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         "antialiased",
         fontMono.variable,
         "font-sans",
-        figtree.variable
+        geist.variable
       )}
     >
       <body className="flex min-h-svh flex-col">
