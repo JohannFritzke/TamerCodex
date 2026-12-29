@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 
 import { GamePicker } from "@/components/site/game-picker"
@@ -26,14 +27,25 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
         <Link
           href={`/${locale}`}
           aria-label={t.nav.homeLabel}
-          className="flex shrink-0 items-center gap-2 font-semibold"
+          className="flex shrink-0 items-center"
         >
-          <span className="grid size-7 place-items-center rounded-md bg-primary text-xs font-extrabold text-primary-foreground">
-            TC
-          </span>
-          <span className="hidden text-base tracking-[-0.01em] sm:inline">
-            Tamer Codex
-          </span>
+          {/* The book alone on phones, the book and the name from sm */}
+          <Image
+            src="/brand/logo-mark.png"
+            alt="Tamer Codex"
+            width={235}
+            height={163}
+            priority
+            className="h-6 w-auto sm:hidden"
+          />
+          <Image
+            src="/brand/logo.png"
+            alt="Tamer Codex"
+            width={973}
+            height={163}
+            priority
+            className="hidden h-6 w-auto sm:block"
+          />
         </Link>
         <GamePicker labels={{ ...t.game, counts, soon: t.home.pending }} />
         <NavLinks
