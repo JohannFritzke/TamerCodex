@@ -227,7 +227,7 @@ export const pt = {
       "Os 60 melhores da função. Faixas por posição: S = top 6, A = 7º a 15º, B = 16º a 30º, C = 31º a 60º. O número é a nota de 0 a 100 relativa ao melhor.",
   },
   team: {
-    title: "Montador de Time",
+    title: "Montador de time",
     stage: "Time em batalha",
     coverageCaption: "Cobertura",
     example: "Time de exemplo. Troque à vontade.",
@@ -260,6 +260,7 @@ export const pt = {
     attributeTriangle: "Vacina > Vírus > Dados > Vacina",
     missing: "Falta no time",
     allRoles: "Todas as funções cobertas",
+    complete: "Completas",
     roleNames: {
       phys: "Atacante físico",
       mag: "Atacante mágico",

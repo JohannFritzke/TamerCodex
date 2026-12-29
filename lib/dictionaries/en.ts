@@ -260,6 +260,7 @@ export const en: Dictionary = {
     attributeTriangle: "Vaccine > Virus > Data > Vaccine",
     missing: "Missing in the team",
     allRoles: "Every role covered",
+    complete: "Complete",
     roleNames: {
       phys: "Physical attacker",
       mag: "Magic attacker",

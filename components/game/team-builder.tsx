@@ -57,9 +57,9 @@ import {
   DigimonLink,
   ElementIcon,
   Multiplier,
+  Portrait,
 } from "@/components/game/bits"
-import { BigNumber, PanelSection, Screen } from "@/components/game/screen"
-import { DigimonFigure, StageFloor } from "@/components/game/stage"
+import { DigimonFigure, StageScene } from "@/components/game/stage"
 import { ROLE_KEYS, type RoleKey } from "@/lib/analysis"
 import { ELEMENTS } from "@/lib/constants"
 import type { Dictionary } from "@/lib/dictionaries"
@@ -67,7 +67,8 @@ import { fmt, htmlLang, type Locale } from "@/lib/i18n"
 import { ACTIVE_SIZE, TEAM_SIZE, useTeam, type Team } from "@/lib/team-store"
 import type { AnimSize, DigimonMini, LookupNames } from "@/lib/view-types"
 
-// The team builder: the team in the panel, the 3 in battle on the stage with the team's numbers.
+// The team builder (DESIGN.md): the team in cards on the left, the 3 in battle on the stage with the
+// team's numbers under it. On the phone the stage and the numbers come first.
 
 export interface TeamDigimon extends DigimonMini {
   fg: number
@@ -186,7 +187,7 @@ export function TeamBuilder({
   const actions = (i: number) => {
     const isActive = i < ACTIVE_SIZE
     return (
-      <div className="flex shrink-0">
+      <div className="ml-auto flex shrink-0">
         <IconAction
           label={isActive ? t.team.toReserve : t.team.toBattle}
           onClick={() => moveSide(i)}
@@ -202,79 +203,80 @@ export function TeamBuilder({
       </div>
     )
   }
-  const nameLine = (d: TeamDigimon, big?: boolean) => (
-    <span className="flex min-w-0 items-baseline gap-2">
-      <Link
-        href={`/${locale}/digimon/${d.slug}`}
-        className={cn(
-          "truncate font-heading font-medium hover:underline",
-          big ? "text-lg" : "text-sm"
-        )}
-      >
-        {d.name}
-      </Link>
-      <span className="inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
-        <AttributeIcon attr={d.attr} className="size-3.5" />
-        {names.attributes[d.attr]} · {names.generations[d.gen]}
-      </span>
-    </span>
+  const head = (d: TeamDigimon, size: number) => (
+    <div className="flex min-w-0 items-center gap-2.5">
+      {d.icon ? (
+        <Portrait slug={d.slug} size={size} radius={10} />
+      ) : (
+        <DigimonAvatar digimon={d} size={size} />
+      )}
+      <div className="grid min-w-0 gap-0.5">
+        <Link
+          href={`/${locale}/digimon/${d.slug}`}
+          className="truncate text-base font-semibold hover:text-white"
+        >
+          {d.name}
+        </Link>
+        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <AttributeIcon attr={d.attr} className="size-3" />
+          {`${names.attributes[d.attr]} · ${names.generations[d.gen]}`}
+        </span>
+      </div>
+    </div>
+  )
+  const addSlot = (i: number) => (
+    <Button
+      key={i}
+      variant="outline"
+      className="h-11 w-full rounded-xl border-dashed border-[#333a48] bg-transparent text-sm font-normal text-muted-foreground hover:bg-[#1f2430]"
+      onClick={() => setPicking(i)}
+    >
+      <PlusIcon data-icon="inline-start" />
+      {t.team.add}
+    </Button>
   )
 
   const battleSlot = (i: number) => {
     const d = team[i] != null ? byId.get(team[i]!) : undefined
-    if (!d) {
-      return (
-        <Button
-          key={i}
-          variant="outline"
-          className="h-[104px] w-full rounded-none border-dashed text-muted-foreground"
-          onClick={() => setPicking(i)}
-        >
-          <PlusIcon data-icon="inline-start" />
-          {t.team.add}
-        </Button>
-      )
-    }
+    if (!d) return addSlot(i)
     const weak = ELEMENTS.filter((_, j) => d.res[j] > 1)
     return (
       <div
         key={i}
-        className="grid h-[104px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border px-1"
+        className="flex flex-col gap-2.5 rounded-xl border bg-card p-3"
       >
-        <span className="rounded-full ring-2 ring-brand ring-offset-2 ring-offset-card">
-          <DigimonAvatar digimon={d} size={52} />
-        </span>
-        <div className="grid min-w-0 gap-1.5">
-          {nameLine(d, true)}
-          <div className="grid grid-cols-2 gap-3 text-xs tabular-nums">
-            <Bar
-              label={names.stats.hp}
-              value={nf.format(d.stats[0])}
-              pct={(d.stats[0] / maxHp) * 100}
-              tone="hp"
-            />
-            <Bar
-              label={names.stats.sp}
-              value={nf.format(d.stats[1])}
-              pct={(d.stats[1] / maxSp) * 100}
-              tone="sp"
-            />
-          </div>
-          <div className="flex min-h-5 flex-wrap gap-1 overflow-hidden">
-            {d.roles.map((k) => (
-              <Badge key={k} variant="secondary" className="h-5 text-[11px]">
-                {t.team.roleNames[k]}
-              </Badge>
-            ))}
-          </div>
-        </div>
-        <div className="grid justify-items-end gap-1.5 self-stretch py-2">
+        <div className="flex items-center gap-2.5">
+          {head(d, 44)}
           {actions(i)}
-          <span className="mt-auto flex items-center gap-1 text-xs text-muted-foreground">
+        </div>
+        <div className="grid grid-cols-2 gap-3 text-[13px] tabular-nums">
+          <Bar
+            label={names.stats.hp}
+            value={nf.format(d.stats[0])}
+            pct={(d.stats[0] / maxHp) * 100}
+            tone="hp"
+          />
+          <Bar
+            label={names.stats.sp}
+            value={nf.format(d.stats[1])}
+            pct={(d.stats[1] / maxSp) * 100}
+            tone="sp"
+          />
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          {d.roles.map((k) => (
+            <span
+              key={k}
+              className="rounded-md bg-accent px-2 py-[3px] text-[#dfe4ee]"
+            >
+              {t.team.roleNames[k]}
+            </span>
+          ))}
+          <span className="ml-auto flex items-center gap-[5px] text-muted-foreground">
             {t.common.weakTo}
             {weak.length
               ? weak.map((e) => (
-                  <ElementIcon key={e} element={e} className="size-4" />
+                  <ElementIcon key={e} element={e} className="size-3.5" />
                 ))
               : ` ${t.common.none}`}
           </span>
@@ -285,26 +287,13 @@ export function TeamBuilder({
 
   const reserveSlot = (i: number) => {
     const d = team[i] != null ? byId.get(team[i]!) : undefined
-    if (!d) {
-      return (
-        <Button
-          key={i}
-          variant="outline"
-          className="h-11 w-full rounded-none border-dashed text-muted-foreground"
-          onClick={() => setPicking(i)}
-        >
-          <PlusIcon data-icon="inline-start" />
-          {t.team.add}
-        </Button>
-      )
-    }
+    if (!d) return addSlot(i)
     return (
       <div
         key={i}
-        className="flex h-11 items-center gap-2.5 border-b border-border px-1"
+        className="flex items-center gap-2.5 rounded-xl border bg-card px-3 py-1.5"
       >
-        <DigimonAvatar digimon={d} size={30} />
-        <span className="min-w-0 flex-1">{nameLine(d)}</span>
+        {head(d, 32)}
         {actions(i)}
       </div>
     )
@@ -320,140 +309,153 @@ export function TeamBuilder({
     keys.map((k) => t.team.roleNames[k]).join(", ")
   const reserveCount = team.slice(ACTIVE_SIZE).filter((x) => x != null).length
 
-  const panelContent = (
-    <>
-      {isExample && (
-        <p className="text-xs text-muted-foreground">{t.team.example}</p>
-      )}
-      <PanelSection
-        title={t.team.active}
-        aside={`${active.length}/${ACTIVE_SIZE}`}
-      >
-        <div className="grid gap-1 pt-1">{[0, 1, 2].map(battleSlot)}</div>
-      </PanelSection>
-      <PanelSection
-        title={t.team.reserve}
-        aside={`${reserveCount}/${TEAM_SIZE - ACTIVE_SIZE}`}
-      >
-        <div className="grid gap-1 pt-1">{[3, 4, 5].map(reserveSlot)}</div>
-      </PanelSection>
-      <div className="mt-auto flex flex-wrap gap-2">
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={() => setTeam(Array(TEAM_SIZE).fill(null))}
-        >
-          {t.team.clear}
-        </Button>
-        <Button variant="outline" size="lg" onClick={share}>
-          {copied ? (
-            <CheckIcon data-icon="inline-start" />
-          ) : (
-            <LinkIcon data-icon="inline-start" />
-          )}
-          {copied ? t.team.copied : t.team.share}
-        </Button>
-      </div>
-    </>
+  const groupHead = (title: string, count: string) => (
+    <div className="flex items-baseline justify-between">
+      <h2 className="text-[15px] font-semibold">{title}</h2>
+      <span className="text-[13px] text-muted-foreground tabular-nums">
+        {count}
+      </span>
+    </div>
   )
 
-  return (
-    <Screen title={t.team.title} panel={panelContent}>
-      <span className="absolute top-1 left-0 z-10 text-sm text-muted-foreground">
+  const stage = (
+    <StageScene
+      aria-label={t.team.stage}
+      className="h-[290px] shrink-0 sm:h-[400px] lg:h-auto lg:min-h-[480px] lg:flex-1"
+    >
+      <span className="absolute top-3 left-3.5 z-10 text-xs text-muted-foreground lg:top-4 lg:left-[18px] lg:text-sm">
         {t.team.stage}
       </span>
-      <BigNumber value={`${analysis.pct}%`} caption={t.team.coverageCaption} />
-
-      {/* The 3 in battle on the stage; an empty place opens the picker */}
-      <div className="grid min-h-0 flex-1 grid-cols-3 items-end gap-6 pt-28 pb-6">
+      {/* The 3 in battle on the floor; an empty place opens the picker */}
+      <div className="absolute inset-x-1.5 top-10 bottom-3 grid grid-cols-3 gap-1 lg:inset-x-6 lg:top-12 lg:bottom-[22px] lg:gap-3">
         {[0, 1, 2].map((i) => {
           const d = team[i] != null ? byId.get(team[i]!) : undefined
           return (
             <div
               key={i}
-              className="flex h-full min-h-0 flex-col items-center justify-end"
+              className="flex min-h-0 min-w-0 flex-col items-center justify-end gap-1.5 lg:gap-2.5"
             >
-              <span className="relative flex min-h-0 w-full flex-1 items-end justify-center">
-                <StageFloor className="absolute bottom-0 left-1/2 h-12 w-[90%] -translate-x-1/2 translate-y-1/2" />
-                {d ? (
-                  <DigimonFigure
-                    d={d}
-                    anim={d.anim && { ...d.anim, share: 0.85 }}
-                    dot={d.dot}
-                    dotSize={130}
-                    className="relative size-full"
-                  />
-                ) : (
-                  <Button
-                    variant="outline"
-                    className="relative mb-6 size-24 rounded-full border-dashed text-muted-foreground"
-                    aria-label={t.team.add}
-                    onClick={() => setPicking(i)}
-                  >
-                    <PlusIcon />
-                  </Button>
-                )}
-              </span>
-              <span className="mt-8 h-7 truncate font-heading text-lg">
+              {d ? (
+                <DigimonFigure
+                  d={d}
+                  anim={d.anim && { ...d.anim, share: 0.85 }}
+                  dot={d.dot}
+                  dotSize={130}
+                  className="relative min-h-0 w-full flex-1"
+                />
+              ) : (
+                <Button
+                  variant="outline"
+                  className="mb-4 size-16 rounded-full border-dashed bg-transparent text-muted-foreground lg:size-24"
+                  aria-label={t.team.add}
+                  onClick={() => setPicking(i)}
+                >
+                  <PlusIcon />
+                </Button>
+              )}
+              <span className="h-5 w-full truncate text-center text-xs font-semibold lg:h-6 lg:text-base">
                 {d?.name}
               </span>
             </div>
           )
         })}
       </div>
+    </StageScene>
+  )
 
-      {/* The team's numbers; each opens its details */}
-      <div className="grid gap-2 sm:grid-cols-[1.4fr_1fr_1fr]">
-        <Summary label={t.team.coverage} onClick={() => setPanel("coverage")}>
-          <span className="flex items-baseline gap-2">
-            <span className="font-heading text-3xl text-highlight tabular-nums">
-              {analysis.pct}%
-            </span>
-            <span className="text-xs text-muted-foreground">
-              {t.team.coverageShort}
-            </span>
-          </span>
-          <span className="flex gap-1">
-            {ELEMENTS.map((e) => (
-              <ElementIcon
-                key={e}
-                element={e}
-                className={cn(
-                  "size-4",
-                  !analysis.elements.has(e) && "opacity-25 grayscale"
-                )}
-              />
-            ))}
-          </span>
-        </Summary>
-        <Summary label={t.team.sharedWeak} onClick={() => setPanel("weak")}>
-          <span
-            className={cn(
-              "font-heading text-3xl tabular-nums",
-              sharedWeak.length > 0 && "text-destructive"
-            )}
+  const summaries = (
+    <div className="flex flex-wrap gap-2.5 *:flex-[1_1_140px] lg:*:flex-[1_1_200px]">
+      <Summary label={t.team.coverage} onClick={() => setPanel("coverage")}>
+        <span className="text-[22px] font-bold text-primary tabular-nums lg:text-[28px]">
+          {analysis.pct}%
+        </span>
+        <span className="text-[13px] text-muted-foreground">
+          {t.team.coverageShort}
+        </span>
+      </Summary>
+      <Summary label={t.team.sharedWeak} onClick={() => setPanel("weak")}>
+        <span
+          className={cn(
+            "text-[22px] font-bold tabular-nums lg:text-[28px]",
+            sharedWeak.length > 0 && "text-[#ffa3ae]"
+          )}
+        >
+          {sharedWeak.length}
+        </span>
+        <span className="truncate text-[13px] text-muted-foreground">
+          {sharedWeak.length
+            ? sharedWeak.map((e) => names.elements[e]).join(", ")
+            : t.team.noShared}
+        </span>
+      </Summary>
+      <Summary label={t.team.roles} onClick={() => setPanel("roles")}>
+        <span className="text-[22px] font-bold tabular-nums lg:text-[28px]">
+          {missing.length
+            ? `${ROLE_KEYS.length - missing.length}/${ROLE_KEYS.length}`
+            : t.team.complete}
+        </span>
+        <span className="truncate text-[13px] text-muted-foreground">
+          {missing.length
+            ? `${t.team.missing}: ${roleNames(missing)}`
+            : t.team.allRoles}
+        </span>
+      </Summary>
+    </div>
+  )
+
+  return (
+    <div className="game-screen grid w-full gap-4 px-4 pt-4 pb-6 lg:min-h-[calc(100svh-3.5rem-1px)] lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6">
+      <section className="flex min-w-0 flex-col gap-4">
+        <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.02em] lg:text-[40px] lg:leading-[1.05] lg:tracking-[-0.025em]">
+          {t.team.title}
+        </h1>
+        {/* On the phone the stage and the numbers come first */}
+        <div className="flex flex-col gap-4 lg:hidden">
+          {stage}
+          {summaries}
+        </div>
+        {isExample && (
+          <p className="text-[13px] text-muted-foreground">{t.team.example}</p>
+        )}
+        <div className="flex flex-col gap-2.5">
+          {groupHead(t.team.active, `${active.length}/${ACTIVE_SIZE}`)}
+          {[0, 1, 2].map(battleSlot)}
+        </div>
+        <div className="flex flex-col gap-2">
+          {groupHead(
+            t.team.reserve,
+            `${reserveCount}/${TEAM_SIZE - ACTIVE_SIZE}`
+          )}
+          {[3, 4, 5].map(reserveSlot)}
+        </div>
+        <div className="mt-auto grid grid-cols-2 gap-2">
+          <Button
+            variant="outline"
+            className="h-11 lg:h-[38px]"
+            onClick={() => setTeam(Array(TEAM_SIZE).fill(null))}
           >
-            {sharedWeak.length}
-          </span>
-          <span className="truncate text-xs text-muted-foreground">
-            {sharedWeak.length
-              ? sharedWeak.map((e) => names.elements[e]).join(", ")
-              : t.team.noShared}
-          </span>
-        </Summary>
-        <Summary label={t.team.roles} onClick={() => setPanel("roles")}>
-          <span className="font-heading text-3xl tabular-nums">
-            {missing.length
-              ? `${ROLE_KEYS.length - missing.length}/${ROLE_KEYS.length}`
-              : "✓"}
-          </span>
-          <span className="truncate text-xs text-muted-foreground">
-            {missing.length
-              ? `${t.team.missing}: ${roleNames(missing)}`
-              : t.team.allRoles}
-          </span>
-        </Summary>
-      </div>
+            {t.team.clear}
+          </Button>
+          <Button
+            variant="outline"
+            className="h-11 lg:h-[38px]"
+            onClick={share}
+          >
+            {copied ? (
+              <CheckIcon data-icon="inline-start" />
+            ) : (
+              <LinkIcon data-icon="inline-start" />
+            )}
+            {copied ? t.team.copied : t.team.share}
+          </Button>
+        </div>
+      </section>
+
+      {/* On a large screen: the stage fills the column, the numbers end level with the buttons */}
+      <section className="hidden min-w-0 flex-col gap-4 lg:flex">
+        {stage}
+        {summaries}
+      </section>
 
       <Dialog open={panel != null} onOpenChange={(o) => !o && setPanel(null)}>
         <DialogContent className="max-h-[calc(100svh-2rem)] overflow-y-auto sm:max-w-3xl">
@@ -618,7 +620,7 @@ export function TeamBuilder({
           </CommandList>
         </Command>
       </CommandDialog>
-    </Screen>
+    </div>
   )
 }
 
@@ -635,19 +637,19 @@ function Bar({
   tone: "hp" | "sp"
 }) {
   return (
-    <span className="grid gap-0.5">
+    <span className="grid gap-1">
       <span className="flex justify-between">
         <span className="text-muted-foreground">{label}</span>
-        <span>{value}</span>
+        <span className="font-semibold">{value}</span>
       </span>
       <Progress
         value={pct}
         aria-label={label}
         className={cn(
-          "**:data-[slot=progress-track]:h-1 **:data-[slot=progress-track]:rounded-none **:data-[slot=progress-track]:bg-muted",
+          "**:data-[slot=progress-track]:h-1.5 **:data-[slot=progress-track]:rounded-[3px] **:data-[slot=progress-track]:bg-track",
           tone === "hp"
-            ? "**:data-[slot=progress-indicator]:bg-primary"
-            : "**:data-[slot=progress-indicator]:bg-brand"
+            ? "**:data-[slot=progress-indicator]:bg-hp"
+            : "**:data-[slot=progress-indicator]:bg-sp"
         )}
       />
     </span>
@@ -668,9 +670,9 @@ function Summary({
     <button
       type="button"
       onClick={onClick}
-      className="grid min-w-0 cursor-pointer content-start gap-1.5 border border-border bg-card px-3.5 py-3 text-left transition-colors outline-none hover:border-brand focus-visible:ring-2 focus-visible:ring-ring"
+      className="grid min-w-0 cursor-pointer content-start gap-1 rounded-xl border bg-card px-3.5 py-3 text-left transition-colors outline-none hover:bg-[#1f2430] focus-visible:ring-2 focus-visible:ring-ring lg:gap-1.5 lg:px-4 lg:py-3.5"
     >
-      <span className="text-xs text-muted-foreground">{label}</span>
+      <span className="text-[13px] text-muted-foreground">{label}</span>
       {children}
     </button>
   )

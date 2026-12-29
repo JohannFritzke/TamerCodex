@@ -212,13 +212,10 @@ export function SkillsTable({
     ))
 
   return (
-    <div className="game-screen flex w-full flex-col gap-5 px-4 pt-4 pb-10 lg:px-8 lg:pt-6">
+    <div className="game-screen flex w-full flex-col gap-5 px-4 pt-4 pb-10 lg:h-[calc(100svh-3.5rem-1px)] lg:px-8 lg:pt-6 lg:pb-6">
       {sel ? (
         <>
-          <StageScene
-            aria-label={sel.name}
-            className="-mx-4 -mt-4 h-[320px] rounded-none sm:mx-0 sm:mt-0 sm:rounded-[14px] lg:h-[440px]"
-          >
+          <StageScene aria-label={sel.name} className={STAGE}>
             {learner && (
               <>
                 <DigimonFigure
@@ -279,16 +276,19 @@ export function SkillsTable({
           </div>
         </>
       ) : (
-        <Empty className="border">
-          <EmptyHeader>
-            <EmptyTitle>{k.empty}</EmptyTitle>
-            <EmptyDescription>{t.list.emptyDescription}</EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        // The same room as the stage, so the list below does not move
+        <StageScene className={STAGE}>
+          <Empty className="absolute inset-0 z-10">
+            <EmptyHeader>
+              <EmptyTitle>{k.empty}</EmptyTitle>
+              <EmptyDescription>{t.list.emptyDescription}</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        </StageScene>
       )}
 
       {/* The list */}
-      <section className="flex flex-col gap-3 max-lg:mt-2 max-lg:border-t max-lg:pt-[18px]">
+      <section className="flex flex-col gap-3 max-lg:mt-2 max-lg:border-t max-lg:pt-[18px] lg:min-h-0 lg:flex-1">
         <div className="flex flex-wrap items-end gap-3">
           <h2 className="text-[22px] font-bold tabular-nums max-lg:text-xl">
             {fmt(t.common.countSkills, { n: list.length })}
@@ -365,61 +365,68 @@ export function SkillsTable({
           </div>
         </div>
 
-        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-          {list.slice(0, shownCount).map((s) => {
-            const on = s.id === sel?.id
-            return (
-              <button
-                key={s.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => pick(s.id)}
-                className={cn(
-                  "grid h-[46px] grid-cols-[20px_minmax(0,1fr)_auto_auto] items-center gap-2.5 rounded-xl border px-3.5 text-left transition-colors hover:bg-[#1f2430] max-sm:h-[52px]",
-                  on
-                    ? "border-primary/50 bg-primary/8 hover:bg-primary/12"
-                    : "bg-card"
-                )}
-              >
-                <ElementIcon
-                  element={s.element}
-                  className={s.element ? "size-[18px]" : "mx-1.5 size-2"}
-                />
-                <span className="grid min-w-0">
-                  <span
-                    className={cn(
-                      "truncate text-sm",
-                      on ? "font-semibold" : "font-medium"
-                    )}
-                  >
-                    {s.name}
+        {/* On a large screen the list scrolls in its own box, under the stage */}
+        <div className="lg:-mr-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-2">
+          <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+            {list.slice(0, shownCount).map((s) => {
+              const on = s.id === sel?.id
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => pick(s.id)}
+                  className={cn(
+                    "grid h-[46px] grid-cols-[20px_minmax(0,1fr)_auto_auto] items-center gap-2.5 rounded-xl border px-3.5 text-left transition-colors hover:bg-[#1f2430] max-sm:h-[52px]",
+                    on
+                      ? "border-primary/50 bg-primary/8 hover:bg-primary/12"
+                      : "bg-card"
+                  )}
+                >
+                  <ElementIcon
+                    element={s.element}
+                    className={s.element ? "size-[18px]" : "mx-1.5 size-2"}
+                  />
+                  <span className="grid min-w-0">
+                    <span
+                      className={cn(
+                        "truncate text-sm",
+                        on ? "font-semibold" : "font-medium"
+                      )}
+                    >
+                      {s.name}
+                    </span>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {kindLabel(s)}
+                      {s.target && ` · ${s.target}`}
+                    </span>
                   </span>
-                  <span className="truncate text-xs text-muted-foreground">
-                    {kindLabel(s)}
-                    {s.target && ` · ${s.target}`}
+                  <span className="text-[13px] text-muted-foreground">
+                    {s.power != null ? `${t.common.power} ${s.power}` : ""}
                   </span>
-                </span>
-                <span className="text-[13px] text-muted-foreground">
-                  {s.power != null ? `${t.common.power} ${s.power}` : ""}
-                </span>
-                <span className="w-9 text-right text-base font-bold text-primary tabular-nums">
-                  {s.sp}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-        {hasMore && (
-          <div ref={sentinel} className="flex justify-center py-4">
-            <Button variant="outline" onClick={showMore}>
-              {t.common.showMore}
-            </Button>
+                  <span className="w-9 text-right text-base font-bold text-primary tabular-nums">
+                    {s.sp}
+                  </span>
+                </button>
+              )
+            })}
           </div>
-        )}
+          {hasMore && (
+            <div ref={sentinel} className="flex justify-center py-4">
+              <Button variant="outline" onClick={showMore}>
+                {t.common.showMore}
+              </Button>
+            </div>
+          )}
+        </div>
       </section>
     </div>
   )
 }
+
+/** The stage's size, also kept when no skill is found */
+const STAGE =
+  "-mx-4 -mt-4 h-[320px] shrink-0 rounded-none sm:mx-0 sm:mt-0 sm:rounded-[14px] lg:h-[440px]"
 
 /** A learner's portrait in its frame; its sprite or avatar when it has none */
 function LearnerPortrait({
