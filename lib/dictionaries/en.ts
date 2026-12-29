@@ -223,6 +223,8 @@ export const en: Dictionary = {
       spd: "SPD at level 99.",
       sup: "Number of healing and support skills; SPI breaks ties.",
     },
+    tierName: "Tier {tier}",
+    tierFromTo: "{from}th to {to}th",
     tierNote:
       "Top 60 for the role. Tiers by position: S = top 6, A = 7th–15th, B = 16th–30th, C = 31st–60th. The number is the 0–100 score relative to the best.",
   },

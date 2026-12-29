@@ -223,6 +223,8 @@ export const pt = {
       spd: "VEL no nível 99.",
       sup: "Quantidade de skills de cura e suporte; ESP desempata.",
     },
+    tierName: "Faixa {tier}",
+    tierFromTo: "{from}º a {to}º",
     tierNote:
       "Os 60 melhores da função. Faixas por posição: S = top 6, A = 7º a 15º, B = 16º a 30º, C = 31º a 60º. O número é a nota de 0 a 100 relativa ao melhor.",
   },
