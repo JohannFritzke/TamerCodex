@@ -118,8 +118,14 @@ export const DW_STAGE_HEIGHT: Record<DwStage, { lg: number; sm: number; box: num
 }
 
 /**
+ * The scales the Digimon page uses: each splits into the 2× or 3× upscaled loop (dwHdFactor), shown
+ * in whole steps from there
+ */
+const DW_SCALES = [1, 2, 3, 4, 6, 8]
+
+/**
  * How many times to enlarge a sprite so its idle body comes near `target` px tall (rather over than
- * under): a whole number, so the pixels stay square, and never past what fits (maxH × maxW)
+ * under): one of DW_SCALES, so the pixels stay square, and never past what fits (maxH × maxW)
  */
 export function dwScale(
   body: Body,
@@ -127,16 +133,29 @@ export function dwScale(
   most: number,
   maxH: number,
   maxW: number,
-  /** Steps up or down from data/manual/dwdd-sizes.json, for the ones the rule gets wrong */
+  /** Steps up or down DW_SCALES from data/manual/dwdd-sizes.json, for the ones the rule gets wrong */
   step = 0
 ) {
   const bw = body[2] - body[0]
   const bh = body[3] - body[1]
+  const scales = DW_SCALES.filter((s) => s <= most)
+  const fits = (s: number, h: number) => s * bh <= h && s * bw <= maxW
   // Rounded up from .35: rounding to the nearest left Greymon and Angemon at 2× and too small
-  let s = Math.min(most, Math.max(1, Math.floor(target / bh + 0.65) + step))
-  while (s > 1 && (s * bh > maxH || s * bw > maxW)) s--
-  return s
+  const want = Math.min(most, Math.max(1, Math.floor(target / bh + 0.65)))
+  let i = scales.findLastIndex((s) => s <= want)
+  while (i > 0 && !fits(scales[i], maxH)) i--
+  if (step) {
+    const auto = i
+    i = Math.min(scales.length - 1, Math.max(0, i + step))
+    // A step up may go a little past the height limit: the tall Megas it is for (Beelzemon Blast
+    // Mode, Cherubimon…) would otherwise stay at 2×, well under the other Megas
+    while (i > auto && !fits(scales[i], maxH * 1.12)) i--
+  }
+  return scales[i]
 }
+
+/** Which upscaled loop (pipeline/dwdd/pixelscale.py) to show at page scale s: 2×, 3× or the original */
+export const dwHdFactor = (s: number) => (s % 2 === 0 ? 2 : s % 3 === 0 ? 3 : 1)
 
 export type DwVersion = "dawn" | "dusk"
 export const DW_VERSIONS: DwVersion[] = ["dawn", "dusk"]
@@ -190,3 +209,6 @@ export interface DwCard {
 export const dwSpriteUrl = (id: number) => `/dwdd/sprite/${id}.png`
 export const dwAnimUrl = (id: number, anim: "idle" | "attack" | "hurt" = "idle") =>
   `/dwdd/anim/${id}${anim === "idle" ? "" : `-${anim}`}.webp`
+/** The idle loop upscaled 2× or 3× by the pipeline, for the Digimon page */
+export const dwIdleUrl = (id: number, factor: number) =>
+  `/dwdd/anim/${id}${factor > 1 ? `@${factor}x` : ""}.webp`

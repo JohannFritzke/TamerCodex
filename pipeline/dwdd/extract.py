@@ -15,6 +15,7 @@ import os
 import struct
 import sys
 
+from pixelscale import soft_scale
 from rom import Rom, blocks, bounds, nanr, nclr, ncer, ncgr, pak, render, text_table
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -206,7 +207,8 @@ def main():
 
 
 def sprites(rom, digimon, names):
-    """Battle sprites: a still of the first idle frame (PNG) and the idle, attack and hurt loops (lossless WebP), native size."""
+    """Battle sprites: a still of the first idle frame (PNG) and the idle, attack and hurt loops (lossless WebP), native size.
+    The idle loop is also saved upscaled 2x and 3x (<id>@2x.webp, <id>@3x.webp, pixelscale.soft_scale) for the Digimon page."""
     entries = pak(rom.file("dat/BTCHR.PAK"))
     # Groups follow the character ids from 65 up, skipping the empty ("Undecided") ids; group 0 is the DigiEgg
     real = [i for i in range(65, len(names)) if names[i] not in ("", "Undecided")]
@@ -240,9 +242,13 @@ def sprites(rom, digimon, names):
                 boxes = [b for b in boxes if b] or [(0, 0, frames[0].width, frames[0].height)]
                 body = [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]
                 frames[0].save(os.path.join(sdir, f"{d['id']}.png"), optimize=True)
-            frames[0].save(os.path.join(adir, f"{d['id']}{suffix}.webp"), save_all=True, append_images=frames[1:],
-                           duration=[max(1, round(t * 1000 / 60)) for _, t in seq], loop=0, lossless=True,
-                           quality=100, method=6, disposal=2)
+            durations = [max(1, round(t * 1000 / 60)) for _, t in seq]
+            versions = [("", frames)]
+            if k == 0:
+                versions += [(f"@{n}x", [soft_scale(f, n) for f in frames]) for n in (2, 3)]
+            for tag, fs in versions:
+                fs[0].save(os.path.join(adir, f"{d['id']}{suffix}{tag}.webp"), save_all=True, append_images=fs[1:],
+                           duration=durations, loop=0, lossless=True, quality=100, method=6, disposal=2)
             anims[suffix.lstrip("-") or "idle"] = True
         meta[d["id"]] = {"w": box[2] - box[0], "h": box[3] - box[1], "body": body, "anims": sorted(anims)}
     with open(os.path.join(ROOT, "data", "dist", "dwdd", "sprites.json"), "w", encoding="utf-8") as f:

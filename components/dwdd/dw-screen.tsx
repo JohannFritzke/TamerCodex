@@ -18,7 +18,8 @@ import {
   DW_ELEMENT_ICON,
   DW_ELEMENTS,
   DW_STATS,
-  dwAnimUrl,
+  dwHdFactor,
+  dwIdleUrl,
   dwScale,
   DW_STAGE_HEIGHT,
   type Body,
@@ -75,7 +76,8 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
   }, [data.prev, data.next, locale, router])
 
   // Sized by its idle body (the file's box also holds the reach of the attack), to the height of its
-  // stage: a baby small, a Mega big. Whole-number scales only, so the pixels stay square
+  // stage: a baby small, a Mega big. Whole-number scales only, so the pixels stay square. The file is
+  // the loop upscaled 2× or 3× with gently rounded stair steps, shown in whole steps from there
   const [x0, y0, x1, y1] = sprite.body
   const tall = DW_STAGE_HEIGHT[d.stage]
   const lg = dwScale(sprite.body, tall.lg, 8, 500, 720, sprite.step)
@@ -102,16 +104,19 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
                 } as React.CSSProperties
               }
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- an animated WebP, shown pixel for pixel */}
-              <img
-                src={dwAnimUrl(d.id, "idle")}
-                alt={d.name}
-                draggable={false}
-                fetchPriority="high"
-                width={sprite.w * lg}
-                height={sprite.h * lg}
-                className="absolute top-[calc(var(--y0)*var(--s)*-1px)] left-[calc(var(--x0)*var(--s)*-1px)] h-[calc(var(--h)*var(--s)*1px)] w-[calc(var(--w)*var(--s)*1px)] max-w-none drop-shadow-[0_20px_30px_rgba(0,0,0,0.6)] [image-rendering:pixelated]"
-              />
+              <picture>
+                <source media="(min-width: 64rem)" srcSet={dwIdleUrl(d.id, dwHdFactor(lg))} />
+                {/* An animated WebP shown pixel for pixel: nothing for next/image to do */}
+                <img
+                  src={dwIdleUrl(d.id, dwHdFactor(sm))}
+                  alt={d.name}
+                  draggable={false}
+                  fetchPriority="high"
+                  width={sprite.w * lg}
+                  height={sprite.h * lg}
+                  className="absolute top-[calc(var(--y0)*var(--s)*-1px)] left-[calc(var(--x0)*var(--s)*-1px)] h-[calc(var(--h)*var(--s)*1px)] w-[calc(var(--w)*var(--s)*1px)] max-w-none drop-shadow-[0_20px_30px_rgba(0,0,0,0.6)] [image-rendering:pixelated]"
+                />
+              </picture>
             </span>
           </div>
         </StageScene>
