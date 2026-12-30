@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { DwScreen, type DwScreenData } from "@/components/dwdd/dw-screen"
 import { getDictionary, getLocale } from "@/lib/dictionaries"
 import { dwSlug, getDw, specialOf, spriteOf } from "@/lib/dwdd"
-import { DW_STAGES, DW_STATS, type DwMove } from "@/lib/dwdd-types"
+import { DW_STAGES, STAT_COLUMNS, type DwMove } from "@/lib/dwdd-types"
 
 // A Digimon of Dawn/Dusk. Prerendered for every Digimon in both languages.
 export function generateStaticParams() {
@@ -25,6 +25,9 @@ export async function generateMetadata(props: PageProps<"/[lang]/dawn-dusk/[slug
   return { title: `${d.name} · ${t.dw.short}` }
 }
 
+/** Digimon shown on each side of this one in the strip above the stage */
+const AROUND = 3
+
 /** Field Guide order (stage, then id), for the arrows */
 let orderCache: string[] | null = null
 const order = () =>
@@ -34,7 +37,7 @@ const order = () =>
 
 let maxCache: number[] | null = null
 const statMax = () =>
-  (maxCache ??= DW_STATS.map((s) => Math.max(...getDw().digimon.map((d) => d.stats[s]))))
+  (maxCache ??= STAT_COLUMNS.map((s) => Math.max(...getDw().digimon.map((d) => d.stats[s]))))
 
 export default async function DawnDuskDigimonPage(props: PageProps<"/[lang]/dawn-dusk/[slug]">) {
   const d = await findDigimon(props)
@@ -59,6 +62,13 @@ export default async function DawnDuskDigimonPage(props: PageProps<"/[lang]/dawn
     statMax: statMax(),
     prev: order()[at - 1] ?? null,
     next: order()[at + 1] ?? null,
+    around: order()
+      .slice(Math.max(0, at - AROUND), at + AROUND + 1)
+      .map((s) => {
+        const x = dw.bySlug.get(s)!
+        const { w, h, body, boost } = spriteOf(x)
+        return { slug: s, name: x.name, id: x.id, stage: x.stage, w, h, body, boost, current: s === slug }
+      }),
   }
   return <DwScreen data={data} locale={locale} t={t} />
 }

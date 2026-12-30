@@ -8,7 +8,7 @@ import { cardOf, lookupNames } from "@/lib/views"
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDictionary()
-  return { title: t.nav.digimon }
+  return { title: `${t.screen.title} · ${t.game.full}` }
 }
 
 export default async function DigimonListPage() {

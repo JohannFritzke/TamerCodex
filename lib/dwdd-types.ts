@@ -24,6 +24,8 @@ export const DW_ROLES = ["balance", "attacker", "tank", "technical", "speed", "h
 
 /** The six stats with bars, then the two shown as figures */
 export const DW_STATS = ["hp", "mp", "atk", "def", "spi", "spd"] as const
+/** The stats the Digimon page draws a bar for, in order; statMax follows this order */
+export const STAT_COLUMNS = [...DW_STATS, "apt"] as const
 export type DwStat = (typeof DW_STATS)[number] | "eva" | "apt"
 
 /** Elements in the order the page shows them */

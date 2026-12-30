@@ -1,12 +1,5 @@
 "use client"
 
-import {
-  CircleDotIcon,
-  CircleIcon,
-  MinusIcon,
-  TriangleIcon,
-  XIcon,
-} from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
@@ -31,6 +24,7 @@ import {
   Portrait,
 } from "@/components/game/bits"
 import { AddToTeamButton } from "@/components/game/digimon-client"
+import { ResistIcon, ResistRow } from "@/components/game/resist"
 import { AnimStage, StageScene } from "@/components/game/stage"
 import { EvolutionMap } from "@/components/game/evolution-map"
 import { hitsText, kindName } from "@/components/game/skill-item"
@@ -251,7 +245,7 @@ export function GameScreen({
               {fmt(s.number, { n: String(d.fg).padStart(3, "0") })}
             </span>
             <Pill>
-              <AttributeIcon attr={d.attribute.id} className="size-3.5" />
+              <AttributeIcon attr={d.attribute.id} className="size-[18px]" />
               {d.attribute.name}
             </Pill>
             <Pill>{d.generation}</Pill>
@@ -365,7 +359,7 @@ function Pill({ children }: { children: React.ReactNode }) {
   return (
     <Badge
       variant="secondary"
-      className="h-auto gap-1.5 rounded-full bg-accent px-2.5 py-0.5 text-sm font-normal text-[#dfe4ee]"
+      className="h-auto gap-1.5 rounded-full border border-[#3b4356] bg-[#262c3a] px-2.5 py-0.5 text-sm font-normal text-[#e8ecf4] shadow-sm shadow-black/40"
     >
       {children}
     </Badge>
@@ -463,75 +457,6 @@ function DlcBadge({ label, text }: { label: string; text: string }) {
         {text}
       </PopoverContent>
     </Popover>
-  )
-}
-
-function ResistRow({
-  title,
-  children,
-}: {
-  title: string
-  children: React.ReactNode
-}) {
-  return (
-    <div className="grid min-w-0 content-start gap-1.5">
-      <span className="justify-self-start rounded bg-[#1f2430] px-2 py-0.5 text-[13px] text-[#dfe4ee]">
-        {title}
-      </span>
-      <div className="flex flex-wrap gap-0.5">{children}</div>
-    </div>
-  )
-}
-
-/** The game's multiplier marks, drawn as icons so they stay legible: ◎ 2x, ○ 1.5x, – 1x, △ 0.5x, × 0x */
-function MultiplierMark({ mult }: { mult: number }) {
-  const Icon =
-    mult >= 2
-      ? CircleDotIcon
-      : mult > 1
-        ? CircleIcon
-        : mult === 0
-          ? XIcon
-          : mult < 1
-            ? TriangleIcon
-            : MinusIcon
-  return <Icon aria-hidden className="size-3" strokeWidth={3} />
-}
-
-function ResistIcon({
-  label,
-  mult,
-  children,
-}: {
-  label: string
-  mult: number
-  children: React.ReactNode
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={<span className="grid w-6 justify-items-center gap-[3px]" />}
-        aria-label={`${label}: ${mult}x`}
-      >
-        <span className="grid size-[18px] place-items-center">{children}</span>
-        {/* The multiplier as a small coloured seal: sky for resist, rose for weak */}
-        <span
-          className={cn(
-            "grid h-3.5 w-full place-items-center rounded-[3px]",
-            mult > 1
-              ? "bg-sky-400/18 text-sky-300"
-              : mult < 1
-                ? "bg-rose-500/18 text-rose-300"
-                : "text-muted-foreground/50"
-          )}
-        >
-          <MultiplierMark mult={mult} />
-        </span>
-      </TooltipTrigger>
-      <TooltipContent>
-        {label}: {mult}x
-      </TooltipContent>
-    </Tooltip>
   )
 }
 

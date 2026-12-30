@@ -10,14 +10,15 @@ import { Badge } from "@/components/ui/badge"
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
 import { Progress } from "@/components/ui/progress"
 import { ElementIcon } from "@/components/game/bits"
+import { ResistIcon, ResistRow } from "@/components/game/resist"
 import { StageScene } from "@/components/game/stage"
-import { SpeciesDot, VersionGlyph } from "@/components/dwdd/bits"
+import { DwSpriteBox, SpeciesIcon, VersionGlyph } from "@/components/dwdd/bits"
 import { DwEvolutionMap } from "@/components/dwdd/dw-evo-map"
 import type { Dictionary } from "@/lib/dictionaries"
 import {
   DW_ELEMENT_ICON,
   DW_ELEMENTS,
-  DW_STATS,
+  STAT_COLUMNS,
   dwHdFactor,
   dwIdleUrl,
   dwScale,
@@ -26,6 +27,7 @@ import {
   type DwDigimonData,
   type DwMove,
   type DwSpecial,
+  type DwStage,
 } from "@/lib/dwdd-types"
 import { fmt, htmlLang, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -44,10 +46,25 @@ export interface DwScreenData {
   moves: DwMove[]
   /** How to get it when the game data doesn't show it (data/manual/dwdd-obtain.json) */
   special: DwSpecial | null
-  /** The highest value of each DW_STATS stat in the game, to scale the bars */
+  /** The highest value of each STAT_COLUMNS stat in the game, to scale the bars */
   statMax: number[]
   prev: string | null
   next: string | null
+  /** The Digimon before and after this one in the Field Guide, this one included */
+  around: DwNeighbor[]
+}
+
+/** A Digimon near this one in the Field Guide, for the strip above the stage */
+export interface DwNeighbor {
+  slug: string
+  name: string
+  id: number
+  stage: DwStage
+  w: number
+  h: number
+  body: Body
+  boost: number
+  current: boolean
 }
 
 export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Locale; t: Dictionary }) {
@@ -56,6 +73,7 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
   const router = useRouter()
   const nf = new Intl.NumberFormat(htmlLang[locale])
   const href = (slug: string) => `/${locale}/dawn-dusk/${slug}`
+  const currentAt = data.around.findIndex((n) => n.current)
 
   // Keyboard like the game: arrows browse the Field Guide, X goes back to it
   useEffect(() => {
@@ -87,6 +105,47 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
     <div className="game-screen grid w-full gap-6 px-4 pt-4 pb-10 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6 lg:pb-6">
       <div className="relative grid gap-3 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:order-2 lg:h-[calc(100svh-var(--header-h)-3rem)] lg:min-h-[560px] lg:self-start">
         <StageScene aria-label={d.name} className="h-[340px] sm:h-[420px] lg:h-full">
+          {/* The Digimon before and after this one in the Field Guide */}
+          <nav
+            aria-label={t.screen.browse}
+            className="absolute top-3 left-3 z-10 flex items-center gap-1 lg:top-3.5 lg:left-3.5"
+          >
+            {data.around.map((n, i) => {
+              // The phone shows two on each side
+              const far = (j: number) => Math.abs(j - currentAt) > 2
+              return (
+                <span key={n.slug} className={cn("flex items-center gap-1", far(i) && "max-sm:hidden")}>
+                  {i > 0 && (
+                    <span aria-hidden className={cn("text-muted-foreground/50", far(i - 1) && "max-sm:hidden")}>
+                      -
+                    </span>
+                  )}
+                  <Link
+                    href={href(n.slug)}
+                    title={`${String(n.id - 64).padStart(3, "0")} ${n.name}`}
+                    aria-label={n.name}
+                    aria-current={n.current ? "page" : undefined}
+                    className={cn(
+                      "grid size-11 place-items-center rounded-lg transition-colors hover:bg-accent",
+                      n.current && "bg-accent outline-1 -outline-offset-1 outline-primary outline-dashed"
+                    )}
+                  >
+                    <DwSpriteBox
+                      id={n.id}
+                      w={n.w}
+                      h={n.h}
+                      body={n.body}
+                      stage={n.stage}
+                      boost={n.boost}
+                      box={38}
+                      className={cn(!n.current && "opacity-80")}
+                    />
+                  </Link>
+                </span>
+              )
+            })}
+          </nav>
+
           <div
             className="pointer-events-none absolute inset-x-0 top-16 bottom-8 flex items-end justify-center select-none [--s:var(--s-sm)] lg:bottom-16 lg:[--s:var(--s-lg)]"
             style={
@@ -136,9 +195,13 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
       <div className="flex min-w-0 flex-col gap-[22px] lg:order-1">
         <header className="grid gap-2">
           <h1 className="text-[34px] leading-[1.05] font-bold tracking-[-0.025em] sm:text-[46px]">{d.name}</h1>
-          <div className="flex flex-wrap items-center gap-2 text-sm">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            {/* The game's own Digimon index, counted from its first entry (Chicchimon, 65) */}
+            <span className="font-semibold text-foreground tabular-nums">
+              {fmt(t.screen.number, { n: String(d.id - 64).padStart(3, "0") })}
+            </span>
             <Pill>
-              <SpeciesDot species={d.species} />
+              <SpeciesIcon species={d.species} />
               {w.speciesNames[d.species]}
             </Pill>
             <Pill>{w.stages[d.stage]}</Pill>
@@ -147,7 +210,7 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
               <Badge
                 variant="outline"
                 className={cn(
-                  "h-auto gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold",
+                  "h-auto gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold [&>svg]:size-4!",
                   d.version === "dawn" ? "border-dawn/35 bg-dawn/8 text-dawn" : "border-dusk/35 bg-dusk/8 text-dusk"
                 )}
               >
@@ -175,10 +238,12 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
                 <div key={k} className="grid gap-[5px]">
                   <div className="flex items-baseline justify-between">
                     <span className="text-muted-foreground">{w.stats[k]}</span>
-                    <span className="font-semibold">{nf.format(d.stats[k])}</span>
+                    <span className="font-semibold">
+                      {nf.format(d.stats[k])} / {nf.format(d.stats[k])}
+                    </span>
                   </div>
                   <Progress
-                    value={(d.stats[k] / data.statMax[DW_STATS.indexOf(k)]) * 100}
+                    value={100}
                     aria-label={w.stats[k]}
                     className={cn(
                       "**:data-[slot=progress-track]:h-1.5 **:data-[slot=progress-track]:rounded-[3px] **:data-[slot=progress-track]:bg-track",
@@ -187,21 +252,13 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
                   />
                 </div>
               ))}
-              <div className="flex gap-4 text-[13px] text-muted-foreground">
-                <span>
-                  {w.stats.apt} <b className="font-semibold text-foreground">{nf.format(d.stats.apt)}</b>
-                </span>
-                <span>
-                  {w.stats.eva} <b className="font-semibold text-foreground">{nf.format(d.stats.eva)}</b>
-                </span>
-              </div>
             </div>
             <div className="grid content-start border-l border-track pl-2.5">
-              {(["atk", "def", "spi", "spd"] as const).map((k) => (
+              {(["atk", "def", "spi", "spd", "apt"] as const).map((k) => (
                 <div key={k} className="grid h-7 grid-cols-[32px_minmax(0,1fr)_34px] items-center gap-2 px-2">
                   <span className="font-medium text-muted-foreground">{w.stats[k]}</span>
                   <Progress
-                    value={Math.min(100, (d.stats[k] / data.statMax[DW_STATS.indexOf(k)]) * 100)}
+                    value={Math.min(100, (d.stats[k] / data.statMax[STAT_COLUMNS.indexOf(k)]) * 100)}
                     aria-label={w.stats[k]}
                     className="**:data-[slot=progress-indicator]:bg-foreground/75 **:data-[slot=progress-track]:h-1.5 **:data-[slot=progress-track]:rounded-[3px] **:data-[slot=progress-track]:bg-track"
                   />
@@ -212,27 +269,24 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
           </div>
         </section>
 
-        <section className="grid gap-2">
-          <SectionTitle title={w.resist} aside={w.resistAside} />
-          <div className="grid grid-cols-8 gap-1">
-            {DW_ELEMENTS.map((e) => {
-              const v = d.resist[e]
-              return (
-                <span
-                  key={e}
-                  title={`${w.elements[e]}: ${v}`}
-                  className="grid justify-items-center gap-1 rounded-md bg-[#1f2430] py-1.5 text-xs font-semibold tabular-nums"
-                >
-                  <ElementIcon element={DW_ELEMENT_ICON[e]} className="size-[18px]" />
-                  <span className={cn(v >= 800 ? "text-hp" : v <= 300 ? "text-rose-300" : "text-[#dfe4ee]")}>
-                    {Math.round(v / 10)}
-                  </span>
-                  <span className="sr-only">{w.elements[e]}</span>
-                </span>
-              )
-            })}
-          </div>
-        </section>
+        {/* The same seals as Time Stranger: the game's 0–1100 per element, read as resists, normal or weak */}
+        <ResistRow title={w.resist} wide>
+          {DW_ELEMENTS.map((e) => {
+            const v = d.resist[e]
+            const level = v >= 800 ? "strong" : v <= 300 ? "weak" : "neutral"
+            return (
+              <ResistIcon
+                key={e}
+                label={w.elements[e]}
+                mult={level === "strong" ? 2 : level === "weak" ? 0.5 : 1}
+                tip={`${w.elements[e]}: ${w.resistLevel[level]} (${Math.round(v / 10)})`}
+                wide
+              >
+                <ElementIcon element={DW_ELEMENT_ICON[e]} className="size-[18px]" />
+              </ResistIcon>
+            )
+          })}
+        </ResistRow>
 
         <section className="grid gap-2">
           <SectionTitle title={w.traits} />
@@ -324,7 +378,7 @@ function Pill({ children }: { children: React.ReactNode }) {
   return (
     <Badge
       variant="secondary"
-      className="h-auto gap-1.5 rounded-full bg-accent px-2.5 py-0.5 text-sm font-normal text-[#dfe4ee]"
+      className="h-auto gap-1.5 rounded-full border border-[#3b4356] bg-[#262c3a] px-2.5 py-0.5 text-sm font-normal text-[#e8ecf4] shadow-sm shadow-black/40 [&>svg]:size-4.5!"
     >
       {children}
     </Badge>

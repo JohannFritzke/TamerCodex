@@ -1,3 +1,16 @@
+import {
+  BirdIcon,
+  BugIcon,
+  CircleIcon,
+  CogIcon,
+  FishIcon,
+  FlameIcon,
+  type LucideIcon,
+  PawPrintIcon,
+  SkullIcon,
+  SparklesIcon,
+} from "lucide-react"
+
 import { Badge } from "@/components/ui/badge"
 import type { Dictionary } from "@/lib/dictionaries"
 import {
@@ -144,12 +157,28 @@ export function VersionIcon({
   )
 }
 
-export function SpeciesDot({ species, className }: { species: string; className?: string }) {
+/** One Lucide icon per species (the game only has colours and three-letter tags). Dark and Holy
+ * keep clear of the sun and moon, which mark the version exclusives */
+const SPECIES_ICON: Record<string, LucideIcon> = {
+  dragon: FlameIcon,
+  beast: PawPrintIcon,
+  aquan: FishIcon,
+  bird: BirdIcon,
+  insectPlant: BugIcon,
+  machine: CogIcon,
+  dark: SkullIcon,
+  holy: SparklesIcon,
+}
+
+/** A Digimon's species: its icon, in the species colour */
+export function SpeciesIcon({ species, className }: { species: string; className?: string }) {
+  const Icon = SPECIES_ICON[species] ?? CircleIcon
   return (
-    <span
+    <Icon
       aria-hidden
-      className={cn("size-2 shrink-0 rounded-full", className)}
-      style={{ background: DW_SPECIES_COLOR[species] ?? DW_SPECIES_COLOR.unknown }}
+      strokeWidth={2.25}
+      className={cn("size-[18px] shrink-0", className)}
+      style={{ color: DW_SPECIES_COLOR[species] ?? DW_SPECIES_COLOR.unknown }}
     />
   )
 }

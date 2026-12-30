@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { DwSpriteBox, Requirements, SpeciesDot, VersionIcon } from "@/components/dwdd/bits"
+import { DwSpriteBox, Requirements, SpeciesIcon, VersionIcon } from "@/components/dwdd/bits"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { DwFusion, DwGraph, DwGraphNode, DwRequirement } from "@/lib/dwdd-types"
 import { fmt, type Locale } from "@/lib/i18n"
@@ -382,7 +382,7 @@ function TreeBody(props: BodyProps) {
                     <Sprite n={n} size={36} />
                     <span className="min-w-0 flex-1 truncate">{n.name}</span>
                     <VersionIcon version={n.version} t={t} />
-                    <SpeciesDot species={n.species} />
+                    <SpeciesIcon species={n.species} />
                   </button>
                 )
               })
@@ -477,7 +477,7 @@ function FocusBody(props: BodyProps) {
                     <span className="truncate text-xs text-muted-foreground">{t.dw.stages[n.stage]}</span>
                   </span>
                   <VersionIcon version={n.version} t={t} />
-                  <SpeciesDot species={n.species} />
+                  <SpeciesIcon species={n.species} />
                 </button>
               )
             })}
@@ -490,7 +490,7 @@ function FocusBody(props: BodyProps) {
             <span className="mt-2 flex items-center gap-2 font-heading text-xl font-semibold">
               {root.name}
               <VersionIcon version={root.version} t={t} />
-              <SpeciesDot species={root.species} className="size-2.5" />
+              <SpeciesIcon species={root.species} className="size-5" />
             </span>
             <span className="text-xs text-muted-foreground">
               {t.dw.stages[root.stage]} · {t.dw.speciesNames[root.species]}
@@ -513,7 +513,7 @@ function FocusBody(props: BodyProps) {
                     <Sprite n={n} size={36} />
                     <span className="min-w-0 flex-1 truncate font-semibold">{n.name}</span>
                     <VersionIcon version={n.version} t={t} />
-                    <SpeciesDot species={n.species} />
+                    <SpeciesIcon species={n.species} />
                   </span>
                   <Requirements rq={e.rq} egg={e.egg} t={t} locale={locale} nameOf={nameOf} />
                 </button>

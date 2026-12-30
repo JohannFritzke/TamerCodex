@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation"
 import { SearchIcon, SlidersHorizontalIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -18,7 +18,6 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group"
-import { Progress } from "@/components/ui/progress"
 import {
   Sheet,
   SheetContent,
@@ -31,20 +30,18 @@ import {
   AttributeIcon,
   DigimonAvatar,
   DotSprite,
-  ElementIcon,
   Portrait,
 } from "@/components/game/bits"
 import { SimpleSelect } from "@/components/game/simple-select"
 import { useIncremental } from "@/hooks/use-incremental"
 import { ATTRIBUTES, ELEMENTS, MAIN_GENERATIONS, STATS } from "@/lib/constants"
 import type { Dictionary } from "@/lib/dictionaries"
+import { cn } from "@/lib/utils"
 import { fmt, htmlLang, type Locale } from "@/lib/i18n"
 import type { DigimonCardView, LookupNames } from "@/lib/view-types"
-import { cn } from "@/lib/utils"
 
-// The Digimon list (DESIGN.md): search, filters and the picked Digimon in the left column, every
-// Digimon in a grid of framed portraits. On the phone the filters open in a sheet and the picked
-// Digimon sits in a card fixed to the bottom of the screen.
+// The Field Guide (DESIGN.md): search and filters in the left column, every Digimon in a grid of
+// framed portraits; a click opens its page. On the phone the filters open in a sheet.
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
 
@@ -81,7 +78,6 @@ export function DigimonList({
   initialGen,
   initialQuery = "",
 }: Props & { initialGen?: string | null; initialQuery?: string }) {
-  const router = useRouter()
   const [q, setQ] = React.useState(initialQuery)
   const [gens, setGens] = React.useState<string[]>(
     initialGen ? [initialGen] : []
@@ -90,17 +86,7 @@ export function DigimonList({
   const [weak, setWeak] = React.useState<string | null>(null)
   const [pack, setPack] = React.useState<string | null>(null)
   const [sort, setSort] = React.useState<string | null>("fg")
-  const [picked, setPicked] = React.useState<number | null>(null)
 
-  const nf = React.useMemo(
-    () => new Intl.NumberFormat(htmlLang[locale]),
-    [locale]
-  )
-  // Highest level 1 value of each stat, the scale of the bars
-  const max = React.useMemo(
-    () => STATS.map((_, i) => Math.max(...digimon.map((d) => d.base[i]))),
-    [digimon]
-  )
 
   const list = React.useMemo(() => {
     const query = q.trim().toLowerCase()
@@ -138,8 +124,6 @@ export function DigimonList({
     showMore,
     sentinel,
   } = useIncremental(list.length, 60, list)
-  // The picked one, or the first of the list when it was filtered out
-  const sel = list.find((d) => d.id === picked) ?? list[0]
   const href = (d: DigimonCardView) => `/${locale}/digimon/${d.slug}`
 
   const clear = () => {
@@ -150,6 +134,16 @@ export function DigimonList({
     setPack(null)
   }
 
+  /** How many Digimon each generation and attribute holds, shown on its chip */
+  const counts = React.useMemo(() => {
+    const c: Record<string, number> = {}
+    for (const d of digimon) {
+      c[`g${d.gen}`] = (c[`g${d.gen}`] ?? 0) + 1
+      c[`a${d.attr}`] = (c[`a${d.attr}`] ?? 0) + 1
+    }
+    return c
+  }, [digimon])
+
   /** The filters: in the left column on a large screen, in a sheet on the phone */
   const filters = (id: string) => (
     <>
@@ -159,11 +153,12 @@ export function DigimonList({
           value={gens}
           onValueChange={setGens}
           spacing={1.5}
-          className="flex-wrap"
+          className={GRID}
         >
           {MAIN_GENERATIONS.map((g) => (
-            <ToggleGroupItem key={g} value={String(g)} className={CHIP}>
+            <ToggleGroupItem key={g} value={String(g)} className={GRID_CHIP}>
               {names.generations[g]}
+              <span className="ml-auto text-xs text-muted-foreground tabular-nums">{counts[`g${g}`] ?? 0}</span>
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
@@ -175,12 +170,13 @@ export function DigimonList({
           value={attrs}
           onValueChange={setAttrs}
           spacing={1.5}
-          className="flex-wrap"
+          className={GRID}
         >
           {ATTRIBUTES.map((a) => (
-            <ToggleGroupItem key={a} value={String(a)} className={CHIP}>
-              <AttributeIcon attr={a} className="size-3.5" />
+            <ToggleGroupItem key={a} value={String(a)} className={GRID_CHIP}>
+              <AttributeIcon attr={a} className="size-[18px]" />
               {names.attributes[a]}
+              <span className="ml-auto text-xs text-muted-foreground tabular-nums">{counts[`a${a}`] ?? 0}</span>
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
@@ -243,9 +239,9 @@ export function DigimonList({
   )
 
   return (
-    <div className="game-screen grid w-full gap-6 px-4 pt-4 pb-[230px] lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6 lg:pb-6">
-      {/* The left column: title, search and filters, and the picked Digimon at the bottom */}
-      <aside className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:scroll-thin lg:h-[calc(100svh-var(--header-h)-3rem)] lg:self-start lg:overflow-y-auto">
+    <div className="game-screen grid w-full gap-6 px-4 pt-4 pb-10 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6 lg:pb-6">
+      {/* The left column: title, search and filters */}
+      <aside className="flex min-w-0 flex-col gap-5 lg:sticky lg:gap-4 lg:pr-3 lg:top-[calc(var(--header-h)+1.5rem)] lg:scroll-thin lg:h-[calc(100svh-var(--header-h)-3rem)] lg:self-start lg:overflow-y-auto">
         <h1 className="text-[30px] leading-[1.05] font-bold tracking-[-0.025em] lg:text-[40px]">
           {t.screen.title}
         </h1>
@@ -280,20 +276,7 @@ export function DigimonList({
             {filters("sheet")}
           </SheetContent>
         </Sheet>
-        <div className="hidden flex-col gap-5 lg:flex">{filters("list")}</div>
-
-        {sel && (
-          <div className="mt-auto max-lg:hidden">
-            <Preview
-              d={sel}
-              href={href(sel)}
-              names={names}
-              t={t}
-              max={max}
-              format={nf.format}
-            />
-          </div>
-        )}
+        <div className="hidden flex-col gap-4 lg:flex">{filters("list")}</div>
       </aside>
 
       <section className="flex min-w-0 flex-col gap-4">
@@ -301,9 +284,6 @@ export function DigimonList({
           <h2 className="text-[22px] font-bold tabular-nums">
             {fmt(t.list.shown, { n: list.length, total: digimon.length })}
           </h2>
-          <span className="text-[13px] text-muted-foreground max-sm:hidden">
-            {t.list.hint}
-          </span>
         </div>
 
         {list.length ? (
@@ -314,11 +294,6 @@ export function DigimonList({
                   key={d.id}
                   d={d}
                   href={href(d)}
-                  picked={d.id === sel?.id}
-                  // A click picks it; a second one (or a double click) opens its page
-                  onPick={() =>
-                    d.id === sel?.id ? router.push(href(d)) : setPicked(d.id)
-                  }
                 />
               ))}
             </div>
@@ -345,20 +320,6 @@ export function DigimonList({
         )}
       </section>
 
-      {/* The phone: the picked Digimon in a sheet fixed to the bottom of the screen */}
-      {sel && (
-        <div className="fixed inset-x-3 bottom-3 z-30 lg:hidden">
-          <Preview
-            d={sel}
-            href={href(sel)}
-            names={names}
-            t={t}
-            max={max}
-            format={nf.format}
-            compact
-          />
-        </div>
-      )}
     </div>
   )
 }
@@ -366,6 +327,10 @@ export function DigimonList({
 /** A filter chip (DESIGN.md): outlined, gold tint when on */
 const CHIP =
   "h-8 rounded-lg border border-[#333a48] px-2.5 text-[13px] font-medium text-[#c6cdda] hover:bg-[#1f2430] aria-pressed:border-primary/50 aria-pressed:bg-primary/14 aria-pressed:text-white max-lg:h-10"
+
+/** Generation and attribute share two even columns, so every chip lines up; counts on the right */
+const GRID = "grid w-full grid-cols-2"
+const GRID_CHIP = cn(CHIP, "w-full justify-start")
 
 function FilterGroup({
   title,
@@ -382,151 +347,25 @@ function FilterGroup({
   )
 }
 
-/** The picked Digimon: portrait, name, stats and the link to its page */
-function Preview({
-  d,
-  href,
-  names,
-  t,
-  max,
-  format,
-  compact,
-}: {
-  d: DigimonCardView
-  href: string
-  names: LookupNames
-  t: Dictionary
-  max: number[]
-  format: (n: number) => string
-  /** The phone sheet: four stats as figures, no bars */
-  compact?: boolean
-}) {
-  return (
-    <div
-      className={cn(
-        "grid gap-3.5 rounded-[14px] border bg-card p-4",
-        compact &&
-          "gap-3 rounded-2xl border-[#333a48] bg-[#1a1e27] p-3.5 shadow-[0_-12px_32px_rgba(0,0,0,.45)]"
-      )}
-    >
-      <div className="flex items-center gap-3">
-        {d.icon ? (
-          <Portrait slug={d.slug} size={compact ? 48 : 56} />
-        ) : d.dot ? (
-          <DotSprite slug={d.slug} size={compact ? 48 : 56} />
-        ) : (
-          <DigimonAvatar digimon={d} size={compact ? 48 : 56} />
-        )}
-        <div className="grid min-w-0 gap-1">
-          <span
-            className={cn(
-              "truncate font-bold",
-              compact ? "text-lg" : "text-xl"
-            )}
-          >
-            {d.name}
-          </span>
-          <span className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
-            <AttributeIcon attr={d.attr} className="size-3.5" />
-            {`${names.attributes[d.attr]} · ${names.generations[d.gen]}`}
-          </span>
-        </div>
-        <span className="ml-auto self-start text-[13px] text-muted-foreground tabular-nums">
-          {`Nº ${String(d.fg).padStart(3, "0")}`}
-        </span>
-      </div>
-
-      {compact ? (
-        <div className="grid grid-cols-4 gap-1.5 tabular-nums">
-          {[0, 2, 4, 6].map((i) => (
-            <div
-              key={i}
-              className="grid gap-px rounded-lg bg-accent px-2 py-1.5"
-            >
-              <span className="text-[11px] text-muted-foreground">
-                {names.stats[STATS[i]]}
-              </span>
-              <span className="text-[15px] font-bold">{format(d.base[i])}</span>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 gap-x-[18px] gap-y-2.5 text-[13px] tabular-nums">
-          {STATS.map((s, i) => (
-            <div key={s} className="grid gap-1">
-              <span className="flex justify-between">
-                <span className="text-muted-foreground">{names.stats[s]}</span>
-                <span className="font-semibold">{format(d.base[i])}</span>
-              </span>
-              <Progress
-                value={(d.base[i] / max[i]) * 100}
-                aria-label={names.stats[s]}
-                className={cn(
-                  "**:data-[slot=progress-track]:h-1.5 **:data-[slot=progress-track]:rounded-[3px] **:data-[slot=progress-track]:bg-track",
-                  i === 0
-                    ? "**:data-[slot=progress-indicator]:bg-hp"
-                    : i === 1
-                      ? "**:data-[slot=progress-indicator]:bg-sp"
-                      : "**:data-[slot=progress-indicator]:bg-[#dfe4ee]"
-                )}
-              />
-            </div>
-          ))}
-          <span className="flex items-center gap-1.5 text-muted-foreground">
-            {t.common.weakTo}
-            {ELEMENTS.filter((_, i) => d.res[i] > 1).map((e) => (
-              <ElementIcon key={e} element={e} className="size-4" />
-            ))}
-          </span>
-        </div>
-      )}
-
-      <Button
-        render={<Link href={href} />}
-        nativeButton={false}
-        size="lg"
-        className="h-10 w-full max-lg:h-11"
-      >
-        {fmt(t.list.openPage, { name: d.name })}
-      </Button>
-    </div>
-  )
-}
-
 /** A Field Guide entry: number, attribute, sprite and name. A link, so it also opens in a new tab */
 const Tile = React.memo(function Tile({
   d,
   href,
-  picked,
-  onPick,
 }: {
   d: DigimonCardView
   href: string
-  picked: boolean
-  onPick: () => void
 }) {
   return (
     <Link
       href={href}
-      aria-current={picked ? "true" : undefined}
-      onClick={(e) => {
-        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return
-        e.preventDefault()
-        onPick()
-      }}
-      className={cn(
-        "relative grid justify-items-center gap-1.5 rounded-xl border px-1.5 pt-[30px] pb-2.5 transition-colors outline-none hover:bg-[#1f2430] focus-visible:ring-2 focus-visible:ring-ring",
-        picked
-          ? "border-primary bg-primary/10 hover:bg-primary/14"
-          : "border-border bg-[#1a1e27]"
-      )}
+      className="relative grid justify-items-center gap-1.5 rounded-xl border border-border bg-[#1a1e27] px-1.5 pt-[30px] pb-2.5 transition-colors outline-none hover:border-primary/60 hover:bg-[#1f2430] focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span className="absolute top-2 left-2.5 text-xs text-muted-foreground tabular-nums">
         {String(d.fg).padStart(3, "0")}
       </span>
       <AttributeIcon
         attr={d.attr}
-        className="absolute top-2 right-2 size-3.5"
+        className="absolute top-2 right-2 size-[18px]"
       />
       {/* The in-game profile portrait (96px file, light enough for the whole list); the sprite for the few without one */}
       {d.icon ? (
