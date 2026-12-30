@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import { DwScreen, type DwScreenData } from "@/components/dwdd/dw-screen"
 import { getDictionary, getLocale } from "@/lib/dictionaries"
-import { dwSlug, getDw, spriteOf } from "@/lib/dwdd"
+import { dwSlug, getDw, specialOf, spriteOf } from "@/lib/dwdd"
 import { DW_STAGES, DW_STATS, type DwMove } from "@/lib/dwdd-types"
 
 // A Digimon of Dawn/Dusk. Prerendered for every Digimon in both languages.
@@ -55,6 +55,7 @@ export default async function DawnDuskDigimonPage(props: PageProps<"/[lang]/dawn
       .map(move)
       .filter((m): m is DwMove => Boolean(m?.name))
       .sort((a, b) => a.level - b.level),
+    special: specialOf(d.name, locale),
     statMax: statMax(),
     prev: order()[at - 1] ?? null,
     next: order()[at + 1] ?? null,

@@ -61,7 +61,9 @@ export interface DwDigimonData {
   moves: number[]
   habitat: number
   scannable: boolean
-  devolvesTo: number
+  devolvesTo: number | null
+  /** Only in this version, Pokémon style: the other one never gets it */
+  version: DwVersion | null
   evolvesTo: { id: number; requires: DwRequirement[] }[]
 }
 
@@ -136,6 +138,15 @@ export function dwScale(
   return s
 }
 
+export type DwVersion = "dawn" | "dusk"
+export const DW_VERSIONS: DwVersion[] = ["dawn", "dusk"]
+/** How to get a Digimon the game data doesn't show (data/manual/dwdd-obtain.json, special) */
+export interface DwSpecial {
+  postgame: boolean
+  /** Steps in the page's language; **text** is bold */
+  steps: string[]
+}
+
 /** A Digimon in the evolution graph the map downloads (/api/dwdd-graph) */
 export interface DwGraphNode {
   id: number
@@ -143,6 +154,7 @@ export interface DwGraphNode {
   name: string
   stage: DwStage
   species: DwSpecies
+  version: DwVersion | null
   /** Sprite size in px, the idle body inside it, and how much bigger or smaller it shows */
   w: number
   h: number
@@ -163,6 +175,7 @@ export interface DwCard {
   name: string
   stage: DwStage
   species: DwSpecies
+  version: DwVersion | null
   role: string
   /** DW_STATS order */
   stats: number[]

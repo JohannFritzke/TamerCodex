@@ -362,6 +362,14 @@ export const en: Dictionary = {
       egg: "Digi-Egg {item}",
       none: "No requirements",
     },
+    version: {
+      label: "Version",
+      dawn: "Dawn",
+      dusk: "Dusk",
+      icon: "{version} exclusive",
+      note: "{version} exclusive: it never appears in {other} and no evolution or fusion leads to it there. Only by trading between the games.",
+    },
+    obtain: { title: "How to get", postgame: "Post-game" },
     map: {
       dna: "DNA fusions",
       hintDna: "{name}'s DNA fusions: two Digimon become one. Click a fusion to see what it needs.",

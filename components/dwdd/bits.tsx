@@ -7,6 +7,7 @@ import {
   type Body,
   type DwStage,
   type DwRequirement,
+  type DwVersion,
 } from "@/lib/dwdd-types"
 import { fmt, htmlLang, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -96,6 +97,49 @@ export function DwSpriteBox({
           style={{ left: -x0 * s, top: -y0 * s }}
         />
       </span>
+    </span>
+  )
+}
+
+/** The sun of Dawn and the moon of Dusk, drawn for the site */
+export function VersionGlyph({ version, className }: { version: DwVersion; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      className={cn("size-3.5 shrink-0", version === "dawn" ? "text-dawn" : "text-dusk", className)}
+    >
+      {version === "dawn" ? (
+        <>
+          <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
+          <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
+        </>
+      ) : (
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none" />
+      )}
+    </svg>
+  )
+}
+
+/** The version mark of a version exclusive, with its name for the mouse and screen readers */
+export function VersionIcon({
+  version,
+  t,
+  className,
+}: {
+  version: DwVersion | null
+  t: Dictionary
+  className?: string
+}) {
+  if (!version) return null
+  const label = fmt(t.dw.version.icon, { version: t.dw.version[version] })
+  return (
+    <span role="img" aria-label={label} title={label} className={cn("flex shrink-0", className)}>
+      <VersionGlyph version={version} />
     </span>
   )
 }

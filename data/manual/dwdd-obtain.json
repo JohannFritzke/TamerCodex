@@ -1,0 +1,23 @@
+{
+  "_doc": "Dawn/Dusk: como se consegue o que a ROM não diz. hidden: Digimon que estão no código mas não dá para ter (conteúdo cortado); saem do site. special: jeito de conseguir que não é selvagem, evolução, DNA nem armadura; postgame marca o selo Pós-jogo, steps são os passos na página.",
+  "hidden": ["Yatakaramon"],
+  "special": {
+    "Calumon": {
+      "postgame": true,
+      "steps": {
+        "pt": [
+          "Termine a história.",
+          "Chegue ao rank **Platinum Tamer**.",
+          "Conclua a missão **O Domador Lendário**.",
+          "Fale com o Calumon na **Ponte da União**: ele entrega os dados de escaneamento. Converta na Digifarm (Digiconvert)."
+        ],
+        "en": [
+          "Beat the story.",
+          "Reach **Platinum Tamer** rank.",
+          "Clear the **Legendary Tamer** quest.",
+          "Talk to Calumon on the **Union Bridge**: he gives you his scan data. Convert it at the DigiFarm (Digiconvert)."
+        ]
+      }
+    }
+  }
+}

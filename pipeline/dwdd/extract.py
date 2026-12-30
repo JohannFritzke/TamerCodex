@@ -38,6 +38,12 @@ CONDITIONS = {
 }
 ITEM_BASE = 289  # armor item ids start at the first DigiEgg of the item table
 
+# Wild encounter tables (dat/ec/eNNN.bin) of the areas one version never opens. The tables sit in
+# area order (DWDDRandomizer LOCATION_OFFSETS_TO_NAMES); which areas each version lacks comes from
+# its VERSION_EXCLUSIVE_AREA_UNLOCKS, which patches their unlock flags in the world-map table.
+AREA_TABLES = {"magnetMine": range(20, 24), "taskCanyon": range(29, 33), "processFactory": range(33, 37)}
+MISSING_AREAS = {"dawn": ("magnetMine", "processFactory"), "dusk": ("taskCanyon",)}
+
 
 def stage(i):
     if 0x41 <= i <= 0x57:
@@ -65,6 +71,48 @@ def conditions(raw, at, count):
 def table_files(rom, folder):
     names = sorted((n for n in rom.files if n.startswith(f"dat/{folder}/")), key=lambda n: int(n.rsplit("/", 1)[1]))
     return [r for n in names for r in blocks(rom.file(n))]
+
+
+def encounters(rom, ids):
+    """The species of each wild encounter table: 0x10 header, then 0x18-byte rows, species id first"""
+    out = {}
+    for n in rom.files:
+        if n.startswith("dat/ec/e") and n[8:11].isdigit():
+            d, found = rom.file(n), set()
+            for p in range(0x10, len(d) - 0x17, 0x18):
+                (i,) = struct.unpack_from("<H", d, p)
+                if i == 0:
+                    break
+                if i in ids:
+                    found.add(i)
+            out[int(n[8:11])] = found
+    return out
+
+
+def versions(digimon, tables, armor, dna):
+    """Pokémon-style exclusives: what one version can never get without the other. Starting from the
+    wild Digimon of its areas, a version gets everything those evolve and devolve into, every DNA
+    fusion of two it has and every armor evolution."""
+    by = {d["id"]: d for d in digimon}
+    got = {}
+    for v, missing in MISSING_AREAS.items():
+        skip = {k for a in missing for k in AREA_TABLES[a]}
+        have = set().union(*(s for k, s in tables.items() if k not in skip))
+        while True:
+            new = set()
+            for i in have:
+                new.update(e["id"] for e in by[i]["evolvesTo"])
+                if by[i]["devolvesTo"] is not None:
+                    new.add(by[i]["devolvesTo"])
+            new.update(x["to"] for x in dna if x["a"] in have and x["b"] in have)
+            new.update(x["to"] for x in armor if x["from"] in have)
+            if new <= have:
+                break
+            have |= new
+        got[v] = have
+    for d in digimon:
+        inn = [v for v in got if d["id"] in got[v]]
+        d["version"] = inn[0] if len(inn) == 1 else None
 
 
 def main():
@@ -126,6 +174,8 @@ def main():
         if a in ids and b in ids and dst in ids and (min(a, b), max(a, b), dst) not in seen:
             seen.add((min(a, b), max(a, b), dst))
             dna.append({"a": a, "b": b, "to": dst, "requires": conditions(ov8, p + 0xC, 3)})
+
+    versions(digimon, encounters(rom, ids), armor, dna)
 
     moves = []
     s, e = off["moves"]

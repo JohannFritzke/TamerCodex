@@ -14,6 +14,7 @@ export function GET() {
       name: d.name,
       stage: d.stage,
       species: d.species,
+      version: d.version,
       ...(({ w, h, body, boost }) => ({ w, h, body, boost }))(spriteOf(d)),
       to: [
         ...d.evolvesTo.map((e) => ({ id: e.id, rq: e.requires })),

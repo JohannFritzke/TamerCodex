@@ -43,6 +43,9 @@
     --color-brand-foreground: var(--brand-foreground);
     --color-highlight: var(--highlight);
     --color-hp: var(--hp);
+    /* Dawn/Dusk version exclusives: the sun and the moon */
+    --color-dawn: #f5b544;
+    --color-dusk: #a9bcff;
     --color-sp: var(--sp);
     --color-track: var(--track);
     --radius-sm: calc(var(--radius) * 0.6);

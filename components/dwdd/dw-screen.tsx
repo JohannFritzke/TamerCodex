@@ -4,11 +4,14 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 
+import { InfoIcon } from "lucide-react"
+
 import { Badge } from "@/components/ui/badge"
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
 import { Progress } from "@/components/ui/progress"
 import { ElementIcon } from "@/components/game/bits"
 import { StageScene } from "@/components/game/stage"
-import { SpeciesDot } from "@/components/dwdd/bits"
+import { SpeciesDot, VersionGlyph } from "@/components/dwdd/bits"
 import { DwEvolutionMap } from "@/components/dwdd/dw-evo-map"
 import type { Dictionary } from "@/lib/dictionaries"
 import {
@@ -21,6 +24,7 @@ import {
   type Body,
   type DwDigimonData,
   type DwMove,
+  type DwSpecial,
 } from "@/lib/dwdd-types"
 import { fmt, htmlLang, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -37,6 +41,8 @@ export interface DwScreenData {
   support: string | null
   signature: DwMove | null
   moves: DwMove[]
+  /** How to get it when the game data doesn't show it (data/manual/dwdd-obtain.json) */
+  special: DwSpecial | null
   /** The highest value of each DW_STATS stat in the game, to scale the bars */
   statMax: number[]
   prev: string | null
@@ -124,7 +130,28 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
             </Pill>
             <Pill>{w.stages[d.stage]}</Pill>
             <Pill>{w.roles[d.role]}</Pill>
+            {d.version && (
+              <Badge
+                variant="outline"
+                className={cn(
+                  "h-auto gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold",
+                  d.version === "dawn" ? "border-dawn/35 bg-dawn/8 text-dawn" : "border-dusk/35 bg-dusk/8 text-dusk"
+                )}
+              >
+                <VersionGlyph version={d.version} />
+                {w.version[d.version]}
+              </Badge>
+            )}
+            {data.special && <HowToGet special={data.special} t={t} />}
           </div>
+          {d.version && (
+            <p className="max-w-[46ch] text-sm leading-normal text-muted-foreground">
+              {fmt(w.version.note, {
+                version: w.version[d.version],
+                other: w.version[d.version === "dawn" ? "dusk" : "dawn"],
+              })}
+            </p>
+          )}
         </header>
 
         <section className="grid gap-2.5">
@@ -225,6 +252,49 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
         </nav>
       </div>
     </div>
+  )
+}
+
+/**
+ * A badge ("Pós-jogo") with an info icon; hovering or clicking it opens how to get the Digimon, for
+ * the ones the game data doesn't explain (data/manual/dwdd-obtain.json)
+ */
+function HowToGet({ special, t }: { special: DwSpecial; t: Dictionary }) {
+  const w = t.dw.obtain
+  return (
+    <Popover>
+      <PopoverTrigger
+        openOnHover
+        delay={100}
+        className="inline-flex h-auto items-center gap-1.5 rounded-full border border-highlight/40 bg-highlight/8 px-2.5 py-0.5 text-sm font-semibold text-highlight transition-colors outline-none hover:bg-highlight/14 focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-highlight/14"
+      >
+        {special.postgame ? w.postgame : w.title}
+        <InfoIcon className="size-3.5" aria-hidden />
+      </PopoverTrigger>
+      <PopoverContent align="start" className="w-80 gap-2.5 p-4 text-sm">
+        <PopoverTitle className="text-[15px] font-semibold">{w.title}</PopoverTitle>
+        <ol className="grid gap-2 leading-normal text-[#c9d0dc]">
+          {special.steps.map((s, i) => (
+            <li key={i} className="grid grid-cols-[22px_minmax(0,1fr)] items-baseline gap-2.5">
+              <span className="grid size-[22px] place-items-center rounded-full bg-accent text-xs font-semibold text-foreground">
+                {i + 1}
+              </span>
+              <span>
+                {s.split("**").map((part, k) =>
+                  k % 2 ? (
+                    <b key={k} className="font-semibold text-foreground">
+                      {part}
+                    </b>
+                  ) : (
+                    part
+                  )
+                )}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </PopoverContent>
+    </Popover>
   )
 }
 

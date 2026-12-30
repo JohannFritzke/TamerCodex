@@ -362,6 +362,14 @@ export const pt = {
       egg: "Digi-Egg {item}",
       none: "Sem requisitos",
     },
+    version: {
+      label: "Versão",
+      dawn: "Dawn",
+      dusk: "Dusk",
+      icon: "Exclusivo do {version}",
+      note: "Exclusivo do {version}: no {other} ele não aparece e nenhuma evolução ou fusão chega nele. Só com troca entre os jogos.",
+    },
+    obtain: { title: "Como conseguir", postgame: "Pós-jogo" },
     map: {
       dna: "Fusões DNA",
       hintDna: "As fusões DNA com {name}: dois Digimon viram um. Clique numa fusão para ver os requisitos.",

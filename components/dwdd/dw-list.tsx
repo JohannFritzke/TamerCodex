@@ -29,7 +29,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { ElementIcon } from "@/components/game/bits"
 import { SimpleSelect } from "@/components/game/simple-select"
-import { DwSpriteBox, SpeciesDot } from "@/components/dwdd/bits"
+import { DwSpriteBox, SpeciesDot, VersionGlyph, VersionIcon } from "@/components/dwdd/bits"
 import { useIncremental } from "@/hooks/use-incremental"
 import type { Dictionary } from "@/lib/dictionaries"
 import {
@@ -39,6 +39,7 @@ import {
   DW_SPECIES,
   DW_STAGES,
   DW_STATS,
+  DW_VERSIONS,
   type DwCard,
   type DwElement,
 } from "@/lib/dwdd-types"
@@ -64,6 +65,7 @@ export function DwList({
   const [q, setQ] = React.useState("")
   const [stages, setStages] = React.useState<string[]>([])
   const [species, setSpecies] = React.useState<string[]>([])
+  const [versions, setVersions] = React.useState<string[]>([])
   const [role, setRole] = React.useState<string | null>(null)
   const [strong, setStrong] = React.useState<string | null>(null)
   const [sort, setSort] = React.useState<string | null>("stage")
@@ -76,7 +78,10 @@ export function DwList({
   )
   const stageCount = React.useMemo(() => {
     const c: Record<string, number> = {}
-    for (const d of digimon) c[d.stage] = (c[d.stage] ?? 0) + 1
+    for (const d of digimon) {
+      c[d.stage] = (c[d.stage] ?? 0) + 1
+      if (d.version) c[d.version] = (c[d.version] ?? 0) + 1
+    }
     return c
   }, [digimon])
 
@@ -87,6 +92,7 @@ export function DwList({
         (!query || d.name.toLowerCase().includes(query)) &&
         (!stages.length || stages.includes(d.stage)) &&
         (!species.length || species.includes(d.species)) &&
+        (!versions.length || (d.version !== null && versions.includes(d.version))) &&
         (!role || d.role === role) &&
         (!strong || d.strong.includes(strong))
     )
@@ -97,7 +103,7 @@ export function DwList({
       return result.sort((a, b) => STAGE_ORDER[a.stage] - STAGE_ORDER[b.stage] || a.id - b.id)
     const i = DW_STATS.indexOf(key as (typeof DW_STATS)[number])
     return result.sort((a, b) => b.stats[i] - a.stats[i])
-  }, [digimon, q, stages, species, role, strong, sort, locale])
+  }, [digimon, q, stages, species, versions, role, strong, sort, locale])
 
   const { count: shownCount, more: hasMore, showMore, sentinel } = useIncremental(list.length, 80, list)
   const sel = list.find((d) => d.id === picked) ?? list[0]
@@ -107,10 +113,11 @@ export function DwList({
     setQ("")
     setStages([])
     setSpecies([])
+    setVersions([])
     setRole(null)
     setStrong(null)
   }
-  const activeFilters = stages.length + species.length + (role ? 1 : 0) + (strong ? 1 : 0)
+  const activeFilters = stages.length + species.length + versions.length + (role ? 1 : 0) + (strong ? 1 : 0)
 
   const filters = (id: string) => (
     <>
@@ -131,6 +138,18 @@ export function DwList({
             <ToggleGroupItem key={s} value={s} className={CHIP}>
               <SpeciesDot species={s} />
               {w.speciesNames[s]}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      </FilterGroup>
+
+      <FilterGroup title={w.version.label}>
+        <ToggleGroup multiple value={versions} onValueChange={setVersions} spacing={1.5} className="flex-wrap">
+          {DW_VERSIONS.map((v) => (
+            <ToggleGroupItem key={v} value={v} className={CHIP}>
+              <VersionGlyph version={v} />
+              {w.version[v]}
+              <span className="text-xs text-muted-foreground tabular-nums">{stageCount[v] ?? 0}</span>
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
@@ -225,6 +244,7 @@ export function DwList({
                   key={d.id}
                   d={d}
                   href={href(d)}
+                  t={t}
                   picked={d.id === sel?.id}
                   onPick={() => (d.id === sel?.id ? router.push(href(d)) : setPicked(d.id))}
                 />
@@ -301,7 +321,10 @@ function Preview({
       <div className="flex items-center gap-3">
         <DwSpriteBox id={d.id} w={d.w} h={d.h} body={d.body} stage={d.stage} boost={d.boost} box={compact ? 48 : 64} className="rounded-lg bg-accent" />
         <div className="grid min-w-0 gap-1">
-          <span className={cn("truncate font-bold", compact ? "text-lg" : "text-xl")}>{d.name}</span>
+          <span className={cn("flex min-w-0 items-center gap-2 font-bold", compact ? "text-lg" : "text-xl")}>
+            <span className="truncate">{d.name}</span>
+            <VersionIcon version={d.version} t={t} />
+          </span>
           <span className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
             <SpeciesDot species={d.species} />
             {`${w.speciesNames[d.species]} · ${w.stages[d.stage]} · ${w.roles[d.role as keyof typeof w.roles]}`}
@@ -362,11 +385,13 @@ function Preview({
 const Tile = React.memo(function Tile({
   d,
   href,
+  t,
   picked,
   onPick,
 }: {
   d: DwCard
   href: string
+  t: Dictionary
   picked: boolean
   onPick: () => void
 }) {
@@ -384,6 +409,7 @@ const Tile = React.memo(function Tile({
         picked ? "border-primary bg-primary/10 hover:bg-primary/14" : "border-border bg-[#1a1e27]"
       )}
     >
+      <VersionIcon version={d.version} t={t} className="absolute top-2 left-2" />
       <SpeciesDot species={d.species} className="absolute top-2.5 right-2.5" />
       <DwSpriteBox id={d.id} w={d.w} h={d.h} body={d.body} stage={d.stage} boost={d.boost} box={72} />
       <span className="w-full truncate text-center text-[13px] font-medium max-sm:text-xs">{d.name}</span>

@@ -25,6 +25,7 @@ export default async function DawnDuskListPage() {
       name: d.name,
       stage: d.stage,
       species: d.species,
+      version: d.version,
       role: d.role,
       stats: DW_STATS.map((s) => d.stats[s]),
       strong: DW_ELEMENTS.filter((e) => d.resist[e] >= 800),

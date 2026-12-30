@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { DwSpriteBox, Requirements, SpeciesDot } from "@/components/dwdd/bits"
+import { DwSpriteBox, Requirements, SpeciesDot, VersionIcon } from "@/components/dwdd/bits"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { DwFusion, DwGraph, DwGraphNode, DwRequirement } from "@/lib/dwdd-types"
 import { fmt, type Locale } from "@/lib/i18n"
@@ -185,7 +185,10 @@ function Panel({
     <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg bg-muted px-4 py-3">
       <Sprite n={n} size={44} />
       <div className="grid min-w-40 gap-0.5">
-        <span className="font-heading text-lg leading-tight font-semibold">{n.name}</span>
+        <span className="flex items-center gap-2 font-heading text-lg leading-tight font-semibold">
+          {n.name}
+          <VersionIcon version={n.version} t={t} />
+        </span>
         <span className="text-xs text-muted-foreground">
           {t.dw.stages[n.stage]} · {t.dw.speciesNames[n.species]}
         </span>
@@ -378,6 +381,7 @@ function TreeBody(props: BodyProps) {
                   >
                     <Sprite n={n} size={36} />
                     <span className="min-w-0 flex-1 truncate">{n.name}</span>
+                    <VersionIcon version={n.version} t={t} />
                     <SpeciesDot species={n.species} />
                   </button>
                 )
@@ -472,6 +476,7 @@ function FocusBody(props: BodyProps) {
                     <span className="truncate font-semibold">{n.name}</span>
                     <span className="truncate text-xs text-muted-foreground">{t.dw.stages[n.stage]}</span>
                   </span>
+                  <VersionIcon version={n.version} t={t} />
                   <SpeciesDot species={n.species} />
                 </button>
               )
@@ -484,6 +489,7 @@ function FocusBody(props: BodyProps) {
             </div>
             <span className="mt-2 flex items-center gap-2 font-heading text-xl font-semibold">
               {root.name}
+              <VersionIcon version={root.version} t={t} />
               <SpeciesDot species={root.species} className="size-2.5" />
             </span>
             <span className="text-xs text-muted-foreground">
@@ -506,6 +512,7 @@ function FocusBody(props: BodyProps) {
                   <span className="flex items-center gap-2.5">
                     <Sprite n={n} size={36} />
                     <span className="min-w-0 flex-1 truncate font-semibold">{n.name}</span>
+                    <VersionIcon version={n.version} t={t} />
                     <SpeciesDot species={n.species} />
                   </span>
                   <Requirements rq={e.rq} egg={e.egg} t={t} locale={locale} nameOf={nameOf} />
@@ -545,7 +552,10 @@ function DnaBody(props: BodyProps & { onMap: (id: number) => void }) {
       <span className="flex min-w-0 items-center gap-2">
         <Sprite n={n} size={40} />
         <span className="grid min-w-0">
-          <span className="truncate font-semibold">{n.name}</span>
+          <span className="flex min-w-0 items-center gap-1.5 font-semibold">
+            <span className="truncate">{n.name}</span>
+            <VersionIcon version={n.version} t={t} />
+          </span>
           <span className="truncate text-xs text-muted-foreground">{t.dw.stages[n.stage]}</span>
         </span>
       </span>
