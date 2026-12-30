@@ -206,6 +206,12 @@ def main():
         sprites(rom, digimon, names)
 
 
+# Where the feet of a Digimon that stands on the ground sit, in pixels below the sprite's origin
+# (the median over all of them), and how far above it they must be to count as flying
+GROUND = 103
+AIR_MIN = 12
+
+
 def sprites(rom, digimon, names):
     """Battle sprites: a still of the first idle frame (PNG) and the idle, attack and hurt loops (lossless WebP), native size.
     The idle loop is also saved upscaled 2x and 3x (<id>@2x.webp, <id>@3x.webp, pixelscale.soft_scale) for the Digimon page."""
@@ -251,6 +257,11 @@ def sprites(rom, digimon, names):
                            duration=durations, loop=0, lossless=True, quality=100, method=6, disposal=2)
             anims[suffix.lstrip("-") or "idle"] = True
         meta[d["id"]] = {"w": box[2] - box[0], "h": box[3] - box[1], "body": body, "anims": sorted(anims)}
+        # How high it flies: the game draws everyone from the same origin, and most feet land near
+        # GROUND below it; those that fly (Calumon, Patamon, Birdramon...) have theirs well above
+        air = GROUND - (body[3] + box[1])
+        if air >= AIR_MIN:
+            meta[d["id"]]["air"] = air
     with open(os.path.join(ROOT, "data", "dist", "dwdd", "sprites.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f)
     print(f"{len(meta)} sprites")

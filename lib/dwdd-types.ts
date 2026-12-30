@@ -102,6 +102,9 @@ export interface DwSpriteSize {
    * reach of the attack, so sizes and places go by this, not by the box */
   body?: Body
   anims?: string[]
+  /** For one that flies: how far above the ground its feet are in the game (px), the page lifts it
+   * as much. From the extractor, or data/manual/dwdd-air.json where that gets it wrong */
+  air?: number
 }
 export type Body = [number, number, number, number]
 

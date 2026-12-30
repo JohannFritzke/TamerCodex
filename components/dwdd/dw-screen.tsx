@@ -37,7 +37,7 @@ export interface DwScreenData {
   d: DwDigimonData
   slug: string
   /** step: manual size step (data/manual/dwdd-sizes.json) */
-  sprite: { w: number; h: number; body: Body; step: number; anims: string[] }
+  sprite: { w: number; h: number; body: Body; step: number; anims: string[]; air: number }
   traits: string[]
   support: string | null
   signature: DwMove | null
@@ -87,23 +87,31 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
     <div className="game-screen grid w-full gap-6 px-4 pt-4 pb-10 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6 lg:pb-6">
       <div className="relative grid gap-3 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:order-2 lg:h-[calc(100svh-var(--header-h)-3rem)] lg:min-h-[560px] lg:self-start">
         <StageScene aria-label={d.name} className="h-[340px] sm:h-[420px] lg:h-full">
-          <div className="pointer-events-none absolute inset-x-0 top-16 bottom-8 flex items-end justify-center select-none lg:bottom-16">
-            {/* The idle body stands on the floor, in the middle */}
-            <span
-              className="relative block h-[calc(var(--bh)*var(--s)*1px)] w-[calc(var(--bw)*var(--s)*1px)] [--s:var(--s-sm)] lg:[--s:var(--s-lg)]"
-              style={
-                {
-                  "--bw": x1 - x0,
-                  "--bh": y1 - y0,
-                  "--x0": x0,
-                  "--y0": y0,
-                  "--w": sprite.w,
-                  "--h": sprite.h,
-                  "--s-sm": sm,
-                  "--s-lg": lg,
-                } as React.CSSProperties
-              }
-            >
+          <div
+            className="pointer-events-none absolute inset-x-0 top-16 bottom-8 flex items-end justify-center select-none [--s:var(--s-sm)] lg:bottom-16 lg:[--s:var(--s-lg)]"
+            style={
+              {
+                "--bw": x1 - x0,
+                "--bh": y1 - y0,
+                "--x0": x0,
+                "--y0": y0,
+                "--w": sprite.w,
+                "--h": sprite.h,
+                "--air": sprite.air,
+                "--s-sm": sm,
+                "--s-lg": lg,
+              } as React.CSSProperties
+            }
+          >
+            {/* One that flies hangs as high above the floor as in the game, over its shadow */}
+            {sprite.air > 0 && (
+              <span
+                className="absolute bottom-0 left-1/2 h-[max(10px,calc(var(--bw)*var(--s)*0.07px))] w-[calc(var(--bw)*var(--s)*0.55px)] -translate-x-1/2 translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.55),transparent)]"
+                style={{ opacity: Math.max(0.35, 1 - (sprite.air * lg) / 260) }}
+              />
+            )}
+            {/* The idle body stands on the floor (or over it), in the middle */}
+            <span className="relative mb-[calc(var(--air)*var(--s)*1px)] block h-[calc(var(--bh)*var(--s)*1px)] w-[calc(var(--bw)*var(--s)*1px)]">
               <picture>
                 <source media="(min-width: 64rem)" srcSet={dwIdleUrl(d.id, dwHdFactor(lg))} />
                 {/* An animated WebP shown pixel for pixel: nothing for next/image to do */}

@@ -38,14 +38,22 @@ let cache: DwGame | null = null
 export const dwSlug = (name: string) =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
 
-/** The manual size steps (data/manual/dwdd-sizes.json, by name) on top of the extracted sizes */
+const manual = (file: string) =>
+  JSON.parse(readFileSync(join(process.cwd(), "data", "manual", file), "utf8")) as Record<
+    string,
+    number | string
+  >
+
+/** The manual size steps (data/manual/dwdd-sizes.json) and flying heights (dwdd-air.json), by name,
+ * on top of the extracted sizes */
 function withSteps(sprites: Record<string, DwSpriteSize>, digimon: DwDigimonData[]) {
-  const steps = JSON.parse(
-    readFileSync(join(process.cwd(), "data", "manual", "dwdd-sizes.json"), "utf8")
-  ) as Record<string, number | string>
+  const steps = manual("dwdd-sizes.json")
+  const airs = manual("dwdd-air.json")
   for (const d of digimon) {
     const step = steps[d.name]
     if (typeof step === "number" && sprites[d.id]) sprites[d.id].step = step
+    const air = airs[d.name]
+    if (typeof air === "number" && sprites[d.id]) sprites[d.id].air = air
   }
   return sprites
 }
@@ -59,7 +67,7 @@ export function spriteOf(d: DwDigimonData) {
   const step = s?.step ?? 0
   const base = dwScale(body, DW_STAGE_HEIGHT[d.stage].lg, 8, 500, 720)
   const boost = step ? dwScale(body, DW_STAGE_HEIGHT[d.stage].lg, 8, 500, 720, step) / base : 1
-  return { w, h, body, step, boost, anims: s?.anims ?? ["idle"] }
+  return { w, h, body, step, boost, anims: s?.anims ?? ["idle"], air: s?.air ?? 0 }
 }
 
 interface Manual {
