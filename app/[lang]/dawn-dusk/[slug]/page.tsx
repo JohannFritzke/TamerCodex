@@ -66,8 +66,7 @@ export default async function DawnDuskDigimonPage(props: PageProps<"/[lang]/dawn
       .slice(Math.max(0, at - AROUND), at + AROUND + 1)
       .map((s) => {
         const x = dw.bySlug.get(s)!
-        const { w, h, body, boost } = spriteOf(x)
-        return { slug: s, name: x.name, id: x.id, stage: x.stage, w, h, body, boost, current: s === slug }
+        return { slug: s, name: x.name, id: x.id, current: s === slug }
       }),
   }
   return <DwScreen data={data} locale={locale} t={t} />

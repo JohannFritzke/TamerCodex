@@ -1,3 +1,4 @@
+import Link from "next/link"
 import {
   BirdIcon,
   BugIcon,
@@ -16,10 +17,12 @@ import type { Dictionary } from "@/lib/dictionaries"
 import {
   DW_SPECIES_COLOR,
   DW_STAGE_HEIGHT,
+  dwFaceUrl,
   dwSpriteUrl,
   type Body,
   type DwStage,
   type DwRequirement,
+  type DwMini,
   type DwVersion,
 } from "@/lib/dwdd-types"
 import { fmt, htmlLang, type Locale } from "@/lib/i18n"
@@ -56,6 +59,50 @@ export function DwSprite({
       style={{ width: w * scale, height: h * scale, ...style }}
       className={cn("shrink-0 [image-rendering:pixelated] select-none", className)}
     />
+  )
+}
+
+/** The Digimon's face icon from the game's menus: 32 px native, or the 2× upscale at 64 px (or 48) */
+export function DwFace({ id, size = 32, className }: { id: number; size?: 32 | 48 | 64; className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- pixel art at its own size, nothing to optimize
+    <img
+      src={dwFaceUrl(id, size > 32 ? 2 : 1)}
+      alt=""
+      aria-hidden
+      draggable={false}
+      loading="lazy"
+      width={size}
+      height={size}
+      className={cn("shrink-0 [image-rendering:pixelated] select-none", className)}
+    />
+  )
+}
+
+/** A Digimon as a card: its face, name and stage, linking to its page */
+export function FaceCard({
+  d,
+  locale,
+  t,
+  className,
+}: {
+  d: DwMini
+  locale: Locale
+  t: Dictionary
+  className?: string
+}) {
+  return (
+    <Link
+      href={`/${locale}/dawn-dusk/${d.slug}`}
+      className={cn(
+        "grid justify-items-center gap-1.5 rounded-xl border border-border bg-[#1a1e27] px-1.5 pt-3 pb-2.5 text-center transition-colors outline-none hover:border-primary/60 hover:bg-[#1f2430] focus-visible:ring-2 focus-visible:ring-ring",
+        className
+      )}
+    >
+      <DwFace id={d.id} size={64} />
+      <span className="w-full truncate text-[13px] font-semibold">{d.name}</span>
+      <span className="text-xs text-muted-foreground">{t.dw.stages[d.stage]}</span>
+    </Link>
   )
 }
 

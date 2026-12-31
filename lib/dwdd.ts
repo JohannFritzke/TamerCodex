@@ -5,12 +5,18 @@ import { join } from "node:path"
 
 import type { Locale } from "@/lib/i18n"
 import type {
+  DwArea,
   DwArmor,
   DwDigimonData,
+  DwFarm,
   DwFusion,
+  DwMini,
   DwMove,
+  DwMoveRow,
   DwSpecial,
   DwSpriteSize,
+  DwTraitCategory,
+  DwTraitFamily,
 } from "@/lib/dwdd-types"
 import { DW_STAGE_HEIGHT, dwScale, type Body } from "@/lib/dwdd-types"
 
@@ -25,6 +31,8 @@ interface DwGame {
   armor: DwArmor[]
   dna: DwFusion[]
   traits: string[]
+  /** What each trait does, in the game's English and in Portuguese (data/manual/dwdd-traits-pt.json) */
+  traitText: Record<Locale, string[]>
   habitats: string[]
   sprites: Record<string, DwSpriteSize>
   manual: Manual
@@ -116,13 +124,17 @@ export function getDw(): DwGame {
     read<{ armor: DwArmor[]; dna: DwFusion[] }>("evolutions.json"),
     manual
   )
-  const lookups = read<{ traits: string[]; habitats: string[] }>("lookups.json")
+  const lookups = read<{ traits: string[]; traitText: string[]; habitats: string[] }>("lookups.json")
+  const traitPt = JSON.parse(
+    readFileSync(join(process.cwd(), "data", "manual", "dwdd-traits-pt.json"), "utf8")
+  ) as { traitText: string[] }
   cache = {
     digimon,
     moves: read<DwMove[]>("moves.json"),
     armor: evolutions.armor,
     dna: evolutions.dna,
     traits: lookups.traits,
+    traitText: { en: lookups.traitText, pt: traitPt.traitText },
     habitats: lookups.habitats,
     manual,
     sprites: withSteps(read<Record<string, DwSpriteSize>>("sprites.json"), digimon),
@@ -131,3 +143,93 @@ export function getDw(): DwGame {
   }
   return cache
 }
+
+/** A Digimon for the Moves & Traits page */
+export const miniOf = (d: DwDigimonData): DwMini => ({ id: d.id, slug: dwSlug(d.name), name: d.name, stage: d.stage })
+
+/** Every move some Digimon has, with who: by level, or as its signature (each signature belongs to one) */
+export function moveRows(): DwMoveRow[] {
+  const { digimon, moves } = getDw()
+  const learners = new Map<number, number[]>()
+  const signature = new Set<number>()
+  for (const d of digimon) {
+    for (const m of d.moves) learners.set(m, [...(learners.get(m) ?? []), d.id])
+    if (d.signature) {
+      learners.set(d.signature, [...(learners.get(d.signature) ?? []), d.id])
+      signature.add(d.signature)
+    }
+  }
+  return moves
+    .filter((m) => m.name && learners.has(m.id))
+    .map((m) => ({
+      id: m.id,
+      name: m.name,
+      element: m.element,
+      power: m.power,
+      mp: m.mp,
+      hits: m.hits,
+      level: m.level,
+      signature: signature.has(m.id),
+      learners: learners.get(m.id)!,
+    }))
+}
+
+// The game words each tier of a family alike, but for how much: "Slightly increases resistance to
+// Dark-based attacks", "Greatly increases ...", 'Digimon's "Attack" +5'. Without those, the text
+// names the family.
+const STRENGTH = /\b(slightly|somewhat|moderately|significantly|greatly|minutely|tremendously|enormously|much)\b/g
+const familyKey = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(STRENGTH, "")
+    .replace(/[+\d.]/g, "")
+    .replace(/\bincrease\b/g, "increases")
+    .replace(/\s+/g, " ")
+    .trim()
+
+function categoryOf(key: string): DwTraitCategory {
+  if (key.startsWith("digimon's")) return "status"
+  if (key.includes("ally")) return "support"
+  if (/-based|all attacks/.test(key)) return "element"
+  if (/resistance to "|nuetralizes|blocks|voids/.test(key)) return "protection"
+  if (/bits|species exp|items/.test(key)) return "rewards"
+  return "battle"
+}
+
+/** The traits some Digimon has, in families, in the page's language */
+export function traitFamilies(locale: Locale): DwTraitFamily[] {
+  const { digimon, traits, traitText } = getDw()
+  const holders = new Map<number, number[]>()
+  for (const d of digimon)
+    for (const t of new Set([...d.traits, d.supportTrait]))
+      if (traits[t]) holders.set(t, [...(holders.get(t) ?? []), d.id])
+  const families = new Map<string, DwTraitFamily>()
+  for (const id of [...holders.keys()].sort((a, b) => a - b)) {
+    const key = familyKey(traitText.en[id] ?? traits[id])
+    const tier = { id, name: traits[id], text: traitText[locale][id] ?? "", holders: holders.get(id)! }
+    const family = families.get(key)
+    if (family) family.tiers.push(tier)
+    else
+      families.set(key, {
+        key,
+        // "Powerful 1" -> "Powerful", "Collector1" -> "Collector"
+        name: traits[id].replace(/\s*\d+$/, ""),
+        category: categoryOf(key),
+        tiers: [tier],
+      })
+  }
+  return [...families.values()]
+}
+
+/** The wild areas (data/dist/dwdd/areas.json), with where the game's world map draws each one */
+export function areas(): DwArea[] {
+  const ids = getDw().byId
+  return read<DwArea[]>("areas.json").map((a) => ({
+    ...a,
+    // Yatakaramon and the like are hidden from the site
+    digimon: a.digimon.filter((id) => ids.has(id)),
+  }))
+}
+
+/** The DigiFarm: goods and islands (data/dist/dwdd/farm.json) */
+export const farm = () => read<DwFarm>("farm.json")

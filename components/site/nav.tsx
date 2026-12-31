@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { BookOpenIcon, TrophyIcon, UsersIcon, ZapIcon } from "lucide-react"
+import { BookOpenIcon, MapIcon, SproutIcon, TrophyIcon, UsersIcon, ZapIcon } from "lucide-react"
 import { usePathname } from "next/navigation"
 
 import {
@@ -20,6 +20,8 @@ const ICONS = {
   skills: ZapIcon,
   team: UsersIcon,
   ranking: TrophyIcon,
+  locations: MapIcon,
+  farm: SproutIcon,
 }
 export type NavIcon = keyof typeof ICONS
 
@@ -50,6 +52,11 @@ export function NavLinks({
   const pathname = usePathname()
   const row = variant === "row"
   const tabs = items[gameOfPath(pathname)]
+  // The tab whose address is the longest start of this one: /dawn-dusk/moves is Moves, not Digimon
+  const activeHref = tabs
+    .map((item) => `/${locale}${item.href}`)
+    .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
+    .sort((a, b) => b.length - a.length)[0]
   return (
     <NavigationMenu
       aria-label={label}
@@ -61,7 +68,7 @@ export function NavLinks({
       >
         {tabs.map((item) => {
           const href = `/${locale}${item.href}`
-          const active = pathname.startsWith(href)
+          const active = href === activeHref
           const Icon = ICONS[item.icon]
           return (
             <NavigationMenuItem key={item.href}>

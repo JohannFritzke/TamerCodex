@@ -12,7 +12,7 @@ import { Progress } from "@/components/ui/progress"
 import { ElementIcon } from "@/components/game/bits"
 import { ResistIcon, ResistRow } from "@/components/game/resist"
 import { StageScene } from "@/components/game/stage"
-import { DwSpriteBox, SpeciesIcon, VersionGlyph } from "@/components/dwdd/bits"
+import { DwFace, SpeciesIcon, VersionGlyph } from "@/components/dwdd/bits"
 import { DwEvolutionMap } from "@/components/dwdd/dw-evo-map"
 import type { Dictionary } from "@/lib/dictionaries"
 import {
@@ -27,7 +27,6 @@ import {
   type DwDigimonData,
   type DwMove,
   type DwSpecial,
-  type DwStage,
 } from "@/lib/dwdd-types"
 import { fmt, htmlLang, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -59,11 +58,6 @@ export interface DwNeighbor {
   slug: string
   name: string
   id: number
-  stage: DwStage
-  w: number
-  h: number
-  body: Body
-  boost: number
   current: boolean
 }
 
@@ -73,6 +67,9 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
   const router = useRouter()
   const nf = new Intl.NumberFormat(htmlLang[locale])
   const href = (slug: string) => `/${locale}/dawn-dusk/${slug}`
+  // Each move and trait opens on the Moves & Traits page
+  const movesHref = (name: string) => `/${locale}/dawn-dusk/moves?q=${encodeURIComponent(name)}`
+  const traitHref = (name: string) => `/${locale}/dawn-dusk/moves?tab=traits&q=${encodeURIComponent(name)}`
   const currentAt = data.around.findIndex((n) => n.current)
 
   // Keyboard like the game: arrows browse the Field Guide, X goes back to it
@@ -130,16 +127,7 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
                       n.current && "bg-accent outline-1 -outline-offset-1 outline-primary outline-dashed"
                     )}
                   >
-                    <DwSpriteBox
-                      id={n.id}
-                      w={n.w}
-                      h={n.h}
-                      body={n.body}
-                      stage={n.stage}
-                      boost={n.boost}
-                      box={38}
-                      className={cn(!n.current && "opacity-80")}
-                    />
+                    <DwFace id={n.id} className={cn(!n.current && "opacity-80")} />
                   </Link>
                 </span>
               )
@@ -292,12 +280,21 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
           <SectionTitle title={w.traits} />
           <div className="flex flex-wrap gap-1.5">
             {data.traits.map((x, i) => (
-              <Badge key={i} variant="secondary" className="h-6 text-[13px] font-normal">
+              <Badge
+                key={i}
+                variant="secondary"
+                className="h-6 text-[13px] font-normal hover:bg-accent"
+                render={<Link href={traitHref(x)} />}
+              >
                 {x}
               </Badge>
             ))}
             {data.support && (
-              <Badge variant="outline" className="h-6 gap-1.5 text-[13px] font-normal">
+              <Badge
+                variant="outline"
+                className="h-6 gap-1.5 text-[13px] font-normal hover:bg-accent"
+                render={<Link href={traitHref(data.support)} />}
+              >
                 <span className="text-highlight">{w.support}</span>
                 {data.support}
               </Badge>
@@ -307,9 +304,9 @@ export function DwScreen({ data, locale, t }: { data: DwScreenData; locale: Loca
 
         <section className="grid gap-1">
           <SectionTitle title={w.moves} aside={w.stats.mp} />
-          {data.signature && <MoveRow move={data.signature} tag={w.signature} t={t} />}
+          {data.signature && <MoveRow move={data.signature} tag={w.signature} t={t} href={movesHref(data.signature.name)} />}
           {data.moves.map((m) => (
-            <MoveRow key={m.id} move={m} tag={fmt(w.level, { n: m.level })} t={t} />
+            <MoveRow key={m.id} move={m} tag={fmt(w.level, { n: m.level })} t={t} href={movesHref(m.name)} />
           ))}
         </section>
 
@@ -385,10 +382,13 @@ function Pill({ children }: { children: React.ReactNode }) {
   )
 }
 
-function MoveRow({ move, tag, t }: { move: DwMove; tag: string; t: Dictionary }) {
+function MoveRow({ move, tag, t, href }: { move: DwMove; tag: string; t: Dictionary; href: string }) {
   const w = t.dw
   return (
-    <div className="grid h-[30px] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 rounded-md px-2 text-sm hover:bg-accent max-sm:h-11">
+    <Link
+      href={href}
+      className="grid h-[30px] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 rounded-md px-2 text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring max-sm:h-11"
+    >
       <span className="flex min-w-0 items-center gap-2">
         <ElementIcon element={move.element ? DW_ELEMENT_ICON[move.element] : null} className={move.element ? "size-4" : "mx-1 size-2"} />
         <span className="truncate">{move.name}</span>
@@ -399,6 +399,6 @@ function MoveRow({ move, tag, t }: { move: DwMove; tag: string; t: Dictionary })
         {move.power > 0 && `${w.power} ${move.power}`}
       </span>
       <span className="w-8 text-right font-semibold tabular-nums">{move.mp}</span>
-    </div>
+    </Link>
   )
 }

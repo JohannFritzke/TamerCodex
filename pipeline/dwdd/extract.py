@@ -16,7 +16,7 @@ import struct
 import sys
 
 from pixelscale import soft_scale
-from rom import Rom, blocks, bounds, nanr, nclr, ncer, ncgr, pak, render, text_table
+from rom import Rom, blocks, bounds, colors, decompress, nanr, nclr, ncer, ncgr, nscr, pak, render, text_table, tilemap
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
@@ -26,6 +26,8 @@ OFFSETS = {
         "names": 0x1067B0, "moveNames": 0x109CD8, "traits": 0xF4384, "items": 0xF1718,
         "habitats": 0xEF418, "moves": (0xF9578 - 0x4000, 0xFCE04 - 0x4000),
         "armor": 0x8DC0, "dna": (0x8DC0 + 0x2C0, 0x8DC0 + 0xA01C),
+        "goods": 0x12DC4C, "goodsNames": 0x102B54, "places": 0xF0EA8, "terrains": 0x12D0A8,
+        "worldMap": 0x11BFE8,
     },
 }
 
@@ -39,11 +41,41 @@ CONDITIONS = {
 }
 ITEM_BASE = 289  # armor item ids start at the first DigiEgg of the item table
 
-# Wild encounter tables (dat/ec/eNNN.bin) of the areas one version never opens. The tables sit in
-# area order (DWDDRandomizer LOCATION_OFFSETS_TO_NAMES); which areas each version lacks comes from
-# its VERSION_EXCLUSIVE_AREA_UNLOCKS, which patches their unlock flags in the world-map table.
-AREA_TABLES = {"magnetMine": range(20, 24), "taskCanyon": range(29, 33), "processFactory": range(33, 37)}
+# The wild areas, in the order their encounter tables sit (dat/ec/eNNN.bin, 0x200 bytes apart): each
+# area's first table, as an offset from e000 (DWDDRandomizer LOCATION_OFFSETS_TO_NAMES), its key and
+# its name in the game. Tables before the first area and from 0x8800 on are not areas.
+AREAS = [
+    (0x0400, "loginMountain", "Login Mountain"), (0x0A00, "sunkenTunnel", "Sunken Tunnel"),
+    (0x1000, "chipForest", "Chip Forest"), (0x1800, "resistorJungle", "ResistorJungle"),
+    (0x2000, "limitValley", "Limit Valley"), (0x2800, "magnetMine", "Magnet Mine"),
+    (0x3000, "loopSwamp", "Loop Swamp"), (0x3400, "paletteAmazon", "PaletteAmazon"),
+    (0x3A00, "taskCanyon", "Task Canyon"), (0x4200, "processFactory", "ProcessFactory"),
+    (0x4A00, "accessGlacier", "AccessGlacier"), (0x5200, "macroSea", "Macro Sea"),
+    (0x5800, "proxyIsland", "Proxy Island"), (0x6000, "highlightHaven", "HighlightHaven"),
+    (0x6800, "shadowAbyss", "Shadow Abyss"), (0x7000, "chaosBrain", "Chaos Brain"),
+    (0x7600, "transfield", "Transfield"), (0x8000, "thrillerRuins", "Thriller Ruins"),
+]
+AREAS_END = 0x8800
+
+
+def area_of(table):
+    """The area key of encounter table eNNN, or None"""
+    at = table * 0x200
+    if at < AREAS[0][0] or at >= AREAS_END:
+        return None
+    return [key for start, key, _ in AREAS if start <= at][-1]
+
+
+# The areas one version never opens: from DWDDRandomizer VERSION_EXCLUSIVE_AREA_UNLOCKS, which patches
+# their unlock flags in the world-map table
 MISSING_AREAS = {"dawn": ("magnetMine", "processFactory"), "dusk": ("taskCanyon",)}
+
+
+def message(raw):
+    """A game message as plain text: the font's ( is a quote mark, ! a comma; {fffd} breaks the line"""
+    for k, v in (("{fffd}", " "), ("{17}", "+"), ("{c}", "%"), ("{5b}", "&"), ("(", '"'), ("!", ",")):
+        raw = raw.replace(k, v)
+    return " ".join(raw.split())
 
 
 def stage(i):
@@ -97,7 +129,7 @@ def versions(digimon, tables, armor, dna):
     by = {d["id"]: d for d in digimon}
     got = {}
     for v, missing in MISSING_AREAS.items():
-        skip = {k for a in missing for k in AREA_TABLES[a]}
+        skip = {k for k in tables if area_of(k) in missing}
         have = set().union(*(s for k, s in tables.items() if k not in skip))
         while True:
             new = set()
@@ -176,7 +208,22 @@ def main():
             seen.add((min(a, b), max(a, b), dst))
             dna.append({"a": a, "b": b, "to": dst, "requires": conditions(ov8, p + 0xC, 3)})
 
-    versions(digimon, encounters(rom, ids), armor, dna)
+    tables = encounters(rom, ids)
+    versions(digimon, tables, armor, dna)
+    # Where each Digimon is met in the wild: one entry per area, its Digimon in Field Guide order
+    # Where the world map draws each place for the player to pick: 21 records of 0x18 bytes, its
+    # position in 8 px tiles first, its place-name index at +8
+    places = text_table(a9, off["places"])
+    pins = {}
+    for k in range(21):
+        x, y, _, _, place = struct.unpack_from("<5h", a9, off["worldMap"] + k * 0x18)
+        pins[places[place]] = [x * 8, y * 8]
+    areas = []
+    for _, key, name in AREAS:
+        found = set().union(*(f for k, f in tables.items() if area_of(k) == key))
+        only = [v for v, missing in MISSING_AREAS.items() if key not in missing]
+        areas.append({"key": key, "name": name, "version": only[0] if len(only) == 1 else None,
+                      "pin": pins[name], "digimon": sorted(found)})
 
     moves = []
     s, e = off["moves"]
@@ -198,12 +245,20 @@ def main():
     dump("digimon.json", digimon)
     dump("moves.json", moves)
     dump("evolutions.json", {"armor": armor, "dna": dna})
-    dump("lookups.json", {"traits": traits, "habitats": habitats})
+    dump("areas.json", areas)
+    # What each trait does, in the game's words (MSG.PAK entry 9, same order as the names)
+    trait_text = [message(t) for t in text_table(pak(rom.file("dat/MSG.PAK"))[9], 0)]
+    dump("lookups.json", {"traits": traits, "traitText": trait_text, "habitats": habitats})
     print(f"{rom.title}: {len(digimon)} Digimon, {len(moves)} moves, {len(armor)} armor, {len(dna)} DNA")
 
-    if "--no-sprites" not in sys.argv:
+    # --only=faces,... runs just those asset steps; --no-sprites skips the slow battle sprites
+    only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
+    steps = {"sprites": sprites, "faces": faces, "worldmap": worldmap, "farm": farm}
+    for name, step in steps.items():
+        if (only and name not in only) or (not only and name == "sprites" and "--no-sprites" in sys.argv):
+            continue
         # the full-name table has "" where the short one says "Undecided"; both skip the same ids
-        sprites(rom, digimon, names)
+        step(rom, off) if name in ("farm", "worldmap") else step(rom, digimon, names)
 
 
 # Where the feet of a Digimon that stands on the ground sit, in pixels below the sprite's origin
@@ -265,6 +320,146 @@ def sprites(rom, digimon, names):
     with open(os.path.join(ROOT, "data", "dist", "dwdd", "sprites.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f)
     print(f"{len(meta)} sprites")
+
+
+FACE_BASE = 1120  # SPR set of the first face icon; then one per character id from 65, like the battle sprites
+
+
+def faces(rom, digimon, names):
+    """The 32x32 face icon of each Digimon (menus, DigiFarm), native and upscaled 2x (<id>@2x.png)"""
+    chr_, pal, cel = (pak(rom.file(f"dat/SPR_{k}.PAK")) for k in ("CHR", "PAL", "CEL"))
+    real = [i for i in range(65, len(names)) if names[i] not in ("", "Undecided")]
+    face = {i: FACE_BASE + k for k, i in enumerate(real)}
+    out = os.path.join(ROOT, "public", "dwdd", "face")
+    os.makedirs(out, exist_ok=True)
+    n = 0
+    for d in digimon:
+        s = face[d["id"]]
+        cells, shift = ncer(cel[s])
+        im = render(cells[0], ncgr(chr_[s]), nclr(pal[s]), shift, bounds(cells[:1]))
+        im.save(os.path.join(out, f"{d['id']}.png"), optimize=True)
+        soft_scale(im, 2).save(os.path.join(out, f"{d['id']}@2x.png"), optimize=True)
+        n += 1
+    print(f"{n} faces")
+
+
+WORLD_ICONS = 442
+SKY_PLACES = {"Chaos Brain": 0, "Transfield": 1}  # their cell in WORLD_ICONS
+
+
+def worldmap(rom, off):
+    """The world map (bg/wmap), 512x192, for the Locations page. The game animates a few lines of the
+    sky in a colour of their own; still, they are painted sky."""
+    def read(n):
+        b = rom.file(n)
+        return b if b[:4] in (b"RGCN", b"RLCN", b"RCSN") else decompress(b)
+
+    im = nscr(read("dat/bg/wmap.NCGR"), read("dat/bg/wmap.NCLR"), read("dat/bg/wmap.NSCR"))
+    im = im.crop((0, 0, 512, 192))
+    px = im.load()
+    sky = px[0, 0]
+    for y in range(96):  # above the sea
+        row = [px[x, y] for x in range(512)]
+        line = max((c for c in set(row) if c != sky), key=row.count, default=None)
+        if line is None or row.count(line) < 200:
+            continue
+        # the line, and the glints along it (pale pixels with the line next to them)
+        for x in range(512):
+            near = row[max(0, x - 1)] == line or row[min(511, x + 1)] == line
+            if row[x] == line or (row[x] == (255, 255, 205, 255) and near):
+                px[x, y] = sky
+    # Chaos Brain and Transfield are no island of the map: the game draws them as sprites (SPR set
+    # WORLD_ICONS, one cell each, centred on their spot) once they open. Drawn open here.
+    chr_, pal, cel = (pak(rom.file(f"dat/SPR_{k}.PAK")) for k in ("CHR", "PAL", "CEL"))
+    cells, shift = ncer(cel[WORLD_ICONS])
+    tiles, colours = ncgr(chr_[WORLD_ICONS]), nclr(pal[WORLD_ICONS])
+    a9 = rom.arm9
+    places = text_table(a9, off["places"])
+    for k in range(21):
+        x, y, _, _, place = struct.unpack_from("<5h", a9, off["worldMap"] + k * 0x18)
+        if places[place] in SKY_PLACES:
+            cell = cells[SKY_PLACES[places[place]]]
+            box = bounds([cell])
+            icon = render(cell, tiles, colours, shift, box)
+            im.alpha_composite(icon, (x * 8 + box[0], y * 8 + box[1]))
+    out = os.path.join(ROOT, "public", "dwdd", "map")
+    os.makedirs(out, exist_ok=True)
+    im.save(os.path.join(out, "world.png"), optimize=True)
+    print("world map", im.size)
+
+
+# DigiFarm. Goods: 48-byte records, as many as the names before the farm's other strings
+GOODS = 78
+RANKS = "SABCD"
+# The OBJ shape of a goods sprite (first u16 of its MCHR_ANM entry)
+GOOD_SHAPES = {2: (32, 32), 3: (64, 64), 7: (64, 32), 11: (32, 64)}
+# Farm memory once fully upgraded, in G (the Basic island starts with 8)
+FARM_MEMORY = 32
+TERRAINS = 17
+FIRST_TERRAIN_PLACE = 58  # "Basic" in the place-name table; the other 16 follow
+
+
+def farm(rom, off):
+    """The DigiFarm builder: every good (memory size in G, rank, sprite), every island and the
+    spots goods take, in the order they are set. Writes data/dist/dwdd/farm.json,
+    public/dwdd/goods/<id>.png and public/dwdd/farm/<terrain>.png."""
+    a9 = rom.arm9
+    names = text_table(a9, off["goodsNames"])
+    places = text_table(a9, off["places"])
+    chr_, pal, anm = (pak(rom.file(f"dat/MCHR_{k}.PAK")) for k in ("CHR", "PAL", "ANM"))
+    gdir = os.path.join(ROOT, "public", "dwdd", "goods")
+    tdir = os.path.join(ROOT, "public", "dwdd", "farm")
+    os.makedirs(gdir, exist_ok=True)
+    os.makedirs(tdir, exist_ok=True)
+
+    goods = []
+    for k in range(GOODS):
+        r = a9[off["goods"] + k * 48:off["goods"] + (k + 1) * 48]
+        # The sprite id: its palette is MCHR_PAL[sid], its frames and shape MCHR_CHR/ANM[sid - 16]
+        (sid,) = struct.unpack_from("<H", r, 0x18)
+        m = sid - 16
+        shape, _, px, py = struct.unpack_from("<4H", bytes(anm[m]), 0)
+        w, h = GOOD_SHAPES[shape]
+        cols = [c + (255,) for c in colors(bytes(pal[sid])[:32])]
+        b = bytes(chr_[m])
+        frames, size = struct.unpack_from("<II", b, 0)
+        tiles = b[8:8 + size]  # the first frame; some goods animate, the page shows them still
+        from PIL import Image
+        im = Image.new("RGBA", (w, h))
+        dots = im.load()
+        for t in range(size // 32):
+            tx, ty = t % (w // 8), t // (w // 8)
+            for y in range(8):
+                for x in range(8):
+                    v = tiles[t * 32 + y * 4 + x // 2] >> (4 * (x & 1)) & 15
+                    if v:
+                        dots[tx * 8 + x, ty * 8 + y] = cols[v]
+        im.save(os.path.join(gdir, f"{k}.png"), optimize=True)
+        # pivot: where the good stands, from the sprite's top left once centred in 64x64
+        goods.append({"id": k, "name": names[k], "size": r[2], "rank": RANKS[r[3]], "w": w, "h": h,
+                      "pivot": [px - (64 - w) // 2, py - (64 - h)]})
+
+    terrains = []
+    for k in range(TERRAINS):
+        v = struct.unpack_from("<46H", a9, off["terrains"] + k * 0x5C)
+        mid, n = v[1], v[19]
+        layers = []
+        for layer in "ab":
+            c = decompress(rom.file(f"dat/map/{mid}{layer}.c"))[4:]
+            p = decompress(rom.file(f"dat/map/{mid}{layer}.p"))[4:]
+            sc = decompress(rom.file(f"dat/map/{mid}{layer}.s"))
+            w, h = struct.unpack_from("<HH", sc, 0)
+            entries = struct.unpack_from(f"<{(w // 8) * (h // 8)}H", sc, 4)
+            layers.append(tilemap(entries, w, h, c, 4, colors(p)))
+        im = layers[0]
+        im.alpha_composite(layers[1])
+        im.save(os.path.join(tdir, f"{k}.png"), optimize=True)
+        terrains.append({"id": k, "name": places[FIRST_TERRAIN_PLACE + k], "w": im.width, "h": im.height,
+                         "digimon": v[2], "spots": [[v[20 + 2 * i], v[21 + 2 * i]] for i in range(n)]})
+
+    with open(os.path.join(ROOT, "data", "dist", "dwdd", "farm.json"), "w", encoding="utf-8") as f:
+        json.dump({"memory": FARM_MEMORY, "goods": goods, "terrains": terrains}, f, ensure_ascii=False, indent=1)
+    print(f"{len(goods)} goods, {len(terrains)} farm islands")
 
 
 if __name__ == "__main__":

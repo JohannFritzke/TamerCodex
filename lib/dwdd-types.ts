@@ -211,7 +211,79 @@ export interface DwCard {
   boost: number
 }
 
+/** A Digimon as the Moves & Traits page lists it: a face that links to its page */
+export interface DwMini {
+  id: number
+  slug: string
+  name: string
+  stage: DwStage
+}
+
+/** A move with who has it: learned by level, or the signature move of one Digimon */
+export interface DwMoveRow {
+  id: number
+  name: string
+  element: DwElement | null
+  power: number
+  mp: number
+  hits: number
+  level: number
+  signature: boolean
+  learners: number[]
+}
+
+/** A wild area: its Digimon and where its pin sits on the world map (px of the 512x192 map) */
+export interface DwArea {
+  key: string
+  name: string
+  /** Only one version opens it */
+  version: DwVersion | null
+  digimon: number[]
+  pin: [number, number]
+}
+
+/** A DigiFarm good: the memory it takes (G), its rank and where its sprite stands */
+export interface DwGood {
+  id: number
+  name: string
+  size: number
+  rank: "S" | "A" | "B" | "C" | "D"
+  w: number
+  h: number
+  /** The point of the sprite (px from its top left) that sits on the spot */
+  pivot: [number, number]
+}
+
+/** A farm island: its map (public/dwdd/farm/<id>.png) and the spots goods take, in order */
+export interface DwFarmTerrain {
+  id: number
+  name: string
+  w: number
+  h: number
+  spots: [number, number][]
+}
+
+export interface DwFarm {
+  /** Memory of a fully upgraded farm, in G */
+  memory: number
+  goods: DwGood[]
+  terrains: DwFarmTerrain[]
+}
+
+export const DW_TRAIT_CATEGORIES = ["status", "element", "protection", "battle", "rewards", "support"] as const
+export type DwTraitCategory = (typeof DW_TRAIT_CATEGORIES)[number]
+
+/** Traits that do the same thing more or less strongly (Powerful 1-4, Heroic Power), weakest first */
+export interface DwTraitFamily {
+  key: string
+  name: string
+  category: DwTraitCategory
+  tiers: { id: number; name: string; text: string; holders: number[] }[]
+}
+
 export const dwSpriteUrl = (id: number) => `/dwdd/sprite/${id}.png`
+/** The 32×32 face icon from the game's menus; @2x is the pipeline's soft upscale */
+export const dwFaceUrl = (id: number, factor: 1 | 2 = 1) => `/dwdd/face/${id}${factor > 1 ? "@2x" : ""}.png`
 export const dwAnimUrl = (id: number, anim: "idle" | "attack" | "hurt" = "idle") =>
   `/dwdd/anim/${id}${anim === "idle" ? "" : `-${anim}`}.webp`
 /** The idle loop upscaled 2× or 3× by the pipeline, for the Digimon page */

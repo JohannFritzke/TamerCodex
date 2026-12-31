@@ -262,3 +262,53 @@ def render(oams, tiles, pal, shift, box):
                         if 0 <= X < im.width and 0 <= Y < im.height and ci < len(pal):
                             px[X, Y] = pal[ci] + (255,)
     return im
+
+
+def colors(raw):
+    """BGR555 colours"""
+    return [((v & 31) * 255 // 31, (v >> 5 & 31) * 255 // 31, (v >> 10 & 31) * 255 // 31)
+            for v in struct.unpack_from(f"<{len(raw) // 2}H", raw, 0)]
+
+
+def tilemap(entries, w, h, data, bpp, pal, blocked=False):
+    """A background from its screen entries (tile, flips, palette bank). With blocked, the map is
+    laid out in 256x256 screen blocks, as an NSCR is; else row after row."""
+    from PIL import Image
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    px = im.load()
+    tb = 64 if bpp == 8 else 32
+    per_row = max(1, w // 256)
+    for k, v in enumerate(entries):
+        tile, hf, vf, bank = v & 0x3FF, v >> 10 & 1, v >> 11 & 1, v >> 12
+        if blocked:
+            blk, r = divmod(k, 1024)
+            cx, cy = (blk % per_row) * 256 + (r % 32) * 8, (blk // per_row) * 256 + (r // 32) * 8
+        else:
+            cx, cy = (k % (w // 8)) * 8, (k // (w // 8)) * 8
+        if cx >= w or cy >= h:
+            continue
+        for y in range(8):
+            for x in range(8):
+                if bpp == 8:
+                    j = tile * tb + y * 8 + x
+                    c = data[j] if j < len(data) else 0
+                    ci = c
+                else:
+                    j = tile * tb + y * 4 + x // 2
+                    b = data[j] if j < len(data) else 0
+                    c = b >> 4 if x & 1 else b & 15
+                    ci = bank * 16 + c
+                if c and ci < len(pal):
+                    px[cx + (7 - x if hf else x), cy + (7 - y if vf else y)] = pal[ci] + (255,)
+    return im
+
+
+def nscr(ncgr_b, nclr_b, nscr_b):
+    """An NSCR background. Its palette is read to the end of the file: some NCLRs declare less than
+    the colours their maps use."""
+    t = ncgr(ncgr_b)
+    pal = colors(nclr_b[nclr_b.find(b"TTLP") + 24:][: (len(nclr_b) - nclr_b.find(b"TTLP") - 24) // 2 * 2])
+    p = nscr_b.find(b"NRCS")
+    w, h, _, size = struct.unpack_from("<HHII", nscr_b, p + 8)
+    entries = struct.unpack_from(f"<{size // 2}H", nscr_b, p + 20)
+    return tilemap(entries, w, h, t["data"], t["bpp"], pal, blocked=True)

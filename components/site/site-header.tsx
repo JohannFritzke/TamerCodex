@@ -19,7 +19,12 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
       { href: "/team", label: t.nav.team, icon: "team" },
       { href: "/ranking", label: t.nav.ranking, icon: "ranking" },
     ],
-    dwdd: [{ href: "/dawn-dusk", label: t.dw.nav.digimon, icon: "digimon" }],
+    dwdd: [
+      { href: "/dawn-dusk", label: t.dw.nav.digimon, icon: "digimon" },
+      { href: "/dawn-dusk/moves", label: t.dw.nav.moves, icon: "skills" },
+      { href: "/dawn-dusk/locations", label: t.dw.nav.locations, icon: "locations" },
+      { href: "/dawn-dusk/farm", label: t.dw.nav.farm, icon: "farm" },
+    ],
   }
   const game = getGame()
   const dw = getDw()
