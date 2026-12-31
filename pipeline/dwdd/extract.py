@@ -345,6 +345,8 @@ def faces(rom, digimon, names):
 
 WORLD_ICONS = 442
 SKY_PLACES = {"Chaos Brain": 0, "Transfield": 1}  # their cell in WORLD_ICONS
+NO_WILD_PLACES = ("SunshineCITY", "DarkmoonCITY", "DigiColiseum")
+SKY_END = 88  # the sky ends above the main island
 
 
 def worldmap(rom, off):
@@ -368,13 +370,26 @@ def worldmap(rom, off):
             near = row[max(0, x - 1)] == line or row[min(511, x + 1)] == line
             if row[x] == line or (row[x] == (255, 255, 205, 255) and near):
                 px[x, y] = sky
+    # The cities and the Coliseum float in the sky too, but nobody is met there: the Map page leaves
+    # them out. Everything drawn that touches their spot (8-connected, not sky) is painted sky.
+    a9 = rom.arm9
+    places = text_table(a9, off["places"])
+    for k in range(21):
+        x, y, _, _, place = struct.unpack_from("<5h", a9, off["worldMap"] + k * 0x18)
+        if places[place] not in NO_WILD_PLACES:
+            continue
+        todo = [(x * 8 + dx, y * 8 + dy) for dx in range(-4, 5) for dy in range(-4, 5)]
+        while todo:
+            px_, py_ = todo.pop()
+            if not (0 <= px_ < 512 and 0 <= py_ < SKY_END) or px[px_, py_] == sky:
+                continue
+            px[px_, py_] = sky
+            todo += [(px_ + i, py_ + j) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]
     # Chaos Brain and Transfield are no island of the map: the game draws them as sprites (SPR set
     # WORLD_ICONS, one cell each, centred on their spot) once they open. Drawn open here.
     chr_, pal, cel = (pak(rom.file(f"dat/SPR_{k}.PAK")) for k in ("CHR", "PAL", "CEL"))
     cells, shift = ncer(cel[WORLD_ICONS])
     tiles, colours = ncgr(chr_[WORLD_ICONS]), nclr(pal[WORLD_ICONS])
-    a9 = rom.arm9
-    places = text_table(a9, off["places"])
     for k in range(21):
         x, y, _, _, place = struct.unpack_from("<5h", a9, off["worldMap"] + k * 0x18)
         if places[place] in SKY_PLACES:
@@ -385,6 +400,7 @@ def worldmap(rom, off):
     out = os.path.join(ROOT, "public", "dwdd", "map")
     os.makedirs(out, exist_ok=True)
     im.save(os.path.join(out, "world.png"), optimize=True)
+    soft_scale(im, 3).save(os.path.join(out, "world@3x.png"), optimize=True)
     print("world map", im.size)
 
 

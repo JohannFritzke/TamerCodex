@@ -106,10 +106,52 @@ export function DwLocations({
     return Math.round(Math.max(0, Math.min(max - slot, v)))
   }
 
+  // With the list laid over the map, the map slides up to show what the list covers: dragged, with
+  // the mouse wheel, or by itself to the area picked from the list. Never more than the list covers.
+  const [pan, setPan] = React.useState(0)
+  const shift = Math.min(pan, extra)
+  const [panning, setPanning] = React.useState(false)
+  const panDrag = React.useRef<{ y: number; pan: number } | null>(null)
+  const covered = React.useRef(0)
+  React.useEffect(() => {
+    covered.current = extra
+  }, [extra])
+  const fitPan = (v: number, cover = extra) =>
+    Math.round(Math.max(0, Math.min(cover, v)))
+  const resetList = () => {
+    setExtra(0)
+    setPan(0)
+  }
+  React.useEffect(() => {
+    const el = mapRef.current
+    if (!el) return
+    const onWheel = (e: WheelEvent) => {
+      const cover = covered.current
+      if (cover <= 0) return
+      e.preventDefault()
+      setPan((p) =>
+        Math.round(Math.max(0, Math.min(cover, Math.min(p, cover) + e.deltaY)))
+      )
+    }
+    el.addEventListener("wheel", onWheel, { passive: false })
+    return () => el.removeEventListener("wheel", onWheel)
+  }, [])
+  /** Slides the map so an area's pin shows above the list */
+  const focus = (a: DwArea) => {
+    const h = mapRef.current?.offsetHeight ?? 0
+    if (!h || extra <= 0) return
+    const y = ((a.pin[1] - SKY_CUT) / SHOWN_H) * h - shift
+    const seen = h - extra
+    if (y < 40 || y > seen - 40) setPan(fitPan(shift + y - seen / 2))
+  }
+
   const pick = (d: DwMini) => {
     setPicked(d.id)
     const a = areaOf.get(d.id)
-    if (a) setArea(a.key)
+    if (a) {
+      setArea(a.key)
+      focus(a)
+    }
   }
 
   return (
@@ -209,64 +251,94 @@ export function DwLocations({
           ref={mapRef}
           className="relative -mx-4 shrink-0 overflow-hidden bg-[#1f5fd6] max-lg:-mt-4 lg:-mt-6 lg:-mr-8 lg:ml-0"
           style={{ aspectRatio: `${MAP_W} / ${SHOWN_H}` }}
+          onPointerDown={(e) => {
+            if (extra <= 0 || (e.target as Element).closest("button")) return
+            e.currentTarget.setPointerCapture(e.pointerId)
+            panDrag.current = { y: e.clientY, pan: shift }
+            setPanning(true)
+          }}
+          onPointerMove={(e) => {
+            if (panDrag.current)
+              setPan(
+                fitPan(panDrag.current.pan + panDrag.current.y - e.clientY)
+              )
+          }}
+          onPointerUp={() => {
+            panDrag.current = null
+            setPanning(false)
+          }}
+          onPointerCancel={() => {
+            panDrag.current = null
+            setPanning(false)
+          }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- pixel art at its own size, nothing to optimize */}
-          <img
-            src="/dwdd/map/world.png"
-            alt={l.mapAlt}
-            width={MAP_W}
-            height={MAP_H}
-            draggable={false}
-            className="absolute inset-x-0 bottom-0 h-auto w-full max-w-none select-none [image-rendering:pixelated]"
-          />
-          {areas.map((a) => {
-            const on = a.key === sel?.key
-            return (
-              <button
-                key={a.key}
-                type="button"
-                aria-pressed={on}
-                aria-label={fmt(l.areaLabel, {
-                  area: a.name,
-                  n: a.digimon.length,
-                })}
-                onClick={() => setArea(a.key)}
-                className={cn(
-                  "group absolute grid -translate-x-1/2 -translate-y-[9px] justify-items-center gap-1 outline-none",
-                  on ? "z-20" : "z-10 hover:z-20"
-                )}
-                style={{
-                  left: `${(a.pin[0] / MAP_W) * 100}%`,
-                  top: `${((a.pin[1] - SKY_CUT) / SHOWN_H) * 100}%`,
-                }}
-              >
-                <span
+          <div
+            className={cn(
+              "absolute inset-0",
+              extra > 0 && (panning ? "cursor-grabbing" : "cursor-grab"),
+              !panning && "transition-transform duration-300 ease-out"
+            )}
+            style={shift ? { transform: `translateY(${-shift}px)` } : undefined}
+          >
+            {/* The map smoothed 3x the way the sprites are (pixelscale), so it stays pixel art when it fills the screen */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- pixel art at its own size, nothing to optimize */}
+            <img
+              src="/dwdd/map/world@3x.png"
+              alt={l.mapAlt}
+              width={MAP_W}
+              height={MAP_H}
+              draggable={false}
+              className="absolute inset-x-0 bottom-0 h-auto w-full max-w-none select-none [image-rendering:pixelated]"
+            />
+            {areas.map((a) => {
+              const on = a.key === sel?.key
+              return (
+                <button
+                  key={a.key}
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={fmt(l.areaLabel, {
+                    area: a.name,
+                    n: a.digimon.length,
+                  })}
+                  onClick={() => setArea(a.key)}
                   className={cn(
-                    "rounded-full border-[3px] shadow-[0_2px_6px_rgba(0,0,0,.5)] transition-transform group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-ring",
-                    on
-                      ? "size-4 border-white bg-primary ring-6 ring-primary/35"
-                      : "size-3 border-[#15181f] bg-white"
+                    "group absolute grid -translate-x-1/2 -translate-y-[9px] justify-items-center gap-1 outline-none",
+                    on ? "z-20" : "z-10 hover:z-20"
                   )}
-                />
-                <span
-                  className={cn(
-                    "flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-semibold whitespace-nowrap",
-                    on
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-[#15181f]/86 text-[#eef1f6] max-sm:hidden"
-                  )}
+                  style={{
+                    left: `${(a.pin[0] / MAP_W) * 100}%`,
+                    top: `${((a.pin[1] - SKY_CUT) / SHOWN_H) * 100}%`,
+                  }}
                 >
-                  {a.name}
-                  <span className="font-medium tabular-nums opacity-75">
-                    {a.digimon.length}
+                  <span
+                    className={cn(
+                      "rounded-full border-[3px] shadow-[0_2px_6px_rgba(0,0,0,.5)] transition-transform group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-ring",
+                      on
+                        ? "size-4 border-white bg-primary ring-6 ring-primary/35"
+                        : "size-3 border-[#15181f] bg-white"
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-semibold whitespace-nowrap",
+                      on
+                        ? "bg-white text-[#15181f] shadow-[0_2px_8px_rgba(0,0,0,.45)]" // white, not gold: the Dawn sun stays visible
+                        : "bg-[#15181f]/86 text-[#eef1f6] max-sm:hidden"
+                    )}
+                  >
+                    {a.name}
+                    <span className="font-medium tabular-nums opacity-75">
+                      {a.digimon.length}
+                    </span>
+                    {a.version && (
+                      <VersionGlyph version={a.version} className="size-3" />
+                    )}
                   </span>
-                  {a.version && (
-                    <VersionGlyph version={a.version} className="size-3" />
-                  )}
-                </span>
-              </button>
-            )
-          })}
+                </button>
+              )
+            })}
+          </div>
           {/* The legend sits on the map, so the area's Digimon get the room */}
           <div className="absolute bottom-2 left-2 z-30 flex flex-wrap gap-x-3 gap-y-1 rounded-md bg-[#15181f]/86 px-2 py-1 text-[11px] text-[#c6cdda] max-sm:hidden">
             {DW_VERSIONS.map((v) => (
@@ -299,14 +371,18 @@ export function DwLocations({
                   drag.current = { y: e.clientY, extra }
                 }}
                 onPointerMove={(e) => {
-                  if (drag.current)
-                    setExtra(
-                      clamp(drag.current.extra + drag.current.y - e.clientY)
+                  if (drag.current) {
+                    const next = clamp(
+                      drag.current.extra + drag.current.y - e.clientY
                     )
+                    setExtra(next)
+                    // The map never stays slid further than the list covers
+                    setPan((p) => Math.min(p, next))
+                  }
                 }}
                 onPointerUp={() => (drag.current = null)}
                 onPointerCancel={() => (drag.current = null)}
-                onDoubleClick={() => setExtra(0)}
+                onDoubleClick={resetList}
                 onKeyDown={(e) => {
                   const by = (
                     { ArrowUp: 32, ArrowDown: -32 } as Record<string, number>
@@ -314,7 +390,7 @@ export function DwLocations({
                   if (by) {
                     e.preventDefault()
                     setExtra((v) => clamp(v + by))
-                  } else if (e.key === "Home") setExtra(0)
+                  } else if (e.key === "Home") resetList()
                 }}
                 className="group -mx-2 -mb-1 hidden h-4 cursor-ns-resize touch-none justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring lg:flex"
               >
